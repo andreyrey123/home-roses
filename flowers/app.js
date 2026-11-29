@@ -12,6 +12,7 @@
     ['yellow', 'Жёлтые', ['yellow'], '#f2bd0c'], ['orange', 'Оранжевые', ['orange'], '#ef8a3c'], ['lilac', 'Сиреневые', ['lilac', 'purple'], '#9a6fc0'],
     ['mix', 'Двухцветные', ['mix'], 'linear-gradient(135deg,#ee86a5 50%,#f2bd0c 50%)']
   ];
+  const LENGTHS = Array.from({ length: 13 }, (_, k) => 40 + k * 10);   // длина стебля, см
   const all = FLOWERS.map(([name, file, country, color, kind, cut]) => ({ name, file, country, color, kind, cut, label: `${name} (${kind}, ${country})` }));
   const shuffle = list => { const a = list.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const deck = shuffle(all.filter(f => f.kind === 'Премиум-коллекция'));   // в колоде только премиум-сорта
@@ -27,7 +28,7 @@
   const showOrder = () => cart.open();
 
   /* ---------- колода ---------- */
-  let shade = '', list = deck, i = 0, round = 0, history = [], busy = false, ring = [], epoch = 0;
+  let size = 0, shade = '', list = deck, i = 0, round = 0, history = [], busy = false, ring = [], epoch = 0;
   const stack = $('stack');
   { const n = deck.length, t = n % 10, h = n % 100; $('count').textContent = `Эквадор, ${n} ${t === 1 && h !== 11 ? 'сорт' : t > 1 && t < 5 && (h < 12 || h > 14) ? 'сорта' : 'сортов'}`; }
   const end = () => Math.min(list.length, (round + 1) * SIZE);
@@ -52,7 +53,7 @@
     list.slice(i, Math.min(i + 3, end())).reverse().forEach(f => {
       const card = document.createElement('article');
       card.className = 'card';
-      card.innerHTML = `<div class="photo"><img src="img/${esc(f.file)}" alt="${esc(f.name)}" draggable="false"></div><div class="cap"><h2>${esc(f.name)}</h2><p>${esc(f.kind)} · ${esc(f.country)}</p></div><span class="stamp take" aria-hidden="true">БЕРУ</span><span class="stamp skip" aria-hidden="true">МИМО</span>`;
+      card.innerHTML = `<div class="photo"><img src="img/${esc(f.file)}" alt="${esc(f.name)}" draggable="false"></div><div class="cap"><h2>${esc(f.name)}</h2><p>${esc(f.kind)} · ${esc(f.country)}${size ? ` · ${size} см` : ''}</p></div><span class="stamp take" aria-hidden="true">БЕРУ</span><span class="stamp skip" aria-hidden="true">МИМО</span>`;
       stack.append(card);
     });
     drag(stack.lastElementChild);
@@ -74,7 +75,7 @@
     if (!card || busy) return;
     busy = true;
     const flower = list[i], added = yes && !cart.has(keyOf(flower));
-    if (added) cart.add(keyOf(flower), flower.label, imgOf(flower), 1);
+    if (added) cart.add(keyOf(flower), size ? flower.label.replace(/\)$/, `, ${size} см)`) : flower.label, imgOf(flower), 1);
     history.push({ flower, yes, added });
     card.classList.add('go');
     card.querySelector(yes ? '.take' : '.skip').style.opacity = 1;
@@ -126,6 +127,15 @@
   /* ---------- связи ---------- */
   $('dots').innerHTML = SHADES.map(([key, title, , css]) => `<button type="button" data-c="${key}" aria-label="${title}" title="${title}" style="--c:${css}"></button>`).join('');
   $('dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shade = b.dataset.c; build(); } });
+  // выбранная длина подписывается на карточке и уходит в заявку вместе с сортом
+  const lens = $('lens');
+  lens.innerHTML = '<span aria-hidden="true">Длина, см</span>' + [0, ...LENGTHS].map(v => `<button type="button" data-l="${v}" aria-pressed="${!v}" aria-label="${v ? v + ' см' : 'Любая длина'}">${v || 'любая'}</button>`).join('');
+  lens.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    size = +b.dataset.l;
+    [...lens.querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (!busy) render();
+  });
   stack.addEventListener('click', e => {
     if (e.target.closest('[data-send]')) showOrder();
     else if (e.target.closest('[data-more]')) { if (end() < list.length) { round++; render(); } else build(); }

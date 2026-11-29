@@ -21,6 +21,11 @@ h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04e
 #dots{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}
 #dots button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 #dots button[aria-pressed=true]{border-color:#fff;outline:2px solid var(--accent);outline-offset:1px}
+#lens{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 0 auto}
+#lens span{font-size:13px;opacity:.7;margin-right:2px;white-space:nowrap}
+#lens button{flex:0 0 auto;min-width:36px;height:30px;padding:0 8px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:transparent;font-size:13px;line-height:1}
+#lens button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+@media(hover:hover){#lens button:not([aria-pressed=true]):hover{border-color:#fff}}
 #stack{position:relative;flex:1;min-height:0;margin:2px 4px 28px}
 .card{position:absolute;inset:0;border-radius:24px;background:#fff;color:#231019;box-shadow:0 22px 44px -22px #000;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transform-origin:50% 120%}
 .card .photo{position:relative;flex:1;min-height:0}
@@ -52,7 +57,7 @@ h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04e
 .nojs{position:fixed;z-index:20;inset:40% 20px auto;text-align:center}
 
 /* невысокий экран ПК и ноутбука */
-@media(max-height:760px){#hint{display:none}#side{top:64px;bottom:12px;gap:8px;padding:12px 14px 10px}.acts button{width:52px;height:52px}.acts #undo{width:42px;height:42px}.card p{font-size:13px}.card .cap{padding:7px 14px 8px}#stack{margin-bottom:26px}}
+@media(max-height:760px){#hint{display:none}#side{top:64px;bottom:12px;gap:8px;padding:12px 14px 10px}.acts button{width:52px;height:52px}.acts #undo{width:42px;height:42px}.card p{font-size:13px}.card .cap{padding:7px 14px 8px}#stack{margin-bottom:26px}#lens{gap:4px}#lens span{display:none}#lens button{height:25px;min-width:31px;padding:0 6px;font-size:12px}}
 @media(max-width:1180px){#hint{display:none}#side{padding:14px 14px 12px}#dots{gap:6px}#dots button{width:30px;height:30px}}
 
 /* телефон и планшет вертикально: шар сверху, колода снизу */
@@ -67,6 +72,10 @@ h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04e
   h1{font-size:21px}
   #dots{flex-wrap:nowrap;justify-content:space-between;max-width:420px;width:100%;gap:4px}
   #dots button{flex:0 1 32px;width:auto;height:auto;aspect-ratio:1}
+  /* на телефоне длины идут одной строкой, которую листают вбок */
+  #lens{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;overscroll-behavior-x:contain;scrollbar-width:none;width:100%;max-width:520px;align-self:center;padding:2px}
+  #lens::-webkit-scrollbar{display:none}
+  #lens button{height:32px;min-width:40px}
   #stack{width:100%;max-width:520px;align-self:center;margin:0 0 24px;padding:0}
   .card h2{font-size:23px}
   .card .cap{padding:7px 14px 9px}
@@ -91,6 +100,8 @@ h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04e
   h1,#info{display:none}
   #dots{flex-wrap:nowrap;justify-content:space-between;gap:3px}
   #dots button{flex:0 1 26px;width:auto;height:auto;aspect-ratio:1}
+  #lens{flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;scrollbar-width:none;gap:4px;padding:2px}
+  #lens span{display:none}#lens button{height:24px;min-width:32px;font-size:12px}
   #stack{margin:0 2px 16px}
   .card:nth-last-child(2){transform:translateY(8px) scale(.95)}.card:nth-last-child(3){transform:translateY(15px) scale(.9)}
   .card .cap{padding:3px 12px 4px}.card h2{font-size:18px}.card p{font-size:11px}
