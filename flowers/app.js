@@ -12,7 +12,7 @@
     ['yellow', 'Жёлтые', ['yellow'], '#f2bd0c'], ['orange', 'Оранжевые', ['orange'], '#ef8a3c'], ['lilac', 'Сиреневые', ['lilac', 'purple'], '#9a6fc0'],
     ['mix', 'Двухцветные', ['mix'], 'linear-gradient(135deg,#ee86a5 50%,#f2bd0c 50%)']
   ];
-  const LENGTHS = Array.from({ length: 13 }, (_, k) => 40 + k * 10);   // длина стебля, см
+  const LENGTHS = [40, 50, 60, 70];   // длина стебля, см
   const all = FLOWERS.map(([name, file, country, color, kind, cut]) => ({ name, file, country, color, kind, cut, label: `${name} (${kind}, ${country})` }));
   const shuffle = list => { const a = list.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const deck = shuffle(all.filter(f => f.kind === 'Премиум-коллекция'));   // в колоде только премиум-сорта
