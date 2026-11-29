@@ -469,7 +469,7 @@ html.flip::view-transition-old(root),html.flip::view-transition-new(root){animat
     </div>
     <div class="place" id="place" aria-live="polite"><div class="coord" id="coord"></div><span class="tap" id="ptap" hidden>Нажмите на страну, чтобы открыть каталог</span><div class="name mono" id="pname"></div><p id="ptext"></p></div>
     <nav class="worlds mono" id="worlds" aria-label="Путь цветов"></nav>
-    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=10"></iframe>
+    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=11"></iframe>
     <div class="home" id="home">
       <div class="tabs2" role="group" aria-label="Раздел">
         <button type="button" aria-pressed="true" aria-controls="paneDep">Вылеты</button><button type="button" aria-pressed="false" aria-controls="paneFm">Форматы</button>
@@ -827,7 +827,7 @@ function flowersScreen(o) {
 window.hrCart = label => { fLabel = label; paintPrice(); };
 window.hrGo = dir => {
   const st = snapStops(), y = scrollY, t = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
-  if (t !== undefined) lenis ? lenis.scrollTo(t, {duration: 1.6}) : scrollTo({top: t, behavior: 'smooth'});
+  if (t !== undefined) lenis ? lenis.scrollTo(t, glide(y, t)) : scrollTo({top: t, behavior: 'smooth'});
 };
 window.hrScroll = ev => { if (!lenis || RM) return scrollBy(0, ev.deltaY); snapScroll({deltaY: ev.deltaY, event: ev}); };
 document.addEventListener('click', e => {
@@ -915,7 +915,7 @@ function chainFrame() {
 worlds.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const j = +b.dataset.j, span = chainEl.offsetHeight - innerHeight, y = chainEl.offsetTop + span * (j === N - 1 ? 1 : j / (N - 1 + TAIL));   // «О себе» открывается сразу с расписанием
-  lenis ? lenis.scrollTo(y, {duration: 2.2}) : scrollTo({top: y, behavior: 'smooth'});
+  lenis ? lenis.scrollTo(y, glide(scrollY, y)) : scrollTo({top: y, behavior: 'smooth'});
 });
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -999,6 +999,12 @@ const lenis = window.Lenis ? new Lenis({lerp: .085, virtualScroll: e => snapScro
 const snapStops = () => { const top = chainEl.offsetTop, span = chainEl.offsetHeight - innerHeight; return [top, top + span / (N - 1 + TAIL), top + span, top + chainEl.offsetHeight]; };
 let snapBusy = false, needQuiet = false, lastWheel = 0, touchAcc = 0, touchFresh = true;
 const unlock = () => { snapBusy = false; needQuiet = true; };
+// «Все цветы» ↔ «О себе»: путь длиннее и сам нырок занимает только его часть, поэтому идём дольше и с мягким разгоном
+const glide = (from, to) => {
+  const c = snapStops(), slow = Math.min(from, to) >= c[1] - 2 && Math.max(from, to) <= c[2] + 2;
+  return slow ? {duration: 3.2, easing: t => (1 - Math.cos(Math.PI * t)) / 2}
+              : {duration: 2, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2};
+};
 /* ---------- below the chain: one gesture = one screen; a new section blooms open as a flower ---------- */
 const pages = [...document.querySelectorAll('main > section.s')];
 const sectionAt = y => pages.reduce((k, el, j) => el.offsetTop <= y + 2 ? j : k, -1);
@@ -1065,9 +1071,8 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   touchFresh = false; touchAcc = 0;
   if (!inChain && sectionAt(target) !== sectionAt(y)) { bloom(target, dir); return false; }
   snapBusy = true;
-  const last = !inChain || target === end || y >= chain[chain.length - 2] - 2;
-  lenis.scrollTo(target, {duration: last ? 1.1 : 2, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lock: true, force: true,
-    onComplete: unlock});
+  const quick = !inChain || target === end || y >= end - 2 || Math.min(y, target) >= chain[2] - 2, g = glide(y, target);
+  lenis.scrollTo(target, {...g, duration: quick ? 1.1 : g.duration, lock: true, force: true, onComplete: unlock});
   return false;
 }
 addEventListener('keydown', e => {
