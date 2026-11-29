@@ -23,14 +23,11 @@
 <link rel="preload" href="fonts/unbounded-cyrillic-c86556.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-f57bdd.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<!-- libraries are kept in /vendor: lenis 1.1.13, gsap 3.13.0, d3-array 3.2.4, d3-geo 3.1.1, topojson-client 3.1.0 -->
+<!-- libraries are kept in /vendor: lenis 1.1.13, gsap 3.13.0 -->
 <script src="vendor/lenis.min.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
-<script src="vendor/d3-array.min.js"></script>
-<script src="vendor/d3-geo.min.js"></script>
-<script src="vendor/topojson-client.min.js"></script>
 <style>
 :root{
   --cream:#EEE8E0; --ink:#17120F; --dim:#6F665E; --line:rgba(23,18,15,.13); --wine:#3D0A17; --accent:#8E1530;
@@ -176,28 +173,7 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .fmt .go i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);transition:background .4s,border-color .4s,transform .5s var(--ease)}
 .fmt:hover .go i{background:var(--ink);border-color:var(--ink);color:var(--cream);transform:rotate(-45deg)}
 .note{display:flex;gap:30px;flex-wrap:wrap;margin-top:28px;color:var(--dim)}
-/* process */
-.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(16px,2.6vw,40px)}
-.steps::before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line)}
-.steps::after{content:"";position:absolute;left:0;top:22px;height:1px;width:var(--prog,0%);background:var(--accent)}
-.step .n{position:relative;z-index:1;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--cream);border:1px solid var(--line);font:400 15px Unbounded;transition:border-color .5s,color .5s}
-.step.on .n{border-color:var(--accent);color:var(--accent)}
-.step h3{margin:26px 0 8px;font:300 clamp(22px,2vw,30px)/1.1 Unbounded;letter-spacing:-.03em}
-.step p{margin:0;color:var(--dim)}
 /* schedule */
-.sched{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);align-items:stretch}
-.week{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line)}
-.week div{padding:22px 0 26px;text-align:center;border-left:1px solid var(--line);color:var(--dim)}
-.week div:first-child{border-left:0}
-.week b{display:block;font:300 clamp(18px,1.8vw,26px)/1 Unbounded;color:var(--ink);margin-bottom:12px}
-.week .fly{background:var(--wine);color:#F5E4E8}.week .fly b{color:#F5E4E8}
-.next{padding:clamp(22px,2.6vw,36px);background:var(--wine);color:#F5E4E8;display:flex;flex-direction:column}
-.next .d{font:300 clamp(26px,2.6vw,40px)/1.05 Unbounded;letter-spacing:-.03em;margin:12px 0 22px}
-.next dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0 0 20px}
-.next dt{opacity:.65}.next dd{margin:0}
-.next small{opacity:.6;font-size:12px;margin-bottom:22px}
-.next .pill{align-self:flex-start;margin-top:auto;color:#F5E4E8}
-.next .pill:hover{background:#F5E4E8;color:var(--wine)}
 /* why */
 .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,70px);align-items:start}
 .why h2{position:sticky;top:110px}
@@ -206,18 +182,11 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .why li .mono{padding-top:10px;color:var(--accent)}
 .why h3{margin:0 0 8px;font:300 clamp(22px,2.2vw,32px)/1.1 Unbounded;letter-spacing:-.03em}
 .why p{margin:0;color:var(--dim);max-width:46ch}
-/* assortment */
-.assort .grp{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
-.assort .cap{color:var(--accent);padding-top:12px}
-.assort .side{display:flex;flex-direction:column;gap:14px}
 .fl{width:110px;height:147px;overflow:visible;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite alternate}
 .grp:nth-child(2) .fl{animation-delay:-2s}.grp:nth-child(3) .fl{animation-delay:-4s}.grp:nth-child(4) .fl{animation-delay:-5.5s}
 .fl .ln{fill:none;stroke:var(--accent);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .fl .dt{fill:var(--accent);opacity:.55}
 @keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
-.sorts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;font:300 clamp(24px,2.7vw,42px)/1.3 Unbounded;letter-spacing:-.035em}
-.sorts li:not(:last-child)::after{content:"·";margin:0 .4em;color:var(--accent);opacity:.6}
-.sorts.sm{font-size:clamp(19px,1.8vw,28px)}
 .afoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);color:var(--dim)}
 /* reviews */
 .revwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
@@ -245,11 +214,9 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .ywidget iframe{display:block;width:100%;height:min(780px,82vh);border:1px solid var(--line);border-radius:10px;background:#fff}
 .ywidget a{color:var(--dim);text-decoration:none;font-size:11px}
 /* countdown */
-.cut{display:grid;gap:4px;padding:16px 0;margin-bottom:18px;border-top:1px solid rgba(245,228,232,.18);border-bottom:1px solid rgba(245,228,232,.18)}
-.cut span{opacity:.65}.cut b{font:300 clamp(22px,2vw,30px)/1.1 Unbounded;letter-spacing:-.03em}.cut small{margin:0!important}
 /* cold chain + warehouse coordinate */
-.cold{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-top:18px;color:rgba(236,230,216,.6)}
-.cold b{font:300 22px/1 Unbounded;letter-spacing:-.02em;color:#9FD3E6}
+.cold{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-top:18px;color:var(--dim)}
+.cold b{font:300 22px/1 Unbounded;letter-spacing:-.02em;color:#1F6683}
 .clist .lat{display:block;margin-top:4px;opacity:.55;font-size:12px}
 /* gallery */
 section.s.gallery{padding-left:0;padding-right:0;overflow:hidden}
@@ -258,17 +225,13 @@ section.s.gallery{padding-left:0;padding-right:0;overflow:hidden}
 .reel img{width:clamp(180px,17vw,270px);aspect-ratio:3/4;object-fit:cover}
 @keyframes reel{to{transform:translateX(-50%)}}
 /* route + globe */
-.route{background:#1D3A2F;color:#ECE6D8;border-top:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,70px);align-items:center}
+.route{background:#EEE8E0;color:var(--ink);border-top:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,70px);align-items:start}
 .route h2{margin:0 0 22px;font:300 clamp(34px,4.4vw,72px)/1.02 Unbounded;letter-spacing:-.045em}
-.route p{margin:0 0 26px;max-width:40ch;color:rgba(236,230,216,.72)}
-.legs{list-style:none;margin:0;padding:0;border-top:1px solid rgba(236,230,216,.18)}
-.legs li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(236,230,216,.18)}
-.legs b{font:300 18px/1.2 Unbounded;letter-spacing:-.02em}
-.legs li{align-items:center}.legs span{opacity:.6;text-align:right;line-height:1.5}.legs li:has(>a){padding:0}.legs a{padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}.legs a b::after{content:' →';opacity:.5;transition:opacity .2s,margin .2s}.legs a:hover b::after,.legs a:focus-visible b::after{opacity:1;margin-left:4px}.legs a:focus-visible{outline:1px solid #D9B98C;outline-offset:4px}.legs i{display:block;font-style:normal;color:#D9B98C;opacity:1}
-.globe-box{position:relative;width:100%;max-width:640px;aspect-ratio:1;justify-self:center}
-.globe-box canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;-webkit-mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 84%,transparent 100%)}
-.globe-box canvas:active{cursor:grabbing}
-.map-note{position:absolute;left:0;bottom:0;opacity:.55}
+.route p{margin:0 0 26px;max-width:34ch;color:var(--dim);font:italic 500 clamp(21px,1.7vw,26px)/1.28 "Cormorant Garamond",Georgia,serif}
+.legs{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.legs li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.legs b{font:400 clamp(19px,1.6vw,24px)/1.2 Unbounded;letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+.legs li{align-items:center}.legs span{opacity:.6;text-align:right;line-height:1.5}.legs li:has(>a){padding:0}.legs a{padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}.legs a b::after{content:' →';opacity:.5;transition:opacity .2s,margin .2s}.legs a:hover b::after,.legs a:focus-visible b::after{opacity:1;margin-left:4px}.legs a:focus-visible{outline:1px solid var(--accent);outline-offset:4px}.legs i{display:block;font-style:normal;color:var(--accent);opacity:1}
 /* faq */
 .faq{max-width:980px}
 .faq details{border-top:1px solid var(--line)}
@@ -321,12 +284,9 @@ dialog::backdrop{background:rgba(23,18,15,.55);backdrop-filter:blur(4px)}
   .place{max-width:none;right:var(--pad)}.place .name span{display:block}
   .place .name{display:grid;grid-template-columns:1fr 1fr;gap:8px}.place .name a{margin:0;justify-content:center;padding:11px 12px 11px 11px;font-size:13px}
   .kicker{flex-direction:column}
-  .fmt,.sched,.why,.cgrid,.route{grid-template-columns:1fr}
+  .fmt,.why,.cgrid,.route{grid-template-columns:1fr}
   .why h2{position:static}
-  .steps{grid-template-columns:1fr 1fr;row-gap:36px}.steps::before,.steps::after{display:none}
   .clist li{grid-template-columns:1fr;gap:2px}
-  .assort .grp{grid-template-columns:1fr;gap:6px}.assort .cap{padding-top:0}
-  .assort .side{flex-direction:row;justify-content:space-between;align-items:flex-end}.fl{width:42px;height:56px}
   .yarate .go{margin-left:0}
   .revwrap{grid-template-columns:minmax(0,1fr)}.ywidget{position:static}.ywidget iframe{height:560px}
   /* three short reviews become a swipe row instead of three stacked cards */
@@ -382,14 +342,112 @@ dialog::backdrop{background:rgba(23,18,15,.55);backdrop-filter:blur(4px)}
 }
 html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:none!important}
 @media (prefers-reduced-motion:reduce){.fill,.fl{animation:none}.reel{animation-duration:220s}.rv{opacity:1;transform:none}}
+/* ---------- side navigation ---------- */
+:root{--side:var(--pad)}
+.worlds{display:none!important}
+.snav{position:fixed;z-index:45;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:2px;width:var(--side);padding:76px 14px 20px var(--pad);color:var(--fg);font-size:14px;overflow-y:auto;scrollbar-width:none}
+.snav a,.snav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:34px;white-space:nowrap;opacity:.66;transition:opacity .25s}
+.snav a::before,.snav button::before{content:"";flex:0 0 8px;height:1px;background:currentColor;transition:flex-basis .4s var(--ease)}
+.snav a:hover,.snav button:hover{opacity:1}
+.snav .on{opacity:1}.snav .on::before{flex-basis:22px}
+.snav a:focus-visible,.snav button:focus-visible{outline:1px solid currentColor;outline-offset:2px}
+.snav hr{width:40px;height:1px;margin:10px 0;border:0;background:currentColor;opacity:.25;flex:0 0 auto}
+.burger,.scrim{display:none}
+@media (min-width:1061px){
+  :root{--side:clamp(190px,15vw,232px)}
+  .snav{transition:background .35s}
+  body.below .snav{background:var(--bg);box-shadow:1px 0 0 color-mix(in srgb,var(--fg) 12%,transparent)}
+  main > .s:not(.gallery),footer{padding-left:calc(var(--side) + 28px)!important}
+  .why h2 span{font-size:clamp(34px,3.5vw,64px)!important}
+  main > .s.gallery{padding-left:var(--side)}.gallery .kicker{padding-left:28px}
+  .intro,.place{left:var(--side)}
+  .fworld{left:var(--side);width:calc(100% - var(--side))}
+}
+@media (min-width:1061px) and (max-height:640px){.snav{justify-content:flex-start;gap:0;font-size:13px}.snav a,.snav button{min-height:29px;flex:0 0 auto}.snav hr{margin:5px 0}}
+@media (max-width:1060px){
+  .nav{justify-content:flex-start;gap:12px}.nav [data-price]{margin-left:auto}
+  .burger{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;margin-left:-8px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+  .burger i,.burger i::before,.burger i::after{display:block;width:20px;height:1.5px;background:currentColor}
+  .burger i{position:relative}.burger i::before,.burger i::after{content:"";position:absolute;left:0}.burger i::before{top:-6px}.burger i::after{top:6px}
+  .snav{z-index:61;justify-content:flex-start;width:min(300px,82vw);padding:22px 24px calc(24px + var(--sb));background:#EEE8E0;color:#17120F;font-size:17px;box-shadow:0 0 60px -10px rgba(0,0,0,.5);transform:translateX(-105%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s;overscroll-behavior:contain}
+  .snav a,.snav button{min-height:46px;flex:0 0 auto}
+  body.menu .snav{transform:none;visibility:visible}
+  .scrim{display:block;position:fixed;z-index:60;inset:0;background:rgba(10,6,8,.5);opacity:0;pointer-events:none;transition:opacity .35s;touch-action:none}
+  body.menu .scrim{opacity:1;pointer-events:auto}
+}
+@media (max-width:420px){.nav{gap:8px}.nav .logo{font-size:12.5px}.nav .pill{padding:0 13px;font-size:12.5px}}
+@media (max-width:340px){.nav{padding-left:12px;padding-right:12px;gap:4px}.burger{margin-left:-6px;flex-basis:36px;width:36px}.nav .logo{font-size:11.5px;letter-spacing:.05em}.nav .pill{padding:0 10px;font-size:12px}}
+/* компьютер: стрелка «вниз» стоит сразу справа от меню, над вводным текстом */
+@media (min-width:1061px){
+  .intro .cue{left:-8px;right:auto;top:auto;bottom:calc(100% + 24px)}
+  .intro .ifacts{margin-right:0}
+}
+/* ---------- «Вылеты» на самом экране «О себе» ---------- */
+.panes{--l:color-mix(in srgb,currentColor 22%,transparent);display:grid;align-items:center;margin:0 0 16px;text-align:center}
+.panes > *{grid-area:1/1;min-width:0}.panes > .off{visibility:hidden}
+.tabs2{display:flex;justify-content:center;gap:6px;margin:0 0 14px}
+.tabs2 button{min-height:36px;padding:0 20px;border:1px solid color-mix(in srgb,currentColor 38%,transparent);border-radius:999px;background:none;color:inherit;font:500 13.5px/1 "Golos Text",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.tabs2 button[aria-pressed="true"]{background:#F5E4E8;border-color:#F5E4E8;color:#3D0A17}
+.fm{display:grid;align-content:center}
+.fm h2{margin:0 0 4px;font:300 clamp(15px,1.5vw,21px)/1.25 Unbounded,sans-serif;letter-spacing:-.025em}
+.fm-i{display:block;padding:10px 0;border-bottom:1px solid var(--l);color:inherit;text-decoration:none}
+.fm-t{display:block;font:400 clamp(20px,1.7vw,25px)/1.2 Unbounded,sans-serif;letter-spacing:-.03em;width:max-content;max-width:100%;margin:0 auto}
+.fm-b{display:block}
+.fm-b .mono{display:block;margin-top:3px;opacity:.72}
+.fm-x{display:block;margin-top:4px;font-size:13px;line-height:1.4;opacity:.86}
+.fm-go{display:none;margin-top:10px;font-size:13.5px;font-weight:500}
+.fm small{display:block;margin-top:9px;font-size:12px;opacity:.66}
+.dep{display:grid;gap:12px}
+.dep h2{margin:0 0 10px;font:300 clamp(15px,1.5vw,21px)/1.25 Unbounded,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.dep-week{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--l);text-align:center}
+.dep-week div{padding:8px 0 7px;border-left:1px solid var(--l);opacity:.55}
+.dep-week div:first-child{border-left:0}
+.dep-week div.fly{opacity:1;background:#F5E4E8;color:#3D0A17}
+.dep-week b{display:block;font:400 clamp(13px,1.1vw,16px)/1.2 Unbounded,sans-serif}
+.dep-week span{display:block;margin-top:3px;font-size:9px!important;letter-spacing:.04em!important;text-transform:uppercase}
+.dep small{display:block;margin-top:10px;font-size:11.5px;line-height:1.45;opacity:.66}
+.dep-r{padding:14px 0 0;border-top:1px solid var(--l)}
+.dep-r .mono{display:block;opacity:.66}
+.dep-d{margin:6px 0 8px;font:300 clamp(22px,1.9vw,27px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em}
+.dep dl{display:grid;grid-template-columns:auto auto;justify-content:center;gap:3px 14px;margin:0 0 10px;font-size:13.5px;text-align:left}
+.dep dt{opacity:.66}.dep dd{margin:0}
+.dep-cut b{display:block;margin-top:3px;font:400 clamp(16px,1.5vw,21px)/1.2 Unbounded,sans-serif;letter-spacing:-.02em}
+.dep-l{order:0}.dep-l small{order:2}
+@media (min-width:700px){
+  .dep{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:center;text-align:left}
+  .panes{margin-bottom:22px}
+  .fm{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,2.4vw,34px);text-align:left}
+  .fm h2,.fm small{grid-column:1/-1;text-align:center}.fm h2{margin-bottom:10px}
+  .fm-i{padding:6px 0 10px;border-bottom:0}.fm-t{margin:0}.fm-go{display:block}
+  .dep-r{padding:0 0 0 clamp(22px,3vw,44px);border-top:0;border-left:1px solid var(--l)}
+  .dep dl{justify-content:start;column-gap:10px;font-size:13px}.dep dt,.dep dd{white-space:nowrap}
+}
+@media (min-width:1061px){.home{width:min(820px,100% - 2 * var(--side) - 24px)}}
+/* невысокие экраны: пояснение есть в «Вопросах» */
+@media (max-height:700px){.dep small{display:none}.dep{gap:10px}.panes{margin-bottom:12px}.tabs2{margin-bottom:10px}.tabs2 button{min-height:32px}.fm h2{display:none}.fm-x{display:none}.fm-i{padding:8px 0}.dep-week div{padding:5px 0}.dep-r{padding-top:10px}}
+@media (max-width:699px) and (max-height:600px){.dep-week,.dep h2{display:none}.dep-r{border-top:0;padding-top:0}}
+@media (max-height:520px) and (min-aspect-ratio:1/1){.fm small,.fm-go{display:none}.tabs2{margin-bottom:6px}.tabs2 button{min-height:28px}.fm-t{font-size:17px}.dep h2{display:none}.dep dl{margin-bottom:6px}.dep-d{margin:3px 0 5px;font-size:20px}}
+/* первый раздел после экрана «О себе»: заголовок не уходит под шапку */
+#why{padding-top:clamp(108px,13vw,170px)}
+/* «HOME ROSES» на экране «О себе»: на вертикальном телефоне в две строки */
+.word.brand{padding:0 .08em}   /* чтобы заливка не обрезала крайние буквы */
+@media (max-width:900px) and (orientation:portrait){.word.brand{white-space:pre-line;width:min-content;box-sizing:content-box}}
 </style>
+<link rel="stylesheet" href="type.css?v=15">
 </head>
 <body>
 <header class="nav" id="nav">
+  <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="snav"><i></i></button>
   <a class="logo" href="#top">HOME ROSES</a>
-  <nav class="links" aria-label="Разделы"><a href="#formats">Форматы</a><a href="#assort">Сорта</a><a href="#process">Как проходит заказ</a><a href="#schedule">Вылеты</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
   <button class="pill" data-price>Запросить прайс</button>
 </header>
+
+<nav class="snav" id="snav" data-lenis-prevent aria-label="Разделы сайта">
+  <button type="button" data-world="0">Главная</button><button type="button" data-world="1">Все цветы</button><button type="button" data-world="2">О себе</button>
+  <hr>
+  <a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#photos">Фото склада</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+</nav>
+<div class="scrim" aria-hidden="true"></div>
 
 <main id="top">
 <!-- ============ THE CHAIN: Цветы → Эквадор → Колумбия → Голландия → Дом ============ -->
@@ -409,81 +467,34 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
     </div>
     <div class="place" id="place" aria-live="polite"><div class="coord" id="coord"></div><span class="tap" id="ptap" hidden>Нажмите на страну, чтобы открыть каталог</span><div class="name mono" id="pname"></div><p id="ptext"></p></div>
     <nav class="worlds mono" id="worlds" aria-label="Путь цветов"></nav>
-    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=3"></iframe>
+    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=8"></iframe>
     <div class="home" id="home">
+      <div class="tabs2" role="group" aria-label="Раздел">
+        <button type="button" aria-pressed="true" aria-controls="paneDep">Вылеты</button><button type="button" aria-pressed="false" aria-controls="paneFm">Форматы</button>
+      </div>
+      <div class="panes">
+        <div class="dep" id="paneDep">
+        <div class="dep-l">
+          <h2>Вылеты каждую среду и&nbsp;воскресенье</h2>
+          <div class="dep-week" id="week"></div>
+          <small>Заявки по московскому времени: на среду — до 23:00 воскресенья, на воскресенье — до 23:00 среды. Другие сроки обсуждаются индивидуально. Даты ориентировочны.</small>
+        </div>
+        <div class="dep-r">
+          <span class="mono">Ближайший вылет</span>
+          <div class="dep-d" id="nd">—</div>
+          <dl><dt>На складе в СПб</dt><dd id="na">—</dd><dt>Следующий вылет</dt><dd id="nn">—</dd></dl>
+          <div class="dep-cut"><span class="mono" id="cutL">Приём заявок</span><b id="cutT">—</b></div>
+        </div>
+      </div>
+        <div class="fm off" id="paneFm">
+          <h2>Кому и как мы возим</h2>
+          <a class="fm-i" href="#" data-price><span class="fm-t">Под заказ</span><span class="fm-b"><span class="mono">Оптовикам и цветочным базам</span><span class="fm-x">Вы присылаете сорта, длину и количество коробок, мы размещаем заказ на плантациях и привозим в&nbsp;любую точку мира.</span><span class="fm-go">Запросить прайс →</span></span></a>
+          <a class="fm-i" href="#" data-price><span class="fm-t">Со склада</span><span class="fm-b"><span class="mono">Магазинам и флористам</span><span class="fm-x">Цветы в наличии на складе в Санкт-Петербурге, ждать рейса не нужно.</span><span class="fm-go">Узнать наличие →</span></span></a>
+          <a class="fm-i" href="#" data-price><span class="fm-t">Логистика</span><span class="fm-b"><span class="mono">Импортёрам без своей логистики</span><span class="fm-x">Вы закупаете у плантаций сами, а доставку по миру и документы мы берём на себя.</span><span class="fm-go">Обсудить условия →</span></span></a>
+          <small>Доставка по России, в СНГ и за рубеж</small>
+        </div>
+      </div>
       <div class="actions"><a class="pill" data-tg href="#" target="_blank" rel="noopener">Telegram</a><a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a class="pill" data-max href="#" target="_blank" rel="noopener">MAX</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ROUTE: globe with planes ============ -->
-<section class="s route" id="route">
-  <div class="rv">
-    <h2>Шесть стран — один склад</h2>
-    <p>Закупаем напрямую у плантаций. От плантации до нашего склада в Шушарах цветы едут в холодной цепи при +2…+4 °C.</p>
-    <ul class="legs mono"><li><a href="ecuador.html"><b>Эквадор</b><span><i>0°13′ ю. ш.</i>плантации</span></a></li><li><a href="colombia.html"><b>Колумбия</b><span><i>4°36′ с. ш.</i>плантации</span></a></li><li><a href="netherlands.html"><b>Голландия</b><span><i>52°22′ с. ш.</i>плантации</span></a></li><li><a href="kenya.html"><b>Кения</b><span><i>1°17′ ю. ш.</i>плантации</span></a></li><li><a href="italy.html"><b>Италия</b><span><i>41°54′ с. ш.</i>плантации</span></a></li><li><a href="chile.html"><b>Чили</b><span><i>33°27′ ю. ш.</i>плантации</span></a></li><li><b>Санкт-Петербург</b><span><i>59°48′ с. ш.</i>склад · Шушары</span></li></ul>
-    <div class="cold mono"><span>Холодная цепь</span><b>+2…+4 °C</b><span>от плантации до нашего склада</span></div>
-  </div>
-  <div class="globe-box rv">
-    <canvas id="globe" role="img" aria-label="Земной шар: цветы летят из Эквадора, Колумбии, Голландии, Кении, Италии и Чили на склад в Санкт-Петербурге"></canvas>
-    <span class="map-note mono">Схема условная · потяните, чтобы повернуть</span>
-  </div>
-</section>
-
-<!-- ============ FORMATS ============ -->
-<section class="s" id="formats">
-  <div class="kicker rv"><h2>Кому и как мы возим</h2><p>От крупной оптовой поставки до закупки со склада без ожидания рейса.</p></div>
-  <a class="fmt rv" href="#" data-price>
-    <div class="big fill" style="background-position-x:-10%">Под заказ</div>
-    <div><div class="who mono">Оптовикам и цветочным базам</div><p>Вы присылаете сорта, длину и количество коробок, мы размещаем заказ на плантациях и привозим.</p><span class="go"><i>→</i>Запросить прайс</span></div>
-  </a>
-  <a class="fmt rv" href="#" data-price>
-    <div class="big fill" style="background-position-x:-40%">Со склада</div>
-    <div><div class="who mono">Магазинам и флористам</div><p>Цветы в наличии на складе в Санкт-Петербурге, ждать рейса не нужно.</p><span class="go"><i>→</i>Узнать наличие</span></div>
-  </a>
-  <a class="fmt rv" href="#" data-price>
-    <div class="big fill" style="background-position-x:-70%">Логистика</div>
-    <div><div class="who mono">Импортёрам без своей логистики</div><p>Вы закупаете у плантаций сами, а доставку в Россию и документы мы берём на себя.</p><span class="go"><i>→</i>Обсудить условия</span></div>
-  </a>
-  <div class="note mono rv"><span>Доставка по России, в СНГ и за рубеж</span></div>
-</section>
-
-<!-- ============ ASSORTMENT ============ -->
-<section class="s" id="assort">
-  <div class="kicker rv"><h2>Что мы привозим</h2><p>Эти сорта мы возим постоянно. Наличие и цены на ближайший рейс смотрите в прайсе.</p></div>
-  <div class="assort rv">
-    <div class="grp"><div class="side"><div class="cap mono">Розы</div><svg class="fl" viewBox="0 0 120 160" aria-hidden="true"><path class="ln" d="M60 160 C60 132 58 112 60 82"/><path class="ln" d="M60 130 C46 126 38 114 40 102 C52 105 59 116 60 130"/><path class="ln" d="M60 112 C73 109 81 99 80 88 C70 91 62 100 60 112"/><path class="ln" d="M38 58 C38 75 48 83 60 83 C72 83 82 75 82 58"/><path class="ln" d="M38 58 C35 46 44 37 54 40"/><path class="ln" d="M82 58 C85 46 76 37 66 40"/><path class="ln" d="M45 52 C49 39 71 37 75 52"/><path class="ln" d="M60 66 C51 66 49 57 53 52 C57 47 67 49 67 56 C67 61 62 62 60 58"/></svg></div><ul class="sorts"><li>Explorer</li><li>Mondial</li><li>Candlelight</li><li>Esperance</li><li>Mandala</li><li>Gotcha</li><li>Pink Mondial</li><li>Red Panther</li><li>Nina</li><li>Be Sweet</li><li>Pink Floyd</li><li>Kahala</li><li>Full Monty</li><li>Lola</li><li>Mandarin X-pression</li><li>Playa Blanca</li><li>Country Blues</li><li>Silantoi</li><li>Frutteto</li><li>Freedom</li><li>Iguazu</li><li>Hermosa</li></ul></div>
-    <div class="grp"><div class="side"><div class="cap mono">Кустовые розы</div><svg class="fl" viewBox="0 0 120 160" aria-hidden="true"><path class="ln" d="M60 160 C60 124 60 100 58 74"/><path class="ln" d="M59 104 C70 96 80 86 84 72"/><path class="ln" d="M59 122 C48 110 40 100 35 88"/><path class="ln" d="M60 140 C70 136 76 128 76 120 C68 122 62 130 60 140"/><path class="ln" d="M51 68 C50 58 57 54 58 53 C59 54 66 58 65 68 C62 73 54 73 51 68 M58 53 C54 60 57 66 60 70 M53 71 L48 75 M63 71 L68 75"/><path class="ln" d="M79 66 C78 58 84 54 85 53 C86 54 92 58 91 66 C89 70 81 70 79 66 M85 53 C82 59 84 64 87 68 M81 68 L77 72 M89 68 L93 72"/><path class="ln" d="M28 82 C27 74 33 70 34 69 C35 70 41 74 40 82 C38 86 30 86 28 82 M34 69 C31 75 33 80 36 84 M30 84 L26 88 M38 84 L42 88"/></svg></div><ul class="sorts sm"><li>SP — спрей-розы разных сортов</li></ul></div>
-    <div class="grp"><div class="side"><div class="cap mono">Гвоздики</div><svg class="fl" viewBox="0 0 120 160" aria-hidden="true"><path class="ln" d="M60 160 C60 132 60 112 60 84"/><path class="ln" d="M60 136 C50 129 44 120 40 110"/><path class="ln" d="M60 120 C70 114 76 106 80 96"/><path class="ln" d="M53 71 C55 78 58 82 60 86 C62 82 65 78 67 71"/><path class="ln" d="M37 64 L41 53 L46 60 L50 47 L55 56 L60 43 L65 56 L70 47 L74 60 L79 53 L83 64 C74 73 46 73 37 64"/></svg></div><ul class="sorts sm"><li>Гвоздика стандартная</li><li>Гвоздика мини</li></ul></div>
-    <div class="grp"><div class="side"><div class="cap mono">Розам в компанию</div><svg class="fl" viewBox="0 0 120 160" aria-hidden="true"><path class="ln" d="M60 160 C60 134 61 112 60 92"/><path class="ln" d="M60 128 C60 122 36 112 36 104"/><path class="ln" d="M60 118 C60 112 84 106 84 98"/><path class="ln" d="M60 104 C60 98 42 88 42 80"/><path class="ln" d="M60 98 C60 92 80 82 80 74"/><path class="ln" d="M60 92 C60 86 60 66 60 58"/><path class="ln" d="M42 80 C42 74 30 76 30 68"/><path class="ln" d="M80 74 C80 68 94 70 94 62"/><path class="ln" d="M60 76 C60 70 72 64 72 56"/><path class="ln" d="M60 80 C60 74 47 66 47 58"/><circle class="dt" cx="36" cy="101" r="3"/><circle class="dt" cx="32" cy="105" r="2.2"/><circle class="dt" cx="40" cy="105" r="2.2"/><circle class="dt" cx="84" cy="95" r="3"/><circle class="dt" cx="80" cy="99" r="2.2"/><circle class="dt" cx="88" cy="99" r="2.2"/><circle class="dt" cx="42" cy="77" r="3"/><circle class="dt" cx="38" cy="81" r="2.2"/><circle class="dt" cx="46" cy="81" r="2.2"/><circle class="dt" cx="80" cy="71" r="3"/><circle class="dt" cx="76" cy="75" r="2.2"/><circle class="dt" cx="84" cy="75" r="2.2"/><circle class="dt" cx="60" cy="55" r="3"/><circle class="dt" cx="56" cy="59" r="2.2"/><circle class="dt" cx="64" cy="59" r="2.2"/><circle class="dt" cx="30" cy="65" r="3"/><circle class="dt" cx="26" cy="69" r="2.2"/><circle class="dt" cx="34" cy="69" r="2.2"/><circle class="dt" cx="94" cy="59" r="3"/><circle class="dt" cx="90" cy="63" r="2.2"/><circle class="dt" cx="98" cy="63" r="2.2"/><circle class="dt" cx="72" cy="53" r="3"/><circle class="dt" cx="68" cy="57" r="2.2"/><circle class="dt" cx="76" cy="57" r="2.2"/><circle class="dt" cx="47" cy="55" r="3"/><circle class="dt" cx="43" cy="59" r="2.2"/><circle class="dt" cx="51" cy="59" r="2.2"/></svg></div><ul class="sorts sm"><li>Альстромерия</li><li>Гипсофила</li><li>Гортензия</li><li>Маттиола</li><li>Лимониум</li><li>Статица</li><li>Ранункулюс</li></ul></div>
-    <div class="afoot"><span class="mono">Другие сорта — под заказ</span><button class="pill" data-price>Запросить прайс с наличием</button></div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="s" id="process">
-  <div class="kicker rv"><h2>От заявки до документов ведём партию сами</h2></div>
-  <ol class="steps" id="steps" style="list-style:none;margin:0;padding:0">
-    <li class="step"><span class="n">1</span><h3>Заявка</h3><p>Сорта, длина стебля, количество коробок.</p></li>
-    <li class="step"><span class="n">2</span><h3>Закупка</h3><p>Размещаем заказ на плантациях.</p></li>
-    <li class="step"><span class="n">3</span><h3>Отчёт о закупке</h3><p>Присылаем отчёт: что куплено, с какой плантации, сорт, длина стебля и количество.</p></li>
-    <li class="step"><span class="n">4</span><h3>Доставка</h3><p>Вылет в среду или воскресенье. До склада в СПб обычно 5–6 дней.</p></li>
-    <li class="step"><span class="n">5</span><h3>Получение</h3><p>Забираете со склада или получаете доставкой по России, в СНГ или за рубеж — с полным комплектом документов.</p></li>
-  </ol>
-</section>
-
-<!-- ============ SCHEDULE ============ -->
-<section class="s" id="schedule">
-  <div class="kicker rv"><h2>Вылеты каждую среду и&nbsp;воскресенье</h2><p>Постоянный график — можно планировать продажи заранее.</p></div>
-  <div class="sched rv">
-    <div><div class="week" id="week"></div></div>
-    <div class="next">
-      <span class="mono">Ближайший вылет</span>
-      <div class="d" id="nd">—</div>
-      <dl><dt>На складе в СПб</dt><dd id="na">—</dd><dt>Следующий вылет</dt><dd id="nn">—</dd></dl>
-      <div class="cut"><span class="mono" id="cutL">Приём заявок</span><b id="cutT">—</b><small id="cutD">Заявки принимаем по московскому времени: на рейс в среду — до 23:00 воскресенья, на рейс в воскресенье — до 23:00 среды. Другие сроки подачи заявки обсуждаются индивидуально.</small></div>
-      <small>Даты рассчитаны по графику и ориентировочны. Точные сроки по вашему заказу уточняйте у нас.</small>
-      <button class="pill" data-price>Успеть к этому вылету</button>
     </div>
   </div>
 </section>
@@ -615,7 +626,7 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const CHAIN = [
   {w: 'ЦВЕТЫ',     o: 1, sub: 'со всего мира', sub2: 'по всему миру', nav: 'Главная',      bg: '#EEE8E0', fg: '#17120F', pos: '0%'},
   {w: 'EC CO NL KE IT CL', flags: ['ec','co','nl','ke','it','cl'], o: 4, nav: 'Страны', bg: '#060F22', fg: '#EEF4FF', pos: '-40%', coord: 'Страны', links: ['ecuador.html','colombia.html','netherlands.html','kenya.html','italy.html','chile.html'], name: '<i class="flag ec"></i>Эквадор\n<i class="flag co"></i>Колумбия\n<i class="flag nl"></i>Голландия\n<i class="flag ke"></i>Кения\n<i class="flag it"></i>Италия\n<i class="flag cl"></i>Чили', geo: [{a: 0, b: 2, n: 'ЭКВАДОР', t: '0°13′ ю. ш.\n78°31′ з. д.'}, {a: 3, b: 5, n: 'КОЛУМБИЯ', arms: 1, t: '4°36′ с. ш.\n74°05′ з. д.'}, {a: 6, b: 8, n: 'ГОЛЛАНДИЯ', t: '52°22′ с. ш.\n4°54′ в. д.'}, {a: 9, b: 11, n: 'КЕНИЯ', t: '1°17′ ю. ш.\n36°49′ в. д.'}, {a: 12, b: 14, n: 'ИТАЛИЯ', t: '41°54′ с. ш.\n12°30′ в. д.'}, {a: 15, b: 17, n: 'ЧИЛИ', t: '33°27′ ю. ш.\n70°40′ з. д.'}], text: 'Закупаем напрямую у плантаций. В одной партии может быть несколько ферм — плантация указана в документах по каждой позиции.'},
-  {w: 'ДОМ',       o: 1, nav: 'О себе',      bg: '#3D0A17', fg: '#F5E4E8', pos: '-95%', geo: [{a: 0, b: 3, t: '59°48′ с. ш. · 30°24′ в. д.'}], coord: '59°48′ с. ш.', name: 'Санкт-Петербург · Шушары', text: 'Через 5–6 дней после вылета цветы на нашем складе.'},
+  {w: 'HOME ROSES', o: 1, brand: 1, nav: 'О себе',      bg: '#3D0A17', fg: '#F5E4E8', pos: '-95%', geo: [{a: 0, b: 10, t: '59°48′ с. ш. · 30°24′ в. д.'}], coord: '59°48′ с. ш.', name: 'Санкт-Петербург · Шушары', text: 'Через 5–6 дней после вылета цветы на нашем складе.'},
 ];
 const N = CHAIN.length, TAIL = .3;               // extra scroll to rest on ДОМ
 const nav = document.getElementById('nav'), stage = document.getElementById('stage'), chainEl = document.getElementById('chain'), portal = document.getElementById('portal');
@@ -630,7 +641,7 @@ const ROUTE = `<svg class="wroute" viewBox="0 0 720 96" aria-hidden="true" focus
   <g class="rplane"><g transform="rotate(90) translate(-12 -12)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g></g>
 </svg>`;
 const els = CHAIN.map(c => {
-  const e = document.createElement('div'); e.className = 'word fill' + (c.flags ? ' flagword' : '');
+  const e = document.createElement('div'); e.className = 'word fill' + (c.flags ? ' flagword' : '') + (c.brand ? ' brand' : '');
   const lt = (ch, i) => i === c.o ? `<span class="o">${ch}</span>` : ch;
   e.innerHTML = (c.flags ? c.w.split(/[  ]/).map((t, k) => `<span class="cc ${c.flags[k]}">${[...t].map((ch, q) => lt(ch, k * 3 + q)).join('')}</span>`).join(' ') : [...c.w].map(lt).join('')) + (c.sub ? `<small class="wsub">${c.sub}</small>` : '') + (c.sub2 ? `<small class="wsub2">${c.sub2}</small>` + ROUTE : '');
   e.style.backgroundPositionX = c.pos; if (c.links) { e.setAttribute('role', 'img'); e.setAttribute('aria-label', 'Эквадор, Колумбия, Голландия, Кения, Италия, Чили'); const im = new Image(); im.className = 'oarms'; im.alt = ''; im.src = 'img/co-arms.svg'; e.appendChild(im); } wordsEl.appendChild(e); return e;
@@ -691,12 +702,12 @@ function charRect(el, a, b) {
   return range.getBoundingClientRect();
 }
 const oarms = els[1].querySelector('.oarms');
-const twins = CHAIN.map((c, j) => { const t = els[j].cloneNode(true); t.className = 'word solid'; t.style.backgroundPositionX = ''; wordsEl.appendChild(t); return t; });
+const twins = CHAIN.map((c, j) => { const t = els[j].cloneNode(true); t.className = 'word solid' + (c.brand ? ' brand' : ''); t.style.backgroundPositionX = ''; wordsEl.appendChild(t); return t; });
 const PHOTO = ['', 'img/p38.webp', 'img/p10.webp'];
 PHOTO.forEach(src => { if (src) { const im = new Image(); im.src = src; im.decode && im.decode().catch(() => {}); } });
 const worlds = document.getElementById('worlds');
 worlds.innerHTML = CHAIN.map((c, j) => `<button data-j="${j}">${c.nav}</button>`).join('');
-let G = [], W = 0, H = 0, D = 0, CY = 0, Gmax = 0, textTop = 600, introTop = 600;
+let G = [], W = 0, H = 0, D = 0, CY = 0, HY = 0, Gmax = 0, textTop = 600, introTop = 600;
 // rasterise the «О» once and find its counter (the hole): centre and diameter relative to the letter's box
 const holeCv = document.createElement('canvas'), holeCtx = holeCv.getContext('2d', {willReadFrequently: true});
 function counter(span) {
@@ -721,6 +732,7 @@ function counter(span) {
   return {x: (l + r + 1) / 2, y: (t + b + 1) / 2, d: Math.min(r - l + 1, b - t + 1)};
 }
 let measuring2 = false, lastIntroTop = -1;
+const isLastWord = e => e === els[N - 1];
 function measure() {
   W = stage.clientWidth; H = stage.clientHeight; D = Math.hypot(W, H) * 1.04;
   // measure the tallest text block (the plantations world) up front with an invisible copy, so the layout never jumps
@@ -733,12 +745,16 @@ function measure() {
   const mob = W < 900 && H > 520;   // landscape phones use the compact desktop-like layout
   const maxWordH0 = Math.max(110, introTop - (mob ? 56 : 72) - (mob ? 165 : 96)), maxWordH = Math.max(110, textTop - (mob ? 56 : 72) - (mob ? 165 : 96));   // a word never grows into the text below it (the first word only has the intro under it)
   let cy0 = 0;
+  // the last word shares its screen with the flight schedule: it gets the room between the header and that block
+  const homeTop = document.getElementById('home').offsetTop, headH = nav.offsetHeight, homeRoom = homeTop - headH;
   G = els.map(e => {
     e.style.transform = 'none'; e.style.fontSize = '';
-    const fit = W * (W < 900 ? .94 : .74), r0 = e.getBoundingClientRect();
+    let fit = W * (W < 900 ? .94 : .74);
+    if (isLastWord(e) && W >= 1061) fit = Math.min(fit, W - 2 * document.getElementById('snav').offsetWidth - 32);   // не заезжает на боковое меню
+    const r0 = e.getBoundingClientRect();
     if (r0.width > fit) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * fit / r0.width + 'px';
     const rh = e.getBoundingClientRect().height;
-    const first = e === els[0], lim = first ? maxWordH0 : Math.min(maxWordH, Math.max(110, 2 * (textTop - (mob ? 56 : 72) - cy0)));
+    const first = e === els[0], lim = first ? maxWordH0 : e === els[N - 1] ? Math.max(30, homeRoom - 62) : Math.min(maxWordH, Math.max(110, 2 * (textTop - (mob ? 56 : 72) - cy0)));
     const need = first ? rh + e.getBoundingClientRect().width * 96 / 720 + 14 : rh;   // the first word also carries the flight route under it
     if (need > lim) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * lim / need + 'px';
     if (first) cy0 = Math.max((mob ? 165 : 90) + e.getBoundingClientRect().height / 2, Math.min(H * (mob ? .56 : .4), introTop - (mob ? 56 : 72) - e.getBoundingClientRect().height / 2));
@@ -757,8 +773,9 @@ function measure() {
   // phones have room for latitude only under each code
   GEO.forEach(list => list.forEach(c => { c.i.textContent = W < 900 ? c.t.split('\n')[0].replace(W < 460 ? / ([сю])[.] ш[.]$/ : /$^/, '$1') : c.t; }));
   // words sit centred, but always above the bottom text (with room for the coordinate captions), on phones and desktops
-  const gapB = mob ? 84 : 76, routeH = G[0].w * 96 / 720 + 14, lowest = G.map((g, j) => (j === 0 ? introTop - routeH : textTop) - gapB - g.h / 2);
+  const gapB = mob ? 84 : 76, routeH = G[0].w * 96 / 720 + 14, lowest = G.slice(0, -1).map((g, j) => (j === 0 ? introTop - routeH : textTop) - gapB - g.h / 2);
   CY = Math.max((mob ? 165 : 90) + Gmax / 2, Math.min(H * (mob ? .56 : .4), ...lowest));
+  HY = headH + (homeRoom - 30) / 2;   // 30px: the coordinates under the word
   // the scroll cue hangs right under the last letter of the word
   const introEl = document.getElementById('intro');
   introEl.style.setProperty('--cueup', Math.max(0, introEl.offsetTop - (CY + Gmax / 2) - 10 - routeH) + 'px');   // below the flight route
@@ -771,7 +788,7 @@ function measure() {
   // ...and at the right edge of the first word (not of the screen), so it never sits on the side menu
   const introR = introEl.getBoundingClientRect().right, wl = W >= 900 && worlds.offsetParent ? worlds.getBoundingClientRect().left : Infinity;
   introEl.style.setProperty('--cuer', Math.max(0, introR - (W / 2 + G[0].w / 2), introR - (wl - 24)) + 'px');
-  D = 2 * Math.hypot(W / 2, Math.max(CY, H - CY)) * 1.04;
+  D = 2 * Math.hypot(W / 2, Math.max(CY, H - CY, HY, H - HY)) * 1.04;
   portal.style.width = portal.style.height = D + 'px';
   // the right margin of the facts depends on --cuer and may change the block's height: measure once more if it did
   if (!measuring2 && Math.abs(introEl.offsetTop - lastIntroTop) > 2) { lastIntroTop = introEl.offsetTop; measuring2 = true; measure(); measuring2 = false; }
@@ -797,7 +814,7 @@ const fw = document.getElementById('fworld'), priceBtn = nav.querySelector('[dat
 let fOn = false, fLabel = '';
 const fLoad = () => { if (!fw.getAttribute('src')) fw.src = fw.dataset.src; };
 addEventListener('load', () => setTimeout(fLoad, 1500));
-const paintPrice = () => { priceBtn.textContent = fOn && fLabel.startsWith('Заявка') ? fLabel : 'Запросить прайс'; };
+const paintPrice = () => { priceBtn.textContent = fOn && fLabel.startsWith('Корзина') ? fLabel : 'Запросить прайс'; };
 function flowersScreen(o) {
   if (o > 0) fLoad();
   fw.style.opacity = o; fw.style.visibility = o > 0 ? 'visible' : 'hidden'; fw.style.pointerEvents = o > .9 ? 'auto' : 'none';
@@ -813,7 +830,7 @@ window.hrGo = dir => {
 };
 window.hrScroll = ev => { if (!lenis || RM) return scrollBy(0, ev.deltaY); snapScroll({deltaY: ev.deltaY, event: ev}); };
 document.addEventListener('click', e => {
-  if (!fOn || !fLabel.startsWith('Заявка') || !e.target.closest('#nav [data-price]') || !fw.contentWindow.hrOrder) return;
+  if (!fOn || !fLabel.startsWith('Корзина') || !e.target.closest('#nav [data-price]') || !fw.contentWindow.hrOrder) return;
   e.preventDefault(); e.stopImmediatePropagation(); fw.contentWindow.hrOrder();
 }, true);
 function chainFrame() {
@@ -821,7 +838,8 @@ function chainFrame() {
   const p = clamp(-r.top / span), T = p * (N - 1 + TAIL);
   const i = Math.min(N - 1, Math.floor(T)), u = clamp(T - i), last = i === N - 1;
   oarms.style.opacity = i === 1 ? 1 - seg(u, 0, .1) : 1;
-  const C = [W / 2, CY], g = G[i];
+  const cyOf = j => j === N - 1 ? HY : CY;
+  const C = [W / 2, cyOf(i)], Cn = [W / 2, cyOf(Math.min(N - 1, i + 1))], g = G[i];
   const left = C[0] - g.w / 2, top = C[1] - g.h / 2, Pi = [left + g.ox, top + g.oy];
   els.forEach((e, j) => { e.style.visibility = (j === i || j === i + 1) ? 'visible' : 'hidden'; e.style.opacity = 1; });
   twins.forEach(t => t.style.visibility = 'hidden');
@@ -836,9 +854,9 @@ function chainFrame() {
     const n = G[i + 1];
     // zoom factor: next word must sit inside the «О», and the portal disc must start inside the counter
     const K = Math.max(n.w / (g.hd * .8), D / (g.hd * .97)), e = ease(u), k = Math.pow(K, e);
-    const tx = left - (Pi[0] - C[0]) * e + (k - 1) * (left - Pi[0]), ty = top - (Pi[1] - C[1]) * e + (k - 1) * (top - Pi[1]);
+    const tx = left - (Pi[0] - Cn[0]) * e + (k - 1) * (left - Pi[0]), ty = top - (Pi[1] - Cn[1]) * e + (k - 1) * (top - Pi[1]);
     els[i].style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
-    const s = k / K, cx = Pi[0] - (Pi[0] - C[0]) * e, cy = Pi[1] - (Pi[1] - C[1]) * e;
+    const s = k / K, cx = Pi[0] - (Pi[0] - Cn[0]) * e, cy = Pi[1] - (Pi[1] - Cn[1]) * e;
     els[i + 1].style.zIndex = 2;
     els[i + 1].style.transform = `translate(${cx - n.w * s / 2}px,${cy - n.h * s / 2}px) scale(${s})`;
     portal.style.visibility = 'visible';
@@ -865,15 +883,14 @@ function chainFrame() {
   const cw = !last && u > .78 ? CHAIN[i + 1] : CHAIN[i];
   if (stage.style.color !== cw.fg) stage.style.color = cw.fg;
   const inChain = r.bottom > 60, ct = document.getElementById('contacts').getBoundingClientRect().top < 60;
-  const rr = document.getElementById('route').getBoundingClientRect(), inRoute = rr.top < 60 && rr.bottom > 60;
   nav.classList.toggle('bar', r.bottom < innerHeight - 2);
-  setVar('--fg', inChain ? cw.fg : inRoute ? '#ECE6D8' : ct ? '#F5E4E8' : '#17120F'); setVar('--bg', inChain ? cw.bg : inRoute ? '#1D3A2F' : ct ? '#3D0A17' : '#EEE8E0');
+  setVar('--fg', inChain ? cw.fg : ct ? '#F5E4E8' : '#17120F'); setVar('--bg', inChain ? cw.bg : ct ? '#3D0A17' : '#EEE8E0');
   // texts
   const focus = !last && u > .78 ? i + 1 : i;
   document.getElementById('intro').style.opacity = 1 - seg(T, .02, .16);
   document.getElementById('intro').style.pointerEvents = T < .1 ? 'auto' : 'none';
   if (focus > 0) showPlace(focus);
-  place.style.opacity = focus === 0 || (last && u > .04) ? 0 : (u > .3 && u < .78 && !last ? 1 - seg(u, .3, .55) : 1);
+  place.style.opacity = focus === 0 || focus === N - 1 ? 0 : (u > .3 && u < .78 && !last ? 1 - seg(u, .3, .55) : 1);
   const home = document.getElementById('home'); home.style.opacity = last ? seg(u, .04, .16) : 0; home.style.pointerEvents = last && u > .08 ? 'auto' : 'none';
   place.classList.toggle('live', focus === 1 && +place.style.opacity > .9);
   [...worlds.children].forEach((b, j) => b.classList.toggle('on', j === focus));
@@ -888,7 +905,7 @@ function chainFrame() {
     const vis = seg(t, -.12, .05) * (1 - seg(t, .25, .55));
     const side = c.k === 0 ? -1 : 1, mob = W < 900;
     const cwid = c.el.offsetWidth, chei = cwid * 4 / 3 + 30;
-    const bx = mob ? (c.k === 0 ? W * .06 : W * .94 - cwid) : (c.k === 0 ? W * .1 : W * .86 - cwid), by = mob ? (c.k === 0 ? H * .13 : H * .6) : (c.k === 0 ? Math.max(84, H * .5 - G[c.j].h / 2 - chei - 10) : Math.min(H - chei - 20, H * .5 + G[c.j].h / 2 + 64));
+    const bx = mob ? (c.k === 0 ? W * .06 : W * .94 - cwid) : (c.k === 0 ? Math.max(W * .1, Math.min(232, Math.max(190, W * .15)) + 12) : W * .86 - cwid), by = mob ? (c.k === 0 ? H * .13 : H * .6) : (c.k === 0 ? Math.max(84, H * .5 - G[c.j].h / 2 - chei - 10) : Math.min(H - chei - 20, H * .5 + G[c.j].h / 2 + 64));
     const push = Math.max(0, t) * 260 * side;
     c.el.style.opacity = vis;
     c.el.style.transform = `translate(${bx + push}px,${by + Math.max(0, t) * 60 * side}px) rotate(${side * (2 + t * 4)}deg)`;
@@ -896,7 +913,7 @@ function chainFrame() {
 }
 worlds.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const j = +b.dataset.j, span = chainEl.offsetHeight - innerHeight, y = chainEl.offsetTop + span * (j / (N - 1 + TAIL));
+  const j = +b.dataset.j, span = chainEl.offsetHeight - innerHeight, y = chainEl.offsetTop + span * (j === N - 1 ? 1 : j / (N - 1 + TAIL));   // «О себе» открывается сразу с расписанием
   lenis ? lenis.scrollTo(y, {duration: 2.2}) : scrollTo({top: y, behavior: 'smooth'});
 });
 
@@ -914,174 +931,14 @@ document.getElementById('pname').addEventListener('click', e => {
 });
 addEventListener('pageshow', e => { if (e.persisted) veil.classList.remove('go'); });
 
-  /* ---------- globe ---------- */
-  (function globe() {
-    const cv = document.getElementById('globe'), ctx = cv.getContext('2d');
-    const D2R = Math.PI / 180;
-    const P = {ec:[-78.5, -0.2], co:[-74.1, 4.7], nl:[4.9, 52.4], ke:[36.8, -1.3], it:[12.5, 41.9], cl:[-70.7, -33.5], spb:[30.3, 59.9]};
-    const LABELS = [
-      {p:P.ec, t:'Эквадор', sub:'0°13′ ю. ш.', dx:-14, dy:16, al:'right'},
-      {p:P.co, t:'Колумбия', sub:'4°36′ с. ш.', dx:14, dy:-6, al:'left'},
-      {p:P.nl, t:'Голландия', sub:'52°22′ с. ш.', dx:-12, dy:20, al:'right'},
-      {p:P.ke, t:'Кения', sub:'1°17′ ю. ш.', dx:14, dy:16, al:'left'},
-      {p:P.it, t:'Италия', sub:'41°54′ с. ш.', dx:12, dy:18, al:'left'},
-      {p:P.cl, t:'Чили', sub:'33°27′ ю. ш.', dx:-12, dy:16, al:'right'},
-      {p:P.spb, t:'Санкт-Петербург', sub:'59°48′ с. ш. · склад', dx:14, dy:-14, al:'left', main:true},
-    ];
-    const xyz = ([lon, lat]) => [Math.cos(lat * D2R) * Math.cos(lon * D2R), Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R)];
-    const toLL = ([x, y, z]) => [Math.atan2(y, x) / D2R, Math.asin(Math.max(-1, Math.min(1, z))) / D2R];
-    const slerp = (a, b) => { const A = xyz(a), B = xyz(b), d = Math.acos(A[0] * B[0] + A[1] * B[1] + A[2] * B[2]);
-      return {d, at: t => { const s1 = Math.sin((1 - t) * d) / Math.sin(d), s2 = Math.sin(t * d) / Math.sin(d); return toLL([A[0] * s1 + B[0] * s2, A[1] * s1 + B[1] * s2, A[2] * s1 + B[2] * s2]); }}; };
-    const ROUTES = [P.ec, P.co, P.nl, P.ke, P.it, P.cl].map((from, i) => {
-      const g = slerp(from, P.spb), N = 90, alt = Math.max(.1, .05 + .2 * g.d);
-      return {delay: i * 1.3, home: i === 2, pts: Array.from({length:N + 1}, (_, k) => ({ll:g.at(k / N), h:1 + alt * Math.sin(Math.PI * k / N)}))};
-    });
-    let W, dpr, R, R0, cx, cy, lon0 = 0, lat0 = 0, land = null, landAlpha = 0;
-    // scroll camera: starts over the plantations, then flies to Europe and leans in on Holland -> Saint Petersburg
-    const camT = () => { const r = cv.getBoundingClientRect(); return ease(Math.max(0, Math.min(1, (innerHeight - (r.top + r.height / 2)) / (innerHeight * .6)))); };
-    const view = () => { const e = camT(); return {l: -64 + 80 * e + lon0 + (RM ? 0 : 6 * (1 - e) * Math.sin(idle / 6000)), p: 10 + 42 * e + lat0, z: 1 + .85 * e}; };
-    // orthographic projection
-    const proj = (ll, v, k = 1) => {
-      const l = (ll[0] - v.l) * D2R, p = ll[1] * D2R, p0 = v.p * D2R;
-      const cp = Math.cos(p), cosc = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * cp * Math.cos(l);
-      const x = cp * Math.sin(l), y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * cp * Math.cos(l);
-      return [cx + x * R * k, cy - y * R * k, cosc, (x * x + y * y) * k * k];
-    };
-    const resize = () => {
-      W = cv.clientWidth; dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = cv.height = Math.round(W * dpr); R = R0 = W * dpr * .37; cx = cy = W * dpr / 2;
-      if (!running) draw(performance.now());
-    };
-    // real coastlines: Natural Earth 110m land (world-atlas)
-    const geo = d3.geoOrthographic().clipAngle(90).precision(.4), gpath = d3.geoPath(geo, ctx);
-    const cap = (lat, south) => d3.geoCircle().center([0, south ? -90 : 90]).radius(south ? 90 + lat : 90 - lat).precision(2)();
-    const CLIMATE = [ // painted from the equator outwards; every cap stays smaller than a hemisphere
-      [[cap(14), cap(-14, true)], '#6B7656'],                 // temperate
-      [[cap(14), cap(34)], '#9C8A66', 'evenodd'],             // northern deserts
-      [[cap(-18, true), cap(-34, true)], '#958566', 'evenodd'],
-      [[cap(50), cap(66)], '#5A6650', 'evenodd'],             // taiga
-      [[cap(66), cap(-60, true)], '#D4D8CF'],                 // ice
-    ];
-    fetch('vendor/land-110m.json').then(r => r.json())
-      .then(t => { land = topojson.feature(t, t.objects.land); if (!running) draw(performance.now()); }).catch(() => {});
 
-    const plane = new Path2D('M14 0 C14 -1.3 12.5 -2 11 -2 L4 -2 L-3 -11 L-6 -11 L-2 -2 L-9 -2 L-12 -6 L-14 -6 L-12 0 L-14 6 L-12 6 L-9 2 L-2 2 L-6 11 L-3 11 L4 2 L11 2 C12.5 2 14 1.3 14 0Z');
-    let idle = 0, last = 0, t0 = null, running = false, dragging = null, seen = false;
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-    function draw(now) {
-      if (!R) return;
-      if (t0 === null) t0 = now;
-      const t = RM ? 99 : (now - t0) / 1000, v = view();
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      R = R0 * v.z;
-      geo.rotate([-v.l, -v.p]).scale(R).translate([cx, cy]);
-      // atmosphere
-      let g = ctx.createRadialGradient(cx, cy, R * .95, cx, cy, R * 1.22);
-      g.addColorStop(0, 'rgba(150,200,220,.28)'); g.addColorStop(1, 'rgba(150,200,220,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, 7); ctx.fill();
-      // ocean
-      g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .05, cx, cy, R);
-      g.addColorStop(0, '#2B4E5C'); g.addColorStop(.65, '#16303A'); g.addColorStop(1, '#0B1A20');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      // graticule
-      ctx.beginPath(); gpath(d3.geoGraticule10()); ctx.strokeStyle = 'rgba(236,230,216,.05)'; ctx.lineWidth = dpr; ctx.stroke();
-      // land with soft climate zones
-      if (land) {
-        landAlpha = Math.min(1, landAlpha + .05);
-        ctx.save(); ctx.globalAlpha = landAlpha; ctx.beginPath(); gpath(land); ctx.clip();
-        ctx.fillStyle = '#56684A'; ctx.fillRect(0, 0, cv.width, cv.height);   // tropics
-        ctx.filter = `blur(${5 * dpr}px)`;
-        CLIMATE.forEach(([caps, col, rule]) => { ctx.beginPath(); caps.forEach(c => gpath(c)); ctx.fillStyle = col; ctx.fill(rule); });
-        ctx.filter = 'none'; ctx.restore();
-        ctx.globalAlpha = landAlpha; ctx.beginPath(); gpath(land); ctx.strokeStyle = 'rgba(20,30,25,.35)'; ctx.lineWidth = .8 * dpr; ctx.stroke(); ctx.globalAlpha = 1;
-      }
-      // sunlight and terminator shadow
-      g = ctx.createRadialGradient(cx - R * .45, cy - R * .5, 0, cx, cy, R * 1.05);
-      g.addColorStop(0, 'rgba(255,255,255,.14)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(243,237,228,.18)'; ctx.lineWidth = 1.2 * dpr; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
-
-      // routes
-      ROUTES.forEach(rt => {
-        const scr = rt.pts.map(p => proj(p.ll, v, p.h));
-        const vis = q => q[2] > 0 || q[3] > 1;
-        const reveal = Math.max(0, Math.min(1, (t - .4 - rt.delay * .5) / 1.8)), nShow = Math.floor(ease(reveal) * (scr.length - 1));
-        // faint full path
-        const s0 = scr[0], s1 = scr[scr.length - 1], lg = ctx.createLinearGradient(s0[0], s0[1], s1[0], s1[1]);
-        lg.addColorStop(0, 'rgba(240,122,146,.95)'); lg.addColorStop(1, 'rgba(217,185,140,.95)');
-        ctx.beginPath(); scr.slice(0, nShow + 1).forEach((q, k) => vis(q) && (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
-        ctx.lineCap = 'round'; ctx.strokeStyle = `rgba(240,122,146,${rt.home ? .25 : .14})`; ctx.lineWidth = (rt.home ? 9 : 6) * dpr; ctx.stroke();
-        if (!rt.home) ctx.setLineDash([5 * dpr, 6 * dpr]);
-        ctx.strokeStyle = lg; ctx.lineWidth = (rt.home ? 2.6 : 1.8) * dpr; ctx.stroke();
-        ctx.setLineDash([]);
-        if (reveal < 1) return;
-        // plane + glowing trail
-        const T = 5.5, u = RM ? .58 : ease(((t - rt.delay) % T + T) % T / T), pos = u * (scr.length - 1), k = Math.floor(pos);
-        const tail = Math.max(0, k - 28);
-        for (let j = tail; j < k; j++) {
-          const a = scr[j], b = scr[j + 1]; if (!vis(a) || !vis(b)) continue;
-          const f = (j - tail) / Math.max(1, k - tail);
-          ctx.strokeStyle = `rgba(255,214,224,${f})`; ctx.lineWidth = (1.2 + f * 3) * dpr;
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-        }
-        const a = scr[Math.min(k, scr.length - 2)], b = scr[Math.min(k + 1, scr.length - 1)], fr = pos - k;
-        if (vis(a)) {
-          const x = a[0] + (b[0] - a[0]) * fr, y = a[1] + (b[1] - a[1]) * fr, ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-          const fade = Math.min(1, u * 12, (1 - u) * 12);
-          ctx.save(); ctx.globalAlpha = fade; ctx.translate(x, y); ctx.rotate(ang); ctx.scale((rt.home ? 1.3 : 1.1) * dpr, (rt.home ? 1.3 : 1.1) * dpr);
-          ctx.shadowColor = 'rgba(240,122,146,.9)'; ctx.shadowBlur = 14 * dpr; ctx.fillStyle = '#FFF4EA'; ctx.fill(plane); ctx.restore();
-        }
-      });
-      // markers + labels
-      LABELS.forEach(L => {
-        const q = proj(L.p, v); if (q[2] <= 0) return;
-        const col = L.main ? '217,185,140' : '240,122,146', r0 = (L.main ? 6 : 4.2) * dpr;
-        const ph = RM ? .5 : (((t * .55 + (L.main ? .5 : L.p[0] / 50)) % 1) + 1) % 1;
-        ctx.strokeStyle = `rgba(${col},${1 - ph})`; ctx.lineWidth = 1.4 * dpr; ctx.beginPath(); ctx.arc(q[0], q[1], r0 + ph * 18 * dpr, 0, 7); ctx.stroke();
-        const gl = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r0 * 4); gl.addColorStop(0, `rgba(${col},.55)`); gl.addColorStop(1, `rgba(${col},0)`);
-        ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(q[0], q[1], r0 * 4, 0, 7); ctx.fill();
-        ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(q[0], q[1], r0, 0, 7); ctx.fill();
-        ctx.textAlign = L.al; ctx.shadowColor = 'rgba(0,0,0,.85)'; ctx.shadowBlur = 8 * dpr;
-        ctx.font = `700 ${(L.main ? 14 : 12.5) * dpr}px "Golos Text", sans-serif`; ctx.fillStyle = '#F3EDE4';
-        // flip the label to the other side when it would run off the canvas
-        let dx = L.dx * dpr, al = L.al;
-        // small globe (phones): latitudes are already in the list above, keep only «склад»
-        const sub = W < 480 ? (L.main ? 'склад' : '') : L.sub;
-        let tw = ctx.measureText(L.t).width;
-        if (sub) { const f = ctx.font; ctx.font = `400 ${10 * dpr}px "Martian Mono", monospace`; tw = Math.max(tw, ctx.measureText(sub).width); ctx.font = f; }
-        if (al === 'left' && q[0] + dx + tw > cv.width - 4 * dpr) { al = 'right'; dx = -dx; }
-        if (al === 'right' && q[0] + dx - tw < 4 * dpr) { al = 'left'; dx = -dx; }
-        ctx.textAlign = al;
-        ctx.fillText(L.t, q[0] + dx, q[1] + L.dy * dpr);
-        if (sub) { ctx.font = `400 ${10 * dpr}px "Martian Mono", monospace`; ctx.fillStyle = '#D9B98C'; ctx.fillText(sub, q[0] + dx, q[1] + (L.dy + 15) * dpr); }
-        ctx.shadowBlur = 0;
-      });
-    }
-    function loop(now) {
-      if (!running) return;
-      if (!dragging) idle += now - (last || now);
-      last = now; draw(now); requestAnimationFrame(loop);
-    }
-    new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && !RM && !running) { if (!seen) { seen = true; t0 = null; } running = true; last = 0; requestAnimationFrame(loop); }
-      if (!e.isIntersecting) running = false;
-    })).observe(cv);
-    // drag to rotate
-    cv.addEventListener('pointerdown', e => { dragging = {x:e.clientX, y:e.clientY, l:lon0, p:lat0}; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const k = 180 / (R / dpr) / Math.PI;
-      lon0 = dragging.l - (e.clientX - dragging.x) * k; lat0 = Math.max(-30, Math.min(30, dragging.p + (e.clientY - dragging.y) * k));
-      if (!running) draw(performance.now());
-    });
-    const up = () => { dragging = null; };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    new ResizeObserver(resize).observe(cv);
-    if (RM) addEventListener('scroll', () => draw(performance.now()), {passive: true});
-    document.fonts && document.fonts.ready.then(() => !running && draw(performance.now()));
-  })();
-
+/* «О себе»: переключатель «Вылеты / Форматы», блоки лежат друг на друге, поэтому слово «ДОМ» не прыгает */
+const tabs2 = [...document.querySelectorAll('.tabs2 button')];
+tabs2.forEach(b => b.addEventListener('click', () => tabs2.forEach(t => {
+  t.setAttribute('aria-pressed', t === b);
+  document.getElementById(t.getAttribute('aria-controls')).classList.toggle('off', t !== b);
+})));
 
 /* ---------- sections ---------- */
 document.getElementById('reel').innerHTML = (h => h + h)(document.getElementById('reel').dataset.photos.split(',').map(n => `<img src="img/w/p${n}.webp" alt="Цветы в коробке на складе HOME ROSES" loading="lazy">`).join(''));
@@ -1124,26 +981,15 @@ if (GS) {
       ol.classList.remove('rv');
       gsap.from(ol.children, {opacity: 0, y: 24, duration: .9, ease: 'power3.out', stagger: .12, scrollTrigger: {trigger: ol, start: 'top 85%', once: true}});
     });
-    // assortment: each flower is drawn with one line, then its buds/dots appear
-    document.querySelectorAll('.assort .grp').forEach(g => {
-      const lines = g.querySelectorAll('.fl .ln'), dots = g.querySelectorAll('.fl .dt');
-      lines.forEach(l => { const n = l.getTotalLength(); l.style.strokeDasharray = n; l.style.strokeDashoffset = n; });
-      const tl = gsap.timeline({scrollTrigger: {trigger: g, start: 'top 85%', once: true}});
-      tl.to(lines, {strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', stagger: .12});
-      if (dots.length) tl.from(dots, {opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(2)', stagger: .03}, '-=.8');
-    });
     // photo-filled words: the photo slides inside the letters with the scroll
     document.querySelectorAll('.fmt .big, .homeword').forEach(b => gsap.fromTo(b, {backgroundPositionY: '0%'},
       {backgroundPositionY: '100%', ease: 'none', scrollTrigger: {trigger: b, start: 'top bottom', end: 'bottom top', scrub: true}}));
   });
 }
-const rv = [...document.querySelectorAll('.rv')], stepsEl = document.getElementById('steps'), steps = [...stepsEl.children];
+const rv = [...document.querySelectorAll('.rv')];
 function sectionsFrame() {
   const vh = innerHeight;
   rv.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < vh * .86) el.classList.add('in'); });
-  const sr = stepsEl.getBoundingClientRect(), sp = clamp((vh * .75 - sr.top) / (sr.height + vh * .25));
-  stepsEl.style.setProperty('--prog', sp * 100 + '%');
-  steps.forEach((s, i) => s.classList.toggle('on', sp >= i / (steps.length - 1) - .02));
 }
 
 /* ---------- loop ---------- */
@@ -1152,6 +998,7 @@ const lenis = window.Lenis ? new Lenis({lerp: .085, virtualScroll: e => snapScro
 const snapStops = () => { const top = chainEl.offsetTop, span = chainEl.offsetHeight - innerHeight; return [top, top + span / (N - 1 + TAIL), top + span, top + chainEl.offsetHeight]; };
 let snapBusy = false, needQuiet = false, lastWheel = 0, touchAcc = 0, touchFresh = true;
 function snapScroll({deltaY, event}) {
+  if (document.body.classList.contains('menu')) return false;
   if (RM) return true;
   const y = scrollY, st = snapStops(), end = st[st.length - 1];
   if (!(y < end - 2 || (deltaY < 0 && y <= end + 2))) return true;           // below the chain: ordinary scrolling
@@ -1197,6 +1044,16 @@ if (GS && lenis) lenis.on('scroll', ScrollTrigger.update);
   else requestAnimationFrame(frame);
 });
 addEventListener('resize', measure);
+// «Назад» со страниц стран: сразу открываем экран «Все цветы»
+if (location.hash === '#flowers') {
+  history.scrollRestoration = 'manual';
+  addEventListener('load', () => setTimeout(() => {
+    measure();
+    const y = chainEl.offsetTop + (chainEl.offsetHeight - innerHeight) / (N - 1 + TAIL);
+    lenis ? lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y);
+    history.replaceState(null, '', location.pathname + location.search);   // обновление страницы начнёт сверху
+  }, 120));
+}
 // preview helpers: ?p=0..1 scrolls through the chain, ?y=n jumps n screens down
 const Q = new URLSearchParams(location.search);
 if (Q.has('shot')) document.documentElement.classList.add('shot-mode');
@@ -1205,6 +1062,30 @@ if (Q.has('p') || Q.has('y')) addEventListener('load', () => setTimeout(() => {
   lenis ? lenis.scrollTo(y, {immediate: true}) : scrollTo(0, y);
   if (Q.has('shot')) rv.forEach(el => el.classList.add('in'));
 }, 400));
+/* ---------- side navigation ---------- */
+(() => {
+  const side = document.getElementById('snav'), burger = document.querySelector('.burger');
+  const items = [...side.querySelectorAll('a,button')];
+  const toggle = open => { document.body.classList.toggle('menu', open); burger.setAttribute('aria-expanded', open); if (lenis) open ? lenis.stop() : lenis.start(); };
+  burger.addEventListener('click', () => toggle(true));
+  document.querySelector('.scrim').addEventListener('click', () => toggle(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  // closing comes first (capture), so the smooth scroll below is not blocked by the stopped scroller
+  side.addEventListener('click', e => { if (e.target.closest('a,button')) toggle(false); }, true);
+  side.addEventListener('click', e => { const b = e.target.closest('[data-world]'); if (b) worlds.children[+b.dataset.world].click(); });
+  const mark = () => {
+    const inChain = chainEl.getBoundingClientRect().bottom > innerHeight * .5;
+    let on = null;
+    if (inChain) on = items[Math.max(0, [...worlds.children].findIndex(b => b.classList.contains('on')))];
+    else items.forEach(a => { const t = a.hash && document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < innerHeight * .45) on = a; });
+    if (!inChain && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = items[items.length - 1];
+    items.forEach(a => { a.classList.toggle('on', a === on); a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+    document.body.classList.toggle('below', chainEl.getBoundingClientRect().bottom < innerHeight - 2);
+  };
+  addEventListener('scroll', mark, {passive: true}); addEventListener('resize', mark);
+  setInterval(mark, 400);   // the first screens change under a smooth scroll that has already ended
+  mark();
+})();
 })();
 </script>
 </body>

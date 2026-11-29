@@ -1,0 +1,143 @@
+/* Единые шрифты всего сайта. Подключается последним.
+   Два семейства: Unbounded — заголовки и названия разделов, Golos Text — всё остальное.
+   Шесть уровней: h2 · h3 · вводный текст · основной · мелкий · подпись. */
+:root{
+  --f-head:Unbounded,system-ui,sans-serif;
+  --f-text:"Golos Text",system-ui,sans-serif;
+  --t-h2:clamp(28px,3.3vw,48px);
+  --t-h3:clamp(19px,1.6vw,24px);
+  --t-lead:clamp(17px,1.35vw,20px);
+  --t-body:16px;
+  --t-small:14px;
+  --t-label:11px;
+}
+
+/* ---------- h2: заголовок раздела ---------- */
+.kicker h2,.route h2,.why h2,.why h2 span,.sec h2,.dlg h3,.vd h3,.vd #vdn,.next .d,.yarate b,.place .coord{
+  font-family:var(--f-head)!important;font-style:normal!important;font-weight:300!important;font-size:var(--t-h2)!important;line-height:1.12!important;letter-spacing:-.03em!important}
+
+/* ---------- h3: подзаголовки, пункты списков, крупные значения ---------- */
+.why h3,.faq summary,.week b,.cut b,.cold b,.legs b,.cats b,.facts b,.ifacts b,.end h2,.cn span{
+  font-family:var(--f-head)!important;font-style:normal!important;font-weight:400!important;font-size:var(--t-h3)!important;line-height:1.25!important;letter-spacing:-.02em!important}
+.ifacts b,.facts b{font-size:clamp(15px,1.3vw,19px)!important}
+
+/* ---------- вводный текст под заголовком ---------- */
+.kicker p,.route p,.intro .isub,.place p,.place .tap,.lead,.plead{
+  font-family:var(--f-text)!important;font-style:normal!important;font-weight:400!important;font-size:var(--t-lead)!important;line-height:1.55!important;letter-spacing:0!important}
+
+/* ---------- основной и мелкий текст ---------- */
+.fmt p,.why li p,.faq details p,.vd-f dd,.cats span,.mini p,.fmt .go,.yarate .go{font-family:var(--f-text);font-size:var(--t-body)!important;line-height:1.55}
+.sec h2 + .note,.note,footer,.snav a,.snav button,.back,.pill,.nav .pill,.tab,.chip,.next small,.search input{font-size:var(--t-small)!important}
+
+/* названия сортов на карточках */
+.vr figcaption b,.card h2{font-family:var(--f-text)!important;font-style:normal!important;font-weight:500!important;font-size:clamp(15px,1.3vw,18px)!important;line-height:1.3!important;letter-spacing:0!important}
+
+/* ---------- подписи ---------- */
+.mono,.vr figcaption span,.vr figcaption .tag,.vd-f dt,.tab i,.chip i,.prem-pill i,.cn i,.cn em,.geo span,.ifacts span,.clist .lat,.md,footer p,.ywidget a{
+  font-family:var(--f-text)!important;font-style:normal!important;font-weight:500;letter-spacing:.07em}
+.mono,.vr figcaption span,.vr figcaption .tag,.vd-f dt,.ifacts span{font-size:var(--t-label)!important}
+.wroute{font-family:var(--f-text)!important}
+
+/* крупные слова-фотографии в «Форматах»: в одну строку, соразмерно заголовкам */
+.fmt .big{font-size:clamp(34px,5.4vw,92px)!important;line-height:1!important;white-space:nowrap}
+@media (max-width:900px){.fmt .big{font-size:min(10.6vw,72px)!important}}
+
+/* вторая страница */
+h1{letter-spacing:-.03em}
+.deck-head{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}
+.deck-head p{font:400 13px/1.2 var(--f-text);color:#9fb0cd}
+#side h1{font-family:var(--f-head);font-weight:300;font-size:clamp(28px,2.5vw,46px);line-height:1.05;letter-spacing:-.04em;white-space:nowrap}
+@media(max-width:900px) and (orientation:portrait),(max-width:600px) and (min-height:521px){.deck-head{gap:4px}.deck-head p{font-size:12px}#side h1{font-size:26px}}
+/* невысокие телефоны: заголовок скрыт, чтобы карточка осталась крупной */
+@media(max-width:900px) and (orientation:portrait) and (max-height:720px),(max-width:600px) and (min-height:521px) and (max-height:720px),(orientation:landscape) and (max-height:520px){.deck-head{display:none}}
+.card p,.picked figure,#info,#hint{font-family:var(--f-text)}
+.stamp{font-family:var(--f-head)}
+@media (max-width:420px){.nav .pill{font-size:12.5px!important}}
+@media (max-width:340px){.nav .pill{font-size:12px!important}}
+
+/* редкие выделения: тот же вес и без курсива */
+main b{font-weight:500}
+.fmt .go i,.yarate .go i{font-style:normal}
+.dlg .x{font-family:var(--f-text)}
+
+/* ---------- шапка каталога: абзац справа от названия страны, размеры одинаковы на всех страницах ----------
+   --F — размер названия, --lw — ширина абзаца (рассчитана по самому длинному названию «Голландия») */
+@media (min-width:1180px){
+  .hero{--F:7.4vw;--gap:3vw;display:grid;grid-template-columns:max-content calc(100vw - 2 * var(--pad) - var(--F) * 7.2 - var(--gap) - 18px);column-gap:var(--gap);align-items:center;justify-content:start}
+  .hero .big{grid-area:1/1;margin:0;font-size:var(--F);line-height:1}
+  .hero .lead{grid-area:1/2;margin:0!important;max-width:none;font-size:clamp(14px,1.22vw,32px)!important;line-height:1.35!important;text-wrap:pretty}
+  .hero .hero-links{grid-area:2/1/3/-1}
+}
+
+/* ---------- каталог без заголовка раздела: внутреннее меньше внешнего ----------
+   линия → 48 → вкладки → 24 → описание → 16 → фильтры → 40 → сорта → 48 → примечание → 16 → кнопка */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sec.no-head{padding-top:48px;scroll-margin-top:72px}
+.no-head .tabs{margin-bottom:24px}
+.no-head .plead{margin:0 0 16px;max-width:68ch}
+.no-head .tools{margin-bottom:40px}
+.no-head .note{max-width:68ch;margin:48px 0 0!important}
+.no-head .note + .cta{margin-top:16px}
+@media (max-width:699px){
+  .sec.no-head{padding-top:32px}
+  .no-head .tabs{margin-bottom:20px}
+  .no-head .plead{margin-bottom:16px}
+  .no-head .tools{margin-bottom:32px}
+  .no-head .note{margin-top:32px!important}
+}
+
+/* под названием страны нет линии, расстояние до сортов короче: 40 на компьютере, 28 на телефоне */
+.hero{border-bottom:0!important;padding-bottom:0!important}
+.sec.no-head{padding-top:40px}
+.no-head .cats li{border-top:0}
+.no-head .cats li{padding-top:0}
+@media (max-width:699px){.sec.no-head{padding-top:28px}.no-head .cats li + li{padding-top:20px;border-top:1px solid var(--line)}}
+/* на узких экранах абзац под названием ближе к названию, чем к следующему блоку */
+@media (max-width:1179px){.hero .lead{margin-top:12px!important}}
+@media (max-width:699px){.sec.no-head{padding-top:32px}}
+
+/* название страны и кнопка «Премиум-коллекция»: тот же винный, но прозрачнее */
+.hero .big{color:rgba(61,10,23,.76)!important;-webkit-text-fill-color:rgba(61,10,23,.76)!important}
+.hero .prem-pill{background:rgba(61,10,23,.76);border-color:transparent}
+
+/* подсветка фильтров при наведении — только на компьютере с мышью */
+@media (hover:hover) and (pointer:fine) and (min-width:1000px){
+  .tab,.chip,.hero-links .pill{transition:background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+  .tabs{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;border-bottom:0;background:linear-gradient(var(--line),var(--line)) center bottom/calc(100% - 28px) 1px no-repeat}
+  .prem .tabs{background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16))}
+  .tab{isolation:isolate}
+  .tab::before{content:"";position:absolute;z-index:-1;inset:5px -12px 7px;border-radius:99px;background:rgba(61,10,23,.1);opacity:0;transition:opacity .2s}
+  .tab:not(.on):hover{color:#3D0A17}
+  .tab:not(.on):hover::before{opacity:1}
+  .tab:not(.on):hover i{opacity:1}
+  .chip:not(.on):hover{background:rgba(61,10,23,.1);border-color:rgba(61,10,23,.55);color:#3D0A17}
+  .hero-links .pill:not(.prem-pill):hover{background:rgba(61,10,23,.1);border-color:rgba(61,10,23,.55);color:#3D0A17}
+  .hero-links .prem-pill:hover{background:#3D0A17;border-color:#3D0A17;color:#fff}
+  .search input:hover{border-color:rgba(61,10,23,.55)}
+  /* тёмный блок «Премиум-коллекция» */
+  .prem .tab::before{background:rgba(255,255,255,.16)}
+  .prem .tab:not(.on):hover{color:#fff}
+  .prem .chip:not(.on):hover{background:rgba(255,255,255,.14);border-color:#fff;color:#fff}
+  .prem .search input:hover{border-color:#fff}
+}
+
+/* выбранные фильтр и вкладка: цвет названия страны вместо чёрного (тёмный блок «Премиум» не меняется) */
+.sec:not(.prem) .chip.on,.sec:not(.prem) .chip.on:hover{background:rgba(61,10,23,.76);border-color:transparent;color:#fff}
+.sec:not(.prem) .tab.on{color:rgba(61,10,23,.76)}
+.sec:not(.prem) .tab.on::after{background:rgba(61,10,23,.76)}
+
+/* между блоками каталога один шаг: 64 до линии и 64 после неё (на телефоне 48) */
+main > .sec:not(.prem){padding-top:64px;padding-bottom:64px}
+main > .sec.no-head{padding-top:40px}
+@media (max-width:699px){main > .sec:not(.prem){padding-top:48px;padding-bottom:48px}main > .sec.no-head{padding-top:32px}}
+
+/* кнопка «Наверх»: только компьютер с мышью */
+.to-top{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:1000px){
+  .to-top{display:grid;place-items:center;position:fixed;z-index:20;right:24px;bottom:24px;width:52px;height:52px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(61,10,23,.76);color:#fff;box-shadow:0 10px 24px -12px rgba(23,10,12,.6);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background-color .2s}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{background:#3D0A17}
+  .to-top:focus-visible{outline:2px solid #8E1530;outline-offset:3px}
+  .to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none!important}}

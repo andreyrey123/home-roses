@@ -1,8 +1,8 @@
-// Колода цветов из всех каталогов и заявка
+// Колода премиум-коллекции и корзина
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const SIZE = 20, KEY = 'hr-order';
+  const SIZE = 20;
   // встроенный режим: страница показана экраном главной
   const host = window.parent !== window && new URLSearchParams(location.search).has('embed') ? window.parent : null;
   if (host) document.documentElement.classList.add('embed');
@@ -14,52 +14,22 @@
   ];
   const all = FLOWERS.map(([name, file, country, color, kind, cut]) => ({ name, file, country, color, kind, cut, label: `${name} (${kind}, ${country})` }));
   const shuffle = list => { const a = list.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.random() * (k + 1) | 0; [a[k], a[j]] = [a[j], a[k]]; } return a; };
-  const deck = shuffle(all);
+  const deck = shuffle(all.filter(f => f.kind === 'Премиум-коллекция'));   // в колоде только премиум-сорта
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------- заявка ---------- */
-  const order = new Map();
-  const load = () => {
-    order.clear();
-    try { for (const [n, c] of JSON.parse(sessionStorage.getItem(KEY) || '[]')) if (c > 0) order.set(n, c); } catch (e) { /* хранилище недоступно */ }
-  };
-  const total = () => [...order.values()].reduce((a, b) => a + b, 0);
-  const paintCart = () => { $('cart').textContent = total() ? 'Заявка: ' + total() : 'Запросить прайс'; if (host && host.hrCart) host.hrCart($('cart').textContent); };
-  const add = (label, n) => {
-    const v = (order.get(label) || 0) + n;
-    if (v > 0) order.set(label, v); else order.delete(label);
-    try { sessionStorage.setItem(KEY, JSON.stringify([...order])); } catch (e) { /* без хранилища заявка живёт до закрытия */ }
-    paintCart();
-  };
-  const message = () => {
-    if (!order.size) return 'Здравствуйте! Хочу получить прайс HOME ROSES.';
-    const head = 'Здравствуйте! Хочу прайс HOME ROSES: ', rows = [...order].map(([n, c]) => `${n} — ${c} банч.`);
-    // очень длинную ссылку мессенджер не откроет, поэтому ограничиваем текст
-    let text = head, used = 0;
-    for (const row of rows) { if (encodeURIComponent(text + row).length > 3500) break; text += (used ? '; ' : '') + row; used++; }
-    return used < rows.length ? `${text}; и ещё позиций: ${rows.length - used}.` : text;
-  };
-  const dialog = $('order');
-  const paintOrder = () => {
-    dialog.innerHTML = `<h2 id="orderTitle">Заявка</h2>${order.size
-      ? `<ul>${[...order].map(([n, c], i) => `<li><span>${esc(n)}</span><b>${c}</b><button type="button" data-i="${i}" data-d="-1" aria-label="Убрать банч">−</button><button type="button" data-i="${i}" data-d="1" aria-label="Добавить банч">+</button></li>`).join('')}</ul>`
-      : '<p>Пока пусто. Можно просто запросить прайс.</p>'}
-      <button type="button" data-send>${total() ? `Отправить в Telegram: ${total()} банч.` : 'Запросить прайс в Telegram'}</button>
-      <button type="button" data-close>Закрыть</button>
-      <p class="call">Телефон и WhatsApp: <a href="tel:+79810524242">+7 981 052-42-42</a></p>`;
-  };
-  dialog.addEventListener('click', e => {
-    if (e.target === dialog || e.target.closest('[data-close]')) return dialog.close();
-    const step = e.target.closest('[data-d]');
-    if (step) { add([...order.keys()][step.dataset.i], +step.dataset.d); paintOrder(); return; }
-    if (e.target.closest('[data-send]')) window.open('https://t.me/home_roses_ltda?text=' + encodeURIComponent(message()), '_blank', 'noopener');
-  });
+  /* ---------- корзина: общая с каталогами (../cart.js) ---------- */
+  const cart = window.HRCart;
+  const keyOf = f => f.file, imgOf = f => 'flowers/img/' + f.file;
+  const paintCart = () => { $('cart').textContent = cart.total() ? 'Корзина: ' + cart.total() : 'Запросить прайс'; if (host && host.hrCart) host.hrCart($('cart').textContent); };
+  const dialog = cart.dialog;
+  cart.onChange(paintCart);
   dialog.addEventListener('close', () => { if (i < end()) buttons(); else summary(); });
-  const showOrder = () => { paintOrder(); if (!dialog.open) dialog.showModal(); };
+  const showOrder = () => cart.open();
 
   /* ---------- колода ---------- */
   let shade = '', list = deck, i = 0, round = 0, history = [], busy = false, ring = [], epoch = 0;
   const stack = $('stack');
+  { const n = deck.length, t = n % 10, h = n % 100; $('count').textContent = `Эквадор, ${n} ${t === 1 && h !== 11 ? 'сорт' : t > 1 && t < 5 && (h < 12 || h > 14) ? 'сорта' : 'сортов'}`; }
   const end = () => Math.min(list.length, (round + 1) * SIZE);
   const small = () => Math.min(innerWidth, innerHeight) < 600;
   const makeRing = () => { ring = list.filter(f => f.cut).slice(0, small() ? 10 : 18).map(flower => { const image = new Image(); image.src = 'ring/' + flower.file; return { flower, image }; }); };
@@ -93,7 +63,7 @@
   function summary() {
     const liked = history.filter(h => h.yes).map(h => h.flower), more = end() < list.length;
     stack.innerHTML = `<div class="end"><h2>${liked.length ? 'Вы выбрали: ' + liked.length : 'Пока ничего не выбрано'}</h2>
-      <button type="button" data-send>${total() ? 'Проверить и отправить' : 'Запросить прайс'}</button>
+      <button type="button" data-send>${cart.total() ? 'Открыть корзину' : 'Запросить прайс'}</button>
       <button type="button" data-more>${more ? 'Показать ещё' : 'Посмотреть заново'}</button>
       <div class="picked">${liked.map(f => `<figure><img src="img/${esc(f.file)}" alt="" loading="lazy"><figcaption>${esc(f.name)}</figcaption></figure>`).join('')}</div></div>`;
     $('info').textContent = more ? `Просмотрено ${end()} из ${list.length}.` : 'Вы посмотрели всё.';
@@ -103,8 +73,8 @@
     const card = stack.querySelector('.card:last-child');
     if (!card || busy) return;
     busy = true;
-    const flower = list[i], added = yes && !order.has(flower.label);
-    if (added) add(flower.label, 1);
+    const flower = list[i], added = yes && !cart.has(keyOf(flower));
+    if (added) cart.add(keyOf(flower), flower.label, imgOf(flower), 1);
     history.push({ flower, yes, added });
     card.classList.add('go');
     card.querySelector(yes ? '.take' : '.skip').style.opacity = 1;
@@ -116,7 +86,7 @@
   function undo() {
     if (busy || !history.length) return;
     const h = history.pop();
-    if (h.added) add(h.flower.label, -1);
+    if (h.added) cart.remove(keyOf(h.flower));
     i--; round = Math.floor(i / SIZE); render();
   }
   // цветок, нажатый у шара, становится верхней карточкой
@@ -169,8 +139,6 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); swipe(true); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); swipe(false); }
   });
-  // при возврате из каталога кнопкой «Назад» заявка перечитывается
-  addEventListener('pageshow', () => { load(); paintCart(); });
   let wasSmall = small();
   addEventListener('resize', () => { if (small() !== wasSmall) { wasSmall = small(); makeRing(); } });
 
@@ -212,5 +180,5 @@
     }, { passive: true });
   }
 
-  load(); paintCart(); build();
+  paintCart(); build();
 })();

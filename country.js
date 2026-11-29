@@ -56,3 +56,14 @@ const initGallery = root => {
   });
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 })();
+
+// кнопка «Наверх» в правом нижнем углу (видна только на компьютере, см. type.css)
+(() => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Наверх'); b.title = 'Наверх';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>';
+  document.body.append(b);
+  const paint = () => b.classList.toggle('show', scrollY > 300);
+  addEventListener('scroll', paint, { passive: true }); paint();
+  b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+})();

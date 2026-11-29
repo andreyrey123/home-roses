@@ -39,7 +39,7 @@ window.Globe = (() => {
     const circle = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
     const dot = (p, r, color) => { circle(p.x, p.y, r); ctx.fillStyle = color; ctx.fill(); };
     const label = (x, y, text, color, size) => {
-      ctx.font = `600 ${size}px 'Inter Tight', system-ui, sans-serif`;
+      ctx.font = `500 ${size}px 'Golos Text', system-ui, sans-serif`;
       const w = ctx.measureText(text).width;
       if (x + w > state.w - 4) x -= w + 20;   // подпись не уезжает за край
       ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y);

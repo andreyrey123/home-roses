@@ -170,3 +170,61 @@ footer a{text-decoration-color:rgba(245,228,232,.3)}
 .prem .pill.solid{background:#F3E7E4;color:var(--wine);border-color:#F3E7E4}
 .prem .vr figcaption{color:var(--ink)}
 .prem .vr figcaption b{color:var(--ink)}
+
+/* ---------- тёмно-винные названия стран ---------- */
+.big,.big.ec,.big.co,.big.nl,.big.ke,.big.it,.big.cl{background-image:none;font-weight:400;color:var(--wine);-webkit-text-fill-color:var(--wine);filter:none}
+.big.co::after{-webkit-text-fill-color:initial}
+
+/* ---------- типографика по правилу внутреннего и внешнего ----------
+   расстояние внутри блока всегда меньше расстояния до соседнего блока:
+   4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 104 */
+.back{margin-top:32px}
+.hero{padding:48px 0 64px}
+.big{line-height:.95;letter-spacing:-.045em}
+.lead{margin-top:32px;max-width:36ch;font-size:clamp(24px,2.4vw,34px);line-height:1.3}
+.hero-links{margin-top:32px}
+.sec{padding:104px 0}
+.sec h2{margin:0 0 48px;font-size:clamp(28px,3.3vw,48px);line-height:1.12;letter-spacing:-.03em}
+.sec h2:has(+ .note){margin-bottom:12px}
+.sec h2 + .note{margin:0 0 48px!important;font-size:15px;line-height:1.55}
+.tabs{margin-bottom:24px}
+.plead{margin-bottom:16px;font-size:22px;line-height:1.35}
+.tools{margin-bottom:32px;gap:12px}
+.vgrid,.vgrid.s,.vgrid.t{gap:32px 20px}
+.vr figcaption{gap:4px;padding:8px 14px 12px;min-height:56px}
+.vr figcaption b{font-size:24px;line-height:1.1;letter-spacing:0}
+.vr figcaption span{letter-spacing:.08em;line-height:1.4}
+.cats{gap:0 48px}
+.cats li{padding:24px 0}
+.cats b{line-height:1.2;letter-spacing:-.02em}
+.cats span{margin-top:8px;line-height:1.5}
+.facts{gap:32px 48px}
+.facts b{margin-top:4px}
+.note{margin-top:32px;line-height:1.55}
+@media (max-width:699px){
+  .back{margin-top:24px}
+  .hero{padding:32px 0 48px}
+  .lead{margin-top:20px;font-size:23px}
+  .hero-links{margin-top:24px}
+  .sec{padding:64px 0}
+  .sec h2{margin-bottom:32px;line-height:1.15}
+  .sec h2:has(+ .note){margin-bottom:8px}
+  .sec h2 + .note{margin-bottom:32px!important}
+  .tabs{margin-bottom:20px}
+  .plead{margin-bottom:12px;font-size:20px}
+  .tools{margin-bottom:24px}
+  .vgrid,.vgrid.s,.vgrid.t{gap:24px 12px}
+  .vr figcaption{padding:6px 10px 10px;min-height:50px}
+  .vr figcaption b{font-size:20px}
+  .cats li{padding:20px 0}
+  .facts{gap:24px 32px}
+}
+
+/* ---------- ровная шапка: расстояния между надписями считаются по буквам ----------
+   «На главную» — название — описание — кнопки идут через равный шаг --g,
+   до разделительной линии шаг больше (внешнее расстояние) */
+:root{--t:clamp(44px,13vw,190px);--g:clamp(36px,calc(29px + 1.9vw),56px)}
+.back{margin-top:calc(var(--g) * .7 - 6px)}
+.hero{padding-top:calc(var(--g) - 7px - var(--t) * .095);padding-bottom:calc(var(--g) * 1.3)}
+.lead{margin-top:calc(var(--g) * 1.2 - 4px - var(--t) * .2)}
+.hero-links{margin-top:calc(var(--g) - 11px)}
