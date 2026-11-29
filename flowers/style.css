@@ -16,7 +16,7 @@ header{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-conten
 #tabs .pill::after{content:"›";margin-left:8px;opacity:.6}
 @media(hover:hover){#tabs .pill:hover{background:#fff;border-color:#fff}}
 
-#side{position:fixed;z-index:4;right:18px;top:70px;bottom:18px;width:var(--side);border-radius:28px;background:rgba(14,28,58,.82);border:1px solid rgba(160,195,255,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#side{position:fixed;z-index:4;right:18px;top:70px;bottom:18px;width:var(--side);border-radius:28px;background:rgba(14,28,58,.96);border:1px solid rgba(160,195,255,.18);padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
 h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04em}
 #dots{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 auto}
 #dots button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}

@@ -24,11 +24,13 @@ window.Globe = (() => {
   function create(canvas, o) {
     const ctx = canvas.getContext('2d');
     const state = { lon: -32, lat: 20, w: 0, h: 0, touched: false, held: false };
-    let land = null, hits = [], spin = 0, last = 0, cl, sl, cp, sp, v;
+    let land = null, hits = [], spin = 0, last = 0, drawn = 0, cl, sl, cp, sp, v;
+    // на телефонах шар рисуется 30 раз в секунду и в меньшем разрешении, пока его не крутят пальцем
+    const phone = matchMedia('(pointer: coarse)').matches;
     fetch('../vendor/land-110m.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { land = topojson.feature(j, 'land'); }).catch(() => {});
-    const ortho = d3.geoOrthographic().clipAngle(90).precision(.5), pen = d3.geoPath(ortho, ctx), grid = d3.geoGraticule10();
+    const ortho = d3.geoOrthographic().clipAngle(90).precision(.8), pen = d3.geoPath(ortho, ctx), grid = d3.geoGraticule10();
     const resize = () => {
-      const d = Math.min(2, window.devicePixelRatio || 1);
+      const d = Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1);
       state.w = canvas.clientWidth; state.h = canvas.clientHeight;
       canvas.width = Math.round(state.w * d); canvas.height = Math.round(state.h * d); ctx.setTransform(d, 0, 0, d, 0, 0);
     };
@@ -89,6 +91,8 @@ window.Globe = (() => {
     function frame(time) {
       requestAnimationFrame(frame);
       if (window.hrPaused) { last = time; return; }   // экран не виден — не рисуем
+      if (phone && !state.held && time - drawn < 30) return;
+      drawn = time;
       const dt = Math.max(0, Math.min(8, (time - (last || time)) / 16.7)); last = time;
       if (!calm) { spin += .0035 * dt; if (!state.touched) state.lon = -32 + 26 * Math.sin(time / 11000); }
       v = o.view(state.w, state.h);
