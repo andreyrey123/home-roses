@@ -634,6 +634,7 @@ const CHAIN = [
 ];
 const N = CHAIN.length, TAIL = .3;               // extra scroll to rest on ДОМ
 const nav = document.getElementById('nav'), stage = document.getElementById('stage'), chainEl = document.getElementById('chain'), portal = document.getElementById('portal');
+const vh100 = () => stage.clientHeight || innerHeight;   // the sticky stage is 100vh: it does not change when the browser toolbar slides in and out, unlike innerHeight
 const wordsEl = document.getElementById('words'), cardsEl = document.getElementById('cards'), place = document.getElementById('place');
 const ROUTE = `<svg class="wroute" viewBox="0 0 720 96" aria-hidden="true" focusable="false">
   <path class="rpath" pathLength="1" d="M60 46 Q135 20 210 46 Q285 8 360 46 Q435 -2 510 46 Q585 14 660 46"/>
@@ -837,7 +838,8 @@ window.hrOpen = (href, x, y) => {
 };
 window.hrGo = dir => {
   const st = snapStops(), y = scrollY, t = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
-  if (t !== undefined) lenis ? lenis.scrollTo(t, glide(y, t)) : scrollTo({top: t, behavior: 'smooth'});
+  if (t === undefined) return;
+  if (lenis) { if (!snapBusy) glideTo(t, y); } else scrollTo({top: t, behavior: 'smooth'});
 };
 window.hrScroll = ev => { if (!lenis || RM) return scrollBy(0, ev.deltaY); snapScroll({deltaY: ev.deltaY, event: ev}); };
 document.addEventListener('click', e => {
@@ -846,7 +848,7 @@ document.addEventListener('click', e => {
 }, true);
 const contactsEl = document.getElementById('contacts');
 function chainFrame() {
-  const r = chainEl.getBoundingClientRect(), span = chainEl.offsetHeight - innerHeight, cr = contactsEl.getBoundingClientRect();   // every layout read first, so the writes below never force a second layout
+  const r = chainEl.getBoundingClientRect(), span = chainEl.offsetHeight - vh100(), cr = contactsEl.getBoundingClientRect();   // every layout read first, so the writes below never force a second layout
   const p = clamp(-r.top / span), T = p * (N - 1 + TAIL);
   const i = Math.min(N - 1, Math.floor(T)), u = clamp(T - i), last = i === N - 1;
   oarms.style.opacity = i === 1 ? 1 - seg(u, 0, .1) : 1;
@@ -895,7 +897,7 @@ function chainFrame() {
   const cw = !last && u > .78 ? CHAIN[i + 1] : CHAIN[i];
   if (stage.style.color !== cw.fg) stage.style.color = cw.fg;
   const inChain = r.bottom > 60, ct =cr.top < 60 && cr.bottom > 60;   // под «Контактами» идут «Вопросы» на светлом фоне
-  nav.classList.toggle('bar', r.bottom < innerHeight - 2);
+  nav.classList.toggle('bar', r.bottom < vh100() - 2);
   setVar('--fg', inChain ? cw.fg : ct ? '#F5E4E8' : '#17120F'); setVar('--bg', inChain ? cw.bg : ct ? '#3D0A17' : '#EEE8E0');
   // texts
   const focus = !last && u > .78 ? i + 1 : i;
@@ -925,8 +927,8 @@ function chainFrame() {
 }
 worlds.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const j = +b.dataset.j, span = chainEl.offsetHeight - innerHeight, y = chainEl.offsetTop + span * (j === N - 1 ? 1 : j / (N - 1 + TAIL));   // «О себе» открывается сразу с расписанием
-  lenis ? lenis.scrollTo(y, glide(scrollY, y)) : scrollTo({top: y, behavior: 'smooth'});
+  const j = +b.dataset.j, span = chainEl.offsetHeight - vh100(), y = chainEl.offsetTop + span * (j === N - 1 ? 1 : j / (N - 1 + TAIL));   // «О себе» открывается сразу с расписанием
+  if (lenis) { if (!snapBusy) glideTo(y, scrollY); } else scrollTo({top: y, behavior: 'smooth'});
 });
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1008,9 +1010,18 @@ function sectionsFrame() {
 /* ---------- loop ---------- */
 const lenis = window.Lenis ? new Lenis({lerp: .085, virtualScroll: e => snapScroll(e)}) : null;
 // stops: ЦВЕТЫ, EC CO NL, ДОМ (end of the chain), then the first section below it
-const snapStops = () => { const top = chainEl.offsetTop, span = chainEl.offsetHeight - innerHeight; return [top, top + span / (N - 1 + TAIL), top + span, top + chainEl.offsetHeight]; };
+const snapStops = () => { const top = chainEl.offsetTop, span = chainEl.offsetHeight - vh100(); return [top, top + span / (N - 1 + TAIL), top + span, top + chainEl.offsetHeight]; };
 let snapBusy = false, needQuiet = false, lastWheel = 0, touchAcc = 0, touchFresh = true;
 const unlock = () => { snapBusy = false; needQuiet = true; };
+let glideTok = 0;
+// every glide goes through here: it locks input, and a watchdog frees the lock even if Lenis drops the animation (another scrollTo, a resize, a lost frame)
+function glideTo(target, from) {
+  const c = snapStops(), end = c[c.length - 1], g = glide(from, target);
+  const quick = target === end || from >= end - 2 || Math.min(from, target) >= c[2] - 2, dur = quick ? 1.1 : g.duration, tok = ++glideTok;
+  snapBusy = true;
+  lenis.scrollTo(target, {...g, duration: dur, lock: true, force: true, onComplete: () => { if (tok === glideTok) unlock(); }});
+  setTimeout(() => { if (tok === glideTok && snapBusy) { unlock(); lenis.scrollTo(target, {immediate: true, force: true}); } }, dur * 1000 + 900);   // stuck: land exactly on the stop
+}
 // «Все цветы» ↔ «О себе»: путь длиннее и сам нырок занимает только его часть, поэтому идём дольше и с мягким разгоном
 const glide = (from, to) => {
   const c = snapStops(), slow = Math.min(from, to) >= c[1] - 2 && Math.max(from, to) <= c[2] + 2;
@@ -1067,6 +1078,7 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   if (Math.abs(deltaX) > Math.abs(deltaY)) return true;
   const y = scrollY, chain = snapStops(), end = chain[chain.length - 1];
   const inChain = y < end - 2 || (deltaY < 0 && y <= end + 2);
+  if (event.type === 'touchstart') { touchAcc = 0; touchFresh = true; }   // a new touch always starts fresh, also below the chain: otherwise the first swipe back up is ignored
   if (!inChain) return true;   // below the chain the page scrolls as usual
   const st = chain;
   // never cancel touchstart/touchend: that would swallow the tap, and the buttons in the hero would stop working on phones
@@ -1075,6 +1087,7 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   if (touch) {
     if (event.type === 'touchstart') { touchAcc = 0; touchFresh = true; return false; }
     if (!touchFresh) return false;
+    if (snapBusy) { touchFresh = false; touchAcc = 0; return false; }   // a swipe made during a glide is spent: it must not fire a second glide when the first one lands
     touchAcc += deltaY; if (Math.abs(touchAcc) < 28) return false;
   } else if (!key) {
     const gap = now - lastWheel; lastWheel = now;
@@ -1086,9 +1099,7 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   const target = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
   if (target === undefined) return false;
   touchFresh = false; touchAcc = 0;
-  snapBusy = true;
-  const quick = !inChain || target === end || y >= end - 2 || Math.min(y, target) >= chain[2] - 2, g = glide(y, target);
-  lenis.scrollTo(target, {...g, duration: quick ? 1.1 : g.duration, lock: true, force: true, onComplete: unlock});
+  glideTo(target, y);
   return false;
 }
 addEventListener('keydown', e => {
@@ -1116,13 +1127,17 @@ if (GS && lenis) lenis.on('scroll', ScrollTrigger.update);
   if (GS) { gsap.ticker.lagSmoothing(0); gsap.ticker.add(time => tick(time * 1000)); ScrollTrigger.refresh(); }
   else requestAnimationFrame(frame);
 });
-addEventListener('resize', measure);
+let lastRW = innerWidth, rzT = 0;
+addEventListener('resize', () => {
+  if (innerWidth === lastRW && Math.abs(stage.clientHeight - H) < 4) return;   // only the toolbar moved: nothing to measure
+  lastRW = innerWidth; clearTimeout(rzT); rzT = setTimeout(measure, 140);
+});
 // «Назад» со страниц стран: сразу открываем экран «Все цветы»
 if (location.hash === '#flowers') {
   history.scrollRestoration = 'manual';
   addEventListener('load', () => setTimeout(() => {
     measure();
-    const y = chainEl.offsetTop + (chainEl.offsetHeight - innerHeight) / (N - 1 + TAIL);
+    const y = chainEl.offsetTop + (chainEl.offsetHeight - vh100()) / (N - 1 + TAIL);
     lenis ? lenis.scrollTo(y, {immediate: true, force: true}) : scrollTo(0, y);
     history.replaceState(null, '', location.pathname + location.search);   // обновление страницы начнёт сверху
   }, 120));
@@ -1139,7 +1154,7 @@ if (Q.has('fps')) {
   requestAnimationFrame(f);
 }
 if (Q.has('p') || Q.has('y')) addEventListener('load', () => setTimeout(() => {
-  const y = Q.has('p') ? chainEl.offsetTop + (chainEl.offsetHeight - innerHeight) * +Q.get('p') : +Q.get('y') * innerHeight;
+  const y = Q.has('p') ? chainEl.offsetTop + (chainEl.offsetHeight - vh100()) * +Q.get('p') : +Q.get('y') * innerHeight;
   lenis ? lenis.scrollTo(y, {immediate: true}) : scrollTo(0, y);
   if (Q.has('shot')) rv.forEach(el => el.classList.add('in'));
 }, 400));
@@ -1161,7 +1176,7 @@ if (Q.has('p') || Q.has('y')) addEventListener('load', () => setTimeout(() => {
     else items.forEach(a => { const t = a.hash && document.querySelector(a.hash); if (t && t.getBoundingClientRect().top < innerHeight * .45) on = a; });
     if (!inChain && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = items[items.length - 1];
     items.forEach(a => { a.classList.toggle('on', a === on); a === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-    document.body.classList.toggle('below', chainEl.getBoundingClientRect().bottom < innerHeight - 2);
+    document.body.classList.toggle('below', chainEl.getBoundingClientRect().bottom < vh100() - 2);
   };
   addEventListener('scroll', mark, {passive: true}); addEventListener('resize', mark);
   setInterval(mark, 400);   // the first screens change under a smooth scroll that has already ended
