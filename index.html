@@ -1017,25 +1017,7 @@ const glide = (from, to) => {
   return slow ? {duration: 1.3, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2}
               : {duration: 2, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2};
 };
-/* ---------- below the chain: one gesture = one screen; a new section blooms open as a flower ---------- */
-const pages = [...document.querySelectorAll('main > section.s')];
-const sectionAt = y => pages.reduce((k, el, j) => el.offsetTop <= y + 2 ? j : k, -1);
-// stops: every section top; a section taller than the screen gets extra stops so nothing is skipped
-function pageStops() {
-  const vh = innerHeight, max = document.documentElement.scrollHeight - vh, step = vh - nav.offsetHeight - 40, st = [];
-  pages.forEach(el => {
-    const top = el.offsetTop, low = top + el.offsetHeight - vh;
-    st.push(top);
-    const pad = parseFloat(getComputedStyle(el).paddingBottom) + 12;
-    if (low - top < pad) return;                   // only the bottom padding sticks out
-    let y = top;
-    while (low - y > step) { y += step; st.push(y); }
-    if (low - y > pad) st.push(low);
-  });
-  st.push(max);                                    // the footer
-  return [...new Set(st.map(v => Math.round(Math.min(v, max))))].sort((a, b) => a - b);
-}
-// a wave of real rose heads sweeps across the screen, the page changes underneath while it is fully covered
+/* ---------- rose burst: real rose heads used by the transition into a country catalogue ---------- */
 const HEADS = ['garden-hearts', 'rdc-pr-hot-spot', 'garden-candy-x-pression', 'rdc-pr-born-beauty', 'garden-mayra-s-bridal-pink', 'garden-mandarin-x-pression',
   'rdc-pr-nina', 'garden-mayra-s-hot', 'garden-cotton-x-pression', 'rdc-pr-iguazu', 'garden-glow-girl', 'garden-melon-x-pression'].map(n => `flowers/ring/ecuador-${n}.webp`);
 let sprites = [], spritesAsked = false;
@@ -1049,48 +1031,6 @@ function loadSprites() {
 }
 addEventListener('load', () => setTimeout(loadSprites, TOUCH ? 3500 : 2200));
 const sweepCv = document.createElement('canvas'); sweepCv.className = 'sweep'; sweepCv.setAttribute('aria-hidden', 'true'); document.body.appendChild(sweepCv);
-// the bouquet: a jittered grid, so there are no holes; offsets are zero at the middle of the flight
-function bouquet(w, h) {
-  const size = Math.max(TOUCH ? 175 : 130, Math.min(290, w * .2)), band = h * 1.3 + size, cols = Math.ceil(w / (size * .56)) + 1, rows = Math.ceil(band / (size * .54)) + 1, list = [];
-  let n = Math.random() * 99 | 0;
-  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const edge = r === 0 ? -1 : r === rows - 1 ? 1 : 0;
-    list.push({
-      x: (c + (r % 2) * .5) * w / (cols - .5) + (Math.random() - .5) * size * .22,
-      y: r * band / (rows - 1) + (Math.random() - .5) * size * .2 + edge * Math.abs(Math.sin(c * 1.3 + n)) * size * .34,
-      s: size * (.9 + Math.random() * .42), a: Math.random() * 6.3, turn: (Math.random() - .5) * 1.7,
-      lag: (Math.random() - .5) * .16 + Math.sin(c / cols * Math.PI * 1.6 + n) * .07, img: n++ % 12, z: Math.random()
-    });
-  }
-  return {size, band, list: list.sort((p, q) => p.z - q.z)};
-}
-function bloom(target, dir) {
-  const jump = () => { lenis.scrollTo(target, {immediate: true, force: true}); chainFrame(); sectionsFrame(); dispatchEvent(new Event('scroll')); };
-  snapBusy = true;
-  if (!window.gsap || sprites.length < 6) { loadSprites(); lenis.scrollTo(target, {duration: 1.1, lock: true, force: true, onComplete: unlock}); return; }
-  const w = innerWidth, h = innerHeight, d = TOUCH ? 1 : Math.min(1.5, devicePixelRatio || 1), g = sweepCv.getContext('2d');
-  sweepCv.width = Math.round(w * d); sweepCv.height = Math.round(h * d); sweepCv.style.display = 'block'; g.setTransform(d, 0, 0, d, 0, 0);
-  const B = bouquet(w, h), from = h + B.size * .8, to = -(B.band + B.size * .8), state = {p: 0};
-  let jumped = false;
-  const draw = () => {
-    const p = state.p, top = from + (to - from) * p;
-    g.clearRect(0, 0, w, h);
-    // a wine backing keeps the screen closed between the flower heads
-    const y0 = top + B.size * .34, y1 = top + B.band - B.size * .34;
-    g.fillStyle = '#3D0A17'; g.fillRect(0, dir > 0 ? y0 : h - y1, w, y1 - y0);
-    for (const f of B.list) {
-      const y = top + f.y + (p - .5) * f.lag * h, py = dir > 0 ? y : h - y;
-      if (py < -f.s || py > h + f.s) continue;
-      const a = f.a + f.turn * (p - .5) * 2 * dir, k = f.s / 2, cos = Math.cos(a) * d, sin = Math.sin(a) * d;
-      g.setTransform(cos, sin, -sin, cos, f.x * d, py * d);
-      g.drawImage(sprites[f.img % sprites.length], -k, -k, f.s, f.s);
-    }
-    g.setTransform(d, 0, 0, d, 0, 0);
-    if (!jumped && p >= .5) { jumped = true; jump(); }
-  };
-  gsap.to(state, {p: 1, duration: 1.45, ease: 'power2.inOut', onUpdate: draw,
-    onComplete: () => { sweepCv.style.display = 'none'; unlock(); }});
-}
 // переход в каталог страны: из точки касания расходятся кольца роз и закрывают экран, затем открывается страница каталога
 function roseBurst(ox, oy, done) {
   snapBusy = true;
@@ -1127,7 +1067,8 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   if (Math.abs(deltaX) > Math.abs(deltaY)) return true;
   const y = scrollY, chain = snapStops(), end = chain[chain.length - 1];
   const inChain = y < end - 2 || (deltaY < 0 && y <= end + 2);
-  const st = inChain ? chain : pageStops();
+  if (!inChain) return true;   // below the chain the page scrolls as usual
+  const st = chain;
   // never cancel touchstart/touchend: that would swallow the tap, and the buttons in the hero would stop working on phones
   if (event.cancelable && event.type !== 'touchstart' && event.type !== 'touchend') event.preventDefault();
   const now = performance.now(), touch = event.type.startsWith('touch'), key = event.type === 'keydown';
@@ -1145,7 +1086,6 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   const target = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
   if (target === undefined) return false;
   touchFresh = false; touchAcc = 0;
-  if (!inChain && sectionAt(target) !== sectionAt(y)) { bloom(target, dir); return false; }
   snapBusy = true;
   const quick = !inChain || target === end || y >= end - 2 || Math.min(y, target) >= chain[2] - 2, g = glide(y, target);
   lenis.scrollTo(target, {...g, duration: quick ? 1.1 : g.duration, lock: true, force: true, onComplete: unlock});
@@ -1159,7 +1099,6 @@ addEventListener('keydown', e => {
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href'); if (id.length < 2 || a.hasAttribute('data-price')) return;
   const t = document.querySelector(id); if (!t) return; e.preventDefault();
-  if (lenis && !RM && pages.includes(t) && sectionAt(t.offsetTop) !== sectionAt(scrollY)) { if (!snapBusy) bloom(t.offsetTop, Math.sign(t.offsetTop - scrollY)); return; }
   lenis ? lenis.scrollTo(t, {duration: 1.6}) : t.scrollIntoView({behavior: 'smooth'});
 }));
 // one clock for everything: Lenis, the chain and the section reveals run on GSAP's ticker when it is there
