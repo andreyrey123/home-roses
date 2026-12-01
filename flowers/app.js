@@ -6,6 +6,18 @@
   // встроенный режим: страница показана экраном главной
   const host = window.parent !== window && new URLSearchParams(location.search).has('embed') ? window.parent : null;
   if (host) document.documentElement.classList.add('embed');
+  // переход в каталог: главная сама запускает розы из точки нажатия (без неё — обычная ссылка)
+  let tapX = innerWidth / 2, tapY = innerHeight / 2;
+  const goCountry = href => { try { return !!(host && host.hrOpen && host.hrOpen(href, tapX, tapY)); } catch (e) { return false; } };
+  if (host) {
+    addEventListener('pointerup', e => { tapX = e.clientX; tapY = e.clientY; }, true);
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a.pill');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      tapX = e.clientX; tapY = e.clientY;
+      if (goCountry(a.href)) e.preventDefault();
+    }, true);
+  }
   const SHADES = [
     ['', 'Все цвета', null, 'conic-gradient(#c4143c,#f2bd0c,#9a6fc0,#ee86a5,#c4143c)'],
     ['red', 'Красные', ['red'], '#c4143c'], ['pink', 'Розовые', ['pink', 'softpink', 'hotpink'], '#ee86a5'], ['white', 'Белые', ['white'], '#f3eee0'],
@@ -166,7 +178,7 @@
     ring: () => ring,
     pick: bring,
     country: () => (list[Math.min(i, list.length - 1)] || {}).country,
-    open: c => { (host || window).location.href = new URL(`../${c.id}.html`, location.href).href; }
+    open: c => { const href = new URL(`../${c.id}.html`, location.href).href; if (!goCountry(href)) (host || window).location.href = href; }
   });
 
   /* ---------- встроенный режим: прокрутка страницы уходит главной ---------- */

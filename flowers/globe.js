@@ -28,7 +28,7 @@ window.Globe = (() => {
     // на телефонах шар рисуется 30 раз в секунду и в меньшем разрешении, пока его не крутят пальцем
     const phone = matchMedia('(pointer: coarse)').matches;
     fetch('../vendor/land-110m.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { land = topojson.feature(j, 'land'); }).catch(() => {});
-    const ortho = d3.geoOrthographic().clipAngle(90).precision(.8), pen = d3.geoPath(ortho, ctx), grid = d3.geoGraticule10();
+    const ortho = d3.geoOrthographic().clipAngle(90).precision(phone ? 2 : .8), pen = d3.geoPath(ortho, ctx), grid = d3.geoGraticule10();
     const resize = () => {
       const d = Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1);
       state.w = canvas.clientWidth; state.h = canvas.clientHeight;
@@ -53,7 +53,7 @@ window.Globe = (() => {
       g = ctx.createRadialGradient(x - r * .4, y - r * .45, r * .1, x, y, r); g.addColorStop(0, '#1c4584'); g.addColorStop(1, '#08183a');
       circle(x, y, r); ctx.fillStyle = g; ctx.fill();
       ortho.rotate([-state.lon, -state.lat]).translate([x, y]).scale(r);
-      ctx.beginPath(); pen(grid); ctx.strokeStyle = 'rgba(150,190,245,.16)'; ctx.lineWidth = 1; ctx.stroke();
+      if (!phone) { ctx.beginPath(); pen(grid); ctx.strokeStyle = 'rgba(150,190,245,.16)'; ctx.lineWidth = 1; ctx.stroke(); }   // the faint grid is dropped on phones: it costs a full path every frame
       if (land) {
         g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.05); g.addColorStop(0, '#4c9e7c'); g.addColorStop(1, '#1d5547');
         ctx.beginPath(); pen(land); ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = 'rgba(170,236,205,.55)'; ctx.lineWidth = 1.1; ctx.stroke();
@@ -74,7 +74,7 @@ window.Globe = (() => {
       }
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(Math.atan2(ahead.y - behind.y, ahead.x - behind.x));
       const k = Math.max(main ? 9 : 6, size) / 12 * (1 + .25 * Math.sin(Math.PI * u)); ctx.scale(k, k);
-      ctx.globalAlpha = (main ? 1 : .6) * fade; if (main) { ctx.shadowColor = 'rgba(255,201,163,.95)'; ctx.shadowBlur = 12; }
+      ctx.globalAlpha = (main ? 1 : .6) * fade; if (main && !phone) { ctx.shadowColor = 'rgba(255,201,163,.95)'; ctx.shadowBlur = 12; }
       ctx.fillStyle = '#fff'; ctx.fill(PLANE); ctx.restore(); ctx.globalAlpha = 1;
     }
     // дальняя половина кольца рисуется до шара, ближняя — после
