@@ -1,5 +1,5 @@
-/* переход с главной в каталог страны: розы расступаются над уже загруженной страницей (см. parting.js).
-   View Transitions здесь только держат на экране последний кадр главной, пока каталог не нарисует те же розы. */
+/* переход с развилки на страницу розницы: розы расступаются над уже загруженной страницей (см. parting.js).
+   View Transitions здесь только держат на экране последний кадр главной, пока розница не нарисует те же розы. */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:hr-hold 4s linear both;mix-blend-mode:normal}
 ::view-transition-new(root){animation:none;opacity:0}
@@ -8,7 +8,5 @@
 /* винная подложка на доли секунды, пока не готовы картинки роз */
 html.hr-cover::after{content:"";position:fixed;inset:0;z-index:998;background:#3D0A17}
 .hr-parting{position:fixed;left:0;top:0;z-index:999;width:100%;height:100%;pointer-events:none}
-/* страница под розами уже собрана, без повторного появления блоков */
-html.hr-arrived .nav,html.hr-arrived .back,html.hr-arrived .hero .lead,html.hr-arrived .sec,html.hr-arrived .big{animation:none}
 
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

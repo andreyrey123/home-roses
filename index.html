@@ -124,9 +124,7 @@ img{display:block;max-width:100%}
 .place .name a:active{transform:scale(.97)}
 @keyframes nudge{0%,34%,100%{border-color:color-mix(in srgb,currentColor 38%,transparent);background-color:transparent;box-shadow:0 0 0 0 transparent}14%{border-color:#D9B98C;background-color:rgba(217,185,140,.12);box-shadow:0 0 0 5px rgba(217,185,140,.1)}}
 .place .tap{display:block;margin:10px 0 0;font:italic 500 clamp(17px,1.3vw,20px)/1.2 "Cormorant Garamond",Georgia,serif;color:#D9B98C;opacity:.95}
-.veil{position:fixed;inset:0;z-index:300;pointer-events:none;background:#EEE8E0;clip-path:circle(0 at var(--vx,50%) var(--vy,50%));transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
-.veil.go{clip-path:circle(150vmax at var(--vx,50%) var(--vy,50%))}
-@media (prefers-reduced-motion:reduce){.place.live .name a{animation:none}.veil{transition:none}}
+@media (prefers-reduced-motion:reduce){.place.live .name a{animation:none}}
 .word.flagword{background-image:none}
 .cc{padding:0 .08em;margin:0 -.08em;display:inline-block;color:transparent;-webkit-background-clip:text;background-clip:text}
 .cc.ec{background-image:linear-gradient(#F1C40F 0 50%,#1F4E9B 0 75%,#D43A3F 0)}
@@ -428,18 +426,15 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 /* «HOME ROSES» на экране «О себе»: на вертикальном телефоне в две строки */
 .word.brand{padding:0 .08em}   /* чтобы заливка не обрезала крайние буквы */
 @media (max-width:900px) and (orientation:portrait){.word.brand{white-space:pre-line;width:min-content;box-sizing:content-box}}
-/* нижние разделы листаются волной из живых роз */
-.sweep{position:fixed;z-index:200;inset:0;width:100%;height:100%;display:none;pointer-events:none}
 </style>
 <link rel="stylesheet" href="type.css?v=15">
-<link rel="stylesheet" href="parting.css">
+<link rel="stylesheet" href="parting.css?v=2">
 <style>
 /* ---------- развилка «Розница / Опт» перед главной ---------- */
 .gate{display:none}
 html.gate-on{overflow:hidden}
 html.gate-on .gate{display:flex}
-.gate{position:fixed;z-index:400;inset:0;overflow:auto;flex-direction:column;background:var(--cream);color:var(--ink);transition:opacity .4s,visibility .4s}
-.gate.out{opacity:0;visibility:hidden}
+.gate{position:fixed;z-index:400;inset:0;overflow:auto;flex-direction:column;background:var(--cream);color:var(--ink)}
 .g-top{flex:none;padding:26px 20px 18px;text-align:center}
 .g-top b{display:block;font:900 15px/1 Unbounded,sans-serif;letter-spacing:.08em}
 .g-top span{display:block;margin-top:10px;font-size:14px;color:var(--dim)}
@@ -455,7 +450,6 @@ html.gate-on .gate{display:flex}
   .g-w{font-size:clamp(40px,6.8vw,120px)}
 }
 @media (max-height:520px){.g-top{padding:14px 20px 12px}.g-go{min-height:120px}}
-@media (prefers-reduced-motion:reduce){.gate{transition:none}}
 </style>
 <script>
 /* развилку не показываем: по ссылке на раздел, при переходе внутри сайта и после выбора «Опт» в этой вкладке */
@@ -467,7 +461,7 @@ html.gate-on .gate{display:flex}
   if (q.has('choose') || !(seen || inside || location.hash || q.has('p') || q.has('y'))) document.documentElement.classList.add('gate-on');
 })();
 </script>
-<script src="parting.js"></script>
+<script src="parting.js?v=2"></script>
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Розница или опт" data-lenis-prevent>
@@ -484,14 +478,29 @@ html.gate-on .gate{display:flex}
   const rest = () => [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT');
   const lock = () => { if (root.classList.contains('gate-on')) rest().forEach(el => el.inert = true); };
   addEventListener('DOMContentLoaded', lock);
-  document.getElementById('gOpt').addEventListener('click', () => {
+  // нажатие на «Розницу» или «Опт»: розы из parting.js; без них (или при «меньше движения») переход сразу
+  const roses = window.hrRoses;
+  let busy = false;
+  if (roses) roses.preload();
+  const open = () => {
     try { sessionStorage.setItem('hr-opt', '1'); } catch (e) {}
     rest().forEach(el => el.inert = false);
     const u = new URL(location.href);
     if (u.searchParams.has('choose')) { u.searchParams.delete('choose'); history.replaceState(null, '', u); }
-    gate.classList.add('out');
-    setTimeout(() => { root.classList.remove('gate-on'); gate.classList.remove('out'); }, 420);
+    root.classList.remove('gate-on');
+  };
+  document.getElementById('gOpt').addEventListener('click', e => {
+    if (busy) return;
+    busy = true;
+    if (!(roses && roses.reveal(e.currentTarget, e, open))) open();
   });
+  const retail = gate.querySelector('a.g-go');
+  retail.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (busy) { e.preventDefault(); return; }
+    if (roses && roses.go(retail, e, retail.href)) { busy = true; e.preventDefault(); }
+  });
+  addEventListener('pageshow', e => { if (e.persisted) busy = false; });
 })();
 </script>
 <header class="nav" id="nav">
@@ -883,11 +892,6 @@ function flowersScreen(o) {
 }
 // the embedded page reports its order and hands page scrolling back to this one
 window.hrCart = label => { fLabel = label; paintPrice(); };
-// the flowers screen asks the home page to open a country catalogue with the rose burst from the tapped point
-window.hrOpen = (href, x, y) => {
-  if (RM || !window.gsap || sprites.length < 6 || snapBusy) return false;
-  const b = fw.getBoundingClientRect(); openCountry(href, b.left + x, b.top + y); return true;
-};
 window.hrGo = dir => {
   const st = snapStops(), y = scrollY, t = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
   if (t === undefined) return;
@@ -984,21 +988,6 @@ worlds.addEventListener('click', e => {
 });
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// country links: the cream page grows out of the tapped point, then the catalogue opens
-const veil = document.createElement('div'); veil.className = 'veil'; veil.setAttribute('aria-hidden', 'true'); document.body.appendChild(veil);
-document.getElementById('pname').addEventListener('click', e => {
-  const a = e.target.closest('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-  e.preventDefault();
-  if (RM) { location.href = a.href; return; }
-  const r = a.getBoundingClientRect();
-  if (window.gsap && sprites.length >= 6 && !snapBusy) { openCountry(a.href, r.left + r.width / 2, r.top + r.height / 2); return; }
-  veil.style.setProperty('--vx', (r.left + r.width / 2) + 'px'); veil.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
-  veil.classList.add('go');
-  setTimeout(() => { location.href = a.href; }, 640);
-});
-addEventListener('pageshow', e => { if (e.persisted) { veil.classList.remove('go'); sweepCv.style.display = 'none'; snapBusy = false; burstShot = null; } });
-
-
 
 /* «О себе»: переключатель «Вылеты / Форматы», блоки лежат друг на друге, поэтому слово «ДОМ» не прыгает */
 const tabs2 = [...document.querySelectorAll('.tabs2 button')];
@@ -1079,62 +1068,6 @@ const glide = (from, to) => {
   return slow ? {duration: 1.3, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2}
               : {duration: 2, easing: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2};
 };
-/* ---------- rose burst: real rose heads used by the transition into a country catalogue ---------- */
-const HEADS = ['garden-hearts', 'rdc-pr-hot-spot', 'garden-candy-x-pression', 'rdc-pr-born-beauty', 'garden-mayra-s-bridal-pink', 'garden-mandarin-x-pression',
-  'rdc-pr-nina', 'garden-mayra-s-hot', 'garden-cotton-x-pression', 'rdc-pr-iguazu', 'garden-glow-girl', 'garden-melon-x-pression'].map(n => `flowers/ring/ecuador-${n}.webp`);
-let sprites = [], spritesAsked = false;
-function loadSprites() {
-  if (spritesAsked || RM) return; spritesAsked = true;
-  Promise.all(HEADS.map(src => { const im = new Image(); im.src = src; return im.decode().then(() => {
-    // each head is drawn once with its soft shadow, so the animation only copies ready pictures
-    const S = 320, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
-    g.shadowColor = 'rgba(25,0,8,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.drawImage(im, 24, 20, S - 48, S - 48); c.hrSrc = src; return c;
-  }).catch(() => null); })).then(list => { sprites = list.filter(Boolean); });
-}
-addEventListener('load', () => setTimeout(loadSprites, TOUCH ? 3500 : 2200));
-const sweepCv = document.createElement('canvas'); sweepCv.className = 'sweep'; sweepCv.setAttribute('aria-hidden', 'true'); document.body.appendChild(sweepCv);
-// переход в каталог страны: из точки касания расходятся кольца роз и закрывают экран, затем открывается страница каталога
-function roseBurst(ox, oy, done) {
-  snapBusy = true;
-  const w = innerWidth, h = innerHeight, d = TOUCH ? 1 : Math.min(1.5, devicePixelRatio || 1), g = sweepCv.getContext('2d');
-  sweepCv.width = Math.round(w * d); sweepCv.height = Math.round(h * d); sweepCv.style.display = 'block';
-  const size = Math.max(TOUCH ? 200 : 150, Math.min(260, w * .19)), step = size * (TOUCH ? .75 : .62), R = Math.hypot(Math.max(ox, w - ox), Math.max(oy, h - oy)) + size * .7;
-  const heads = []; let n = Math.random() * 99 | 0;
-  for (let k = 0; step * k <= R; k++) {
-    const r = k * step, m = k ? Math.max(6, Math.round(2 * Math.PI * r / step * .9)) : 1;
-    for (let i = 0; i < m; i++) heads.push({r, a: i / m * 6.2832 + k * .55 + (Math.random() - .5) * .25, rot: Math.random() * 6.3, turn: (Math.random() - .5) * 2.4,
-      s: size * (.92 + Math.random() * .36), img: n++ % 12, jr: 1 + (Math.random() - .5) * .1});
-  }
-  const shot = {w, h, ox, oy, d, src: sprites.map(c => c.hrSrc), heads: []}; burstShot = shot;
-  const eo = t => 1 - Math.pow(1 - t, 3), back = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), state = {p: 0, d: 0};
-  const draw = () => {
-    shot.heads.length = 0;
-    const q = state.p, dr = state.d;   // dr: медленное движение роз, пока каталог догружается
-    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
-    g.fillStyle = '#3D0A17'; g.beginPath(); g.arc(ox, oy, R * clamp(q * 1.7 - .1), 0, 6.2832); g.fill();   // винная подложка идёт следом за кольцами роз
-    for (const f of heads) {
-      const l = clamp((q - f.r / R * .5) / .5); if (l <= 0) continue;
-      const rr = f.r * f.jr * (.35 + .65 * eo(l)) * (1 + dr * .22), x = ox + Math.cos(f.a) * rr, y = oy + Math.sin(f.a) * rr, sc = f.s * back(l) * (1 + dr * .26);
-      if (x < -sc || x > w + sc || y < -sc || y > h + sc) continue;
-      const a = f.rot + f.turn * (1 - l) - f.turn * dr * .5, k = sc / 2, cos = Math.cos(a) * d, sin = Math.sin(a) * d;
-      g.setTransform(cos, sin, -sin, cos, x * d, y * d); g.drawImage(sprites[f.img % sprites.length], -k, -k, sc, sc);
-      shot.heads.push([Math.round(x), Math.round(y), Math.round(sc), +a.toFixed(3), f.img % sprites.length]);
-    }
-  };
-  draw();
-  gsap.timeline({onUpdate: draw})
-    .to(state, {p: 1, duration: .95, ease: 'power1.inOut', onComplete: done})
-    .to(state, {d: 1, duration: 6, ease: 'sine.out'});
-}
-// перед уходом запоминаем последний кадр с розами: каталог нарисует его у себя и разведёт розы (parting.js)
-let burstShot = null;
-addEventListener('pagehide', () => { if (burstShot) try { sessionStorage.setItem('hrRoses', JSON.stringify({...burstShot, t: Date.now()})); } catch (e) {} });
-// каталог грузится сразу по касанию, пока летят розы
-const preload = href => fetch(href).then(r => r.text()).catch(() => {});
-function openCountry(href, x, y) {
-  const ready = Promise.race([preload(href), new Promise(ok => setTimeout(ok, 3000))]);
-  roseBurst(x, y, () => ready.then(() => { location.href = href; }));
-}
 function snapScroll({deltaX = 0, deltaY, event}) {
   if (document.body.classList.contains('menu')) return false;
   if (RM) return true;
