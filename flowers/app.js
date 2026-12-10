@@ -46,7 +46,17 @@
   { const n = deck.length, t = n % 10, h = n % 100; $('count').textContent = `Эквадор и Голландия, ${n} ${t === 1 && h !== 11 ? 'сорт' : t > 1 && t < 5 && (h < 12 || h > 14) ? 'сорта' : 'сортов'}`; }
   const end = () => Math.min(list.length, (round + 1) * SIZE);
   const small = () => Math.min(innerWidth, innerHeight) < 600;
-  const makeRing = () => { ring = list.filter(f => f.cut).slice(0, small() ? 10 : 18).map(flower => { const image = new Image(); image.src = 'ring/' + flower.file; return { flower, image }; }); };
+  // кольцо у шара: половина — розы, остальные — по очереди из разных видов (иначе гербер много и они забивают всё)
+  const makeRing = () => {
+    const n = small() ? 14 : 18, cut = list.filter(f => f.cut), rose = f => f.kind === 'Премиум-коллекция';
+    const roses = cut.filter(rose).slice(0, n / 2), kinds = {}, others = [];
+    cut.filter(f => !rose(f)).forEach(f => (kinds[f.kind] = kinds[f.kind] || []).push(f));
+    const groups = Object.values(kinds), need = n - roses.length;
+    for (let k = 0; others.length < need && groups.some(g => g[k]); k++) groups.forEach(g => { if (g[k] && others.length < need) others.push(g[k]); });
+    const mix = [];   // роза, другой цветок, роза…
+    for (let k = 0; k < Math.max(roses.length, others.length); k++) mix.push(...[roses[k], others[k]].filter(Boolean));
+    ring = mix.map(flower => { const image = new Image(); image.src = 'ring/' + flower.file; return { flower, image }; });
+  };
 
   function build() {
     const found = SHADES.find(s => s[0] === shade)[2];

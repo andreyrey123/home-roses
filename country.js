@@ -35,7 +35,11 @@ const initGallery = root => {
 };
 (() => {
   const root = initGallery(document.getElementById('sorts') || document.createElement('div'));
-  const prem = document.getElementById('premium'); if (prem) initGallery(prem);
+  // там, где плиток много (Эквадор), список выбранного раздела может оказаться ниже экрана — подвозим его
+  if (document.getElementById('premium')) document.querySelectorAll('#sorts .tab').forEach(t => t.addEventListener('click', () => {
+    const p = document.getElementById('p-' + t.dataset.t);
+    if (p.getBoundingClientRect().top > innerHeight * .7) p.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }));
   const dataEl = document.getElementById('vdata'), dlg = document.getElementById('vdlg');
   if (!dataEl || !dlg) return;
   const country = document.body.dataset.country || '';
