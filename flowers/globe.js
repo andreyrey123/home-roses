@@ -24,7 +24,7 @@ window.Globe = (() => {
   function create(canvas, o) {
     const ctx = canvas.getContext('2d');
     const state = { lon: -32, lat: 20, w: 0, h: 0, touched: false, held: false };
-    let land = null, hits = [], spin = 0, last = 0, drawn = 0, cl, sl, cp, sp, v;
+    let land = null, hits = [], spin = 0, drawn = 0, cl, sl, cp, sp, v;
     // на телефонах шар рисуется 30 раз в секунду и в меньшем разрешении, пока его не крутят пальцем
     const phone = matchMedia('(pointer: coarse)').matches;
     fetch('../vendor/land-110m.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { land = topojson.feature(j, 'land'); }).catch(() => {});
@@ -77,29 +77,44 @@ window.Globe = (() => {
       ctx.globalAlpha = (main ? 1 : .6) * fade; if (main && !phone) { ctx.shadowColor = 'rgba(255,201,163,.95)'; ctx.shadowBlur = 12; }
       ctx.fillStyle = '#fff'; ctx.fill(PLANE); ctx.restore(); ctx.globalAlpha = 1;
     }
-    // дальняя половина кольца рисуется до шара, ближняя — после
-    function ring(near) {
+    // цветы кольца — отдельные картинки поверх и позади холста, а не рисунок на нём: их двигает видеокарта
+    // на каждом кадре и с долями пикселя. На холсте (30 кадров, пониженное разрешение) они в Safari подрагивали
+    const orbit = document.createElement('div'); orbit.setAttribute('aria-hidden', 'true'); canvas.after(orbit);
+    let flowers = [], ringHits = [], ticked = 0;
+    function ring(time) {
+      const dt = Math.max(0, Math.min(8, (time - (ticked || time)) / 16.7)); ticked = time;
+      if (!calm) spin += .0035 * dt;
+      if (!v) return;
       const list = o.ring(), n = list.length;
+      if (list !== flowers) {
+        flowers = list;
+        orbit.replaceChildren(...list.map(item => { item.image.className = 'orbit'; item.image.alt = ''; return item.image; }));
+      }
+      const base = v.r * .34 * 1.22; ringHits = [];
       list.forEach((item, k) => {
-        const a = k / n * Math.PI * 2 + spin, z = Math.sin(a); if ((z >= 0) !== near) return;
-        const q = 1 + z * .22, x = v.x + Math.cos(a) * v.r * 1.42, y = v.y + z * v.r * .52 + v.r * .22, size = v.r * .34 * q, im = item.image;
-        if (!im.complete || !im.naturalWidth) return;
-        ctx.globalAlpha = near ? 1 : .5; ctx.drawImage(im, x - size / 2, y - size / 2, size, size); ctx.globalAlpha = 1;
-        if (near) hits.push({ x, y, r: Math.max(22, size / 2), run: () => o.pick(item.flower) });
+        const el = item.image, a = k / n * Math.PI * 2 + spin, z = Math.sin(a), near = z >= 0;
+        const q = 1 + z * .22, x = v.x + Math.cos(a) * v.r * 1.42, y = v.y + z * v.r * .52 + v.r * .22;
+        const shown = v.r >= 20 && el.complete && el.naturalWidth > 0;
+        el.style.visibility = shown ? 'visible' : 'hidden';
+        if (!shown) return;
+        if (item.base !== base) { item.base = base; el.style.width = el.style.height = base + 'px'; }
+        el.style.transform = `translate3d(${x - base / 2}px, ${y - base / 2}px, 0) scale(${q / 1.22})`;
+        if (item.near !== near) { item.near = near; el.style.zIndex = near ? 2 : 0; el.style.opacity = near ? 1 : .5; }
+        if (near) ringHits.push({ x, y, r: Math.max(22, base * q / 1.22 / 2), run: () => o.pick(item.flower) });
       });
     }
     function frame(time) {
       requestAnimationFrame(frame);
-      if (window.hrPaused) { last = time; return; }   // экран не виден — не рисуем
+      if (window.hrPaused) { ticked = time; return; }   // экран не виден — не рисуем
+      ring(time);
       if (phone && !state.held && time - drawn < 30) return;
       drawn = time;
-      const dt = Math.max(0, Math.min(8, (time - (last || time)) / 16.7)); last = time;
-      if (!calm) { spin += .0035 * dt; if (!state.touched) state.lon = -32 + 26 * Math.sin(time / 11000); }
+      if (!calm && !state.touched) state.lon = -32 + 26 * Math.sin(time / 11000);
       v = o.view(state.w, state.h);
       cl = Math.cos(state.lon * RAD); sl = Math.sin(state.lon * RAD); cp = Math.cos(state.lat * RAD); sp = Math.sin(state.lat * RAD);
       ctx.clearRect(0, 0, state.w, state.h); hits = [];
       if (v.r < 20) return;
-      ring(false); sphere();
+      sphere();
       const current = o.country(), wide = v.r > 150, paths = ROUTES.map(r => r.map(q => project(q.p, q.h)));
       COUNTRIES.forEach((c, k) => {
         const on = c.n === current;
@@ -118,7 +133,6 @@ window.Globe = (() => {
         if (c.n === current) [0, .5].forEach(s => plane(paths[k], calm ? .35 + s * .6 : (time / 6000 + s) % 1, v.r * .085, true));
         else plane(paths[k], calm ? .5 : (time / 11000 + k * .19) % 1, v.r * .045, false);
       });
-      ring(true);
     }
     // поворот пальцем или мышью; короткое касание — нажатие
     let id = null, px = 0, py = 0, moved = 0;
@@ -133,7 +147,8 @@ window.Globe = (() => {
       id = null; state.held = false;
       if (moved > 8 || e.type !== 'pointerup') return;
       const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
-      for (let i = hits.length - 1; i >= 0; i--) if (Math.hypot(hits[i].x - x, hits[i].y - y) < hits[i].r) { hits[i].run(); return; }
+      const all = hits.concat(ringHits);   // цветы кольца лежат сверху, поэтому проверяются первыми
+      for (let i = all.length - 1; i >= 0; i--) if (Math.hypot(all[i].x - x, all[i].y - y) < all[i].r) { all[i].run(); return; }
     };
     canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
     addEventListener('resize', resize); resize(); requestAnimationFrame(frame);

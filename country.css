@@ -150,6 +150,7 @@ footer a{text-decoration-color:rgba(245,228,232,.3)}
 .prem-pill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .prem-pill i{font:400 10px/1 "Martian Mono",monospace;font-style:normal;opacity:.7}
 .sec.prem{margin:0 calc(-1 * var(--pad));padding:clamp(44px,6.5vw,92px) var(--pad);background:linear-gradient(180deg,#3D0A17,#2A0711);color:#F3E7E4;border-bottom:0;scroll-margin-top:70px}
+.hero + .sec.prem{margin-top:28px}
 .prem .prem-k{margin:0 0 18px;color:#D8A6AF}
 .prem h2{color:#fff}
 .prem .note{margin:-8px 0 28px;color:#CDB5B8}
