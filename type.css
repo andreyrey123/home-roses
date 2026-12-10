@@ -131,8 +131,12 @@ main > .sec:not(.prem){padding-top:64px;padding-bottom:64px}
 main > .sec.no-head{padding-top:40px}
 @media (max-width:699px){main > .sec:not(.prem){padding-top:48px;padding-bottom:48px}main > .sec.no-head{padding-top:32px}}
 
-/* кнопка «Наверх»: только компьютер с мышью */
-.to-top{display:none}
+/* кнопка «Наверх»: на телефоне маленькая и полупрозрачная, на компьютере крупнее */
+.to-top{display:grid;place-items:center;position:fixed;z-index:20;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));width:42px;height:42px;padding:0;border:1px solid rgba(61,10,23,.18);border-radius:50%;background:rgba(255,255,255,.82);color:#3D0A17;box-shadow:0 6px 16px -10px rgba(23,10,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,visibility .3s,transform .3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.to-top:focus-visible{outline:2px solid #8E1530;outline-offset:3px}
+@media (max-width:999px){body[data-country] footer{padding-bottom:72px}}   /* кнопка не закрывает телефон в подвале */
 @media (hover:hover) and (pointer:fine) and (min-width:1000px){
   .to-top{display:grid;place-items:center;position:fixed;z-index:20;right:24px;bottom:24px;width:52px;height:52px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:rgba(61,10,23,.76);color:#fff;box-shadow:0 10px 24px -12px rgba(23,10,12,.6);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,background-color .2s}
   .to-top.show{opacity:1;visibility:visible;transform:none}

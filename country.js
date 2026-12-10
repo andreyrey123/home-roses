@@ -64,13 +64,22 @@ const initGallery = root => {
   dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 })();
 
-// кнопка «Наверх» в правом нижнем углу (видна только на компьютере, см. type.css)
+// кнопка в правом нижнем углу: возвращает к плиткам разделов (где каталога нет — в начало страницы)
 (() => {
+  const tiles = document.querySelector('#sorts .prem-box, #sorts .tabs');
+  const text = tiles ? 'К разделам каталога' : 'Наверх';
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', 'Наверх'); b.title = 'Наверх';
+  b.type = 'button'; b.className = 'to-top'; b.setAttribute('aria-label', text); b.title = text;
   b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>';
   document.body.append(b);
-  const paint = () => b.classList.toggle('show', scrollY > 300);
+  // место, куда вернуться: чуть выше первой плитки, под закреплённой шапкой
+  const target = () => {
+    if (!tiles) return 0;
+    const nav = document.querySelector('.nav');
+    return Math.max(0, Math.round(tiles.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 12));
+  };
+  // появляется, когда плитки уже далеко позади
+  const paint = () => b.classList.toggle('show', scrollY > target() + (tiles ? innerHeight * .8 : 300));
   addEventListener('scroll', paint, { passive: true }); paint();
-  b.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  b.addEventListener('click', () => scrollTo({ top: target(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 })();
