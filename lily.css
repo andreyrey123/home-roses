@@ -1,0 +1,9 @@
+/* карточки лилий на странице Голландии: одно фото на белом и подробный текст */
+#sorts .vgrid.s img{object-fit:contain;background:#fff}
+#vdlg .vd-ph,#vdlg .vd-ph img{background:#fff}
+.vd-ph img{object-fit:contain}
+/* на телефоне фото не должно сжиматься под длинным текстом */
+.vd-ph{flex-shrink:0}
+.vd-t{margin:0 0 20px}
+.vd-t p{margin:0 0 12px;font:400 16px/1.55 "Golos Text",system-ui,sans-serif}
+.vd-t .vd-s{font:italic 500 24px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--accent)}

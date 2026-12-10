@@ -47,6 +47,9 @@ const initGallery = root => {
     const d = D[b.dataset.id]; if (!d) return;
     ph.innerHTML = d.i.map(s => '<img src="' + s + '" alt="' + d.n.replace(/"/g, '&quot;') + '">').join('');
     kk.textContent = d.k; nm.textContent = d.n;
+    // подробный текст есть не во всех каталогах
+    const tx = dlg.querySelector('.vd-t');
+    if (tx) tx.innerHTML = (d.s ? '<p class="vd-s">' + d.s + '</p>' : '') + (d.t || []).map(p => '<p>' + p + '</p>').join('');
     dl.innerHTML = d.f.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('');
     const msg = 'Здравствуйте! Хочу получить прайс HOME ROSES: ' + d.k.toLowerCase() + ' ' + d.n + (country ? ' (' + country + ')' : '') + '.';
     tg.href = 'https://t.me/home_roses_ltda?text=' + encodeURIComponent(msg);

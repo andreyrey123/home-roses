@@ -189,6 +189,10 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .afoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);color:var(--dim)}
 /* reviews */
 .revwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.ymap{position:relative}
+.ymap-lock{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;width:100%;padding:0 0 34px;border:0;border-radius:10px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ymap-lock span{padding:10px 16px;border-radius:99px;background:rgba(23,18,15,.82);color:#fff;font:500 13px/1.2 "Golos Text",system-ui,sans-serif}
+@media (pointer:coarse){.ymap-lock{display:flex}.ymap-lock[hidden]{display:none}}
 .ymap iframe{display:block;width:100%;height:clamp(280px,24vw,340px);border:1px solid var(--line);border-radius:10px;background:#EAE6DF}
 .av{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#F5E4E8;color:var(--wine);font:500 16px "Golos Text"}
 .st5{color:#E8B547;letter-spacing:2px;font-size:16px;white-space:nowrap}
@@ -217,12 +221,6 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .cold{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-top:18px;color:var(--dim)}
 .cold b{font:300 22px/1 Unbounded;letter-spacing:-.02em;color:#1F6683}
 .clist .lat{display:block;margin-top:4px;opacity:.55;font-size:12px}
-/* gallery */
-section.s.gallery{padding-left:0;padding-right:0;overflow:hidden}
-.gallery .kicker{padding:0 var(--pad)}
-.reel{display:flex;gap:12px;width:max-content;animation:reel 110s linear infinite}
-.reel img{width:clamp(180px,17vw,270px);aspect-ratio:3/4;object-fit:cover}
-@keyframes reel{to{transform:translateX(-50%)}}
 /* route + globe */
 .route{background:#EEE8E0;color:var(--ink);border-top:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,70px);align-items:start}
 .route h2{margin:0 0 22px;font:300 clamp(34px,4.4vw,72px)/1.02 Unbounded;letter-spacing:-.045em}
@@ -340,7 +338,7 @@ dialog::backdrop{background:rgba(23,18,15,.55);backdrop-filter:blur(4px)}
   .cn{padding:5px 0 4px}.cn span{font-size:25px}
 }
 html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:none!important}
-@media (prefers-reduced-motion:reduce){.fill,.fl{animation:none}.reel{animation-duration:220s}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fill,.fl{animation:none}.rv{opacity:1;transform:none}}
 /* ---------- side navigation ---------- */
 :root{--side:var(--pad)}
 .worlds{display:none!important}
@@ -356,9 +354,8 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
   :root{--side:clamp(190px,15vw,232px)}
   .snav{transition:background .35s}
   body.below .snav{background:var(--bg);box-shadow:1px 0 0 color-mix(in srgb,var(--fg) 12%,transparent)}
-  main > .s:not(.gallery),footer{padding-left:calc(var(--side) + 28px)!important}
+  main > .s,footer{padding-left:calc(var(--side) + 28px)!important}
   .why h2 span{font-size:clamp(34px,3.5vw,64px)!important}
-  main > .s.gallery{padding-left:var(--side)}.gallery .kicker{padding-left:28px}
   .intro,.place{left:var(--side)}
   .fworld{left:var(--side);width:calc(100% - var(--side))}
 }
@@ -427,7 +424,7 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 @media (max-width:699px) and (max-height:600px){.dep-week,.dep h2{display:none}.dep-r{border-top:0;padding-top:0}}
 @media (max-height:520px) and (min-aspect-ratio:1/1){.fm small,.fm-go{display:none}.tabs2{margin-bottom:6px}.tabs2 button{min-height:28px}.fm-t{font-size:17px}.dep h2{display:none}.dep dl{margin-bottom:6px}.dep-d{margin:3px 0 5px;font-size:20px}}
 /* первый раздел после экрана «О себе»: заголовок не уходит под шапку */
-#why,#contacts,#reviews,#photos,#faq{padding-top:clamp(108px,13vw,170px)}
+#why,#contacts,#reviews,#faq{padding-top:clamp(108px,13vw,170px)}
 /* «HOME ROSES» на экране «О себе»: на вертикальном телефоне в две строки */
 .word.brand{padding:0 .08em}   /* чтобы заливка не обрезала крайние буквы */
 @media (max-width:900px) and (orientation:portrait){.word.brand{white-space:pre-line;width:min-content;box-sizing:content-box}}
@@ -435,6 +432,8 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 .sweep{position:fixed;z-index:200;inset:0;width:100%;height:100%;display:none;pointer-events:none}
 </style>
 <link rel="stylesheet" href="type.css?v=15">
+<link rel="stylesheet" href="parting.css">
+<script src="parting.js"></script>
 </head>
 <body>
 <header class="nav" id="nav">
@@ -446,7 +445,7 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 <nav class="snav" id="snav" data-lenis-prevent aria-label="Разделы сайта">
   <button type="button" data-world="0">Главная</button><button type="button" data-world="1">Все цветы</button><button type="button" data-world="2">О себе</button>
   <hr>
-  <a href="#contacts">Контакты</a><a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#photos">Фото склада</a><a href="#faq">Вопросы</a>
+  <a href="#contacts">Контакты</a><a href="#why">Почему мы</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a>
 </nav>
 <div class="scrim" aria-hidden="true"></div>
 
@@ -461,14 +460,14 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
     <div class="intro" id="intro">
       <div>
         <h1 class="vh">HOME ROSES — цветы из Эквадора, Колумбии, Голландии, Кении, Италии и Чили</h1>
-        <p class="isub">Под заказ и со склада в Санкт-Петербурге. Возим с 2018 года, по каждой партии сверяем документы.</p>
+        <p class="isub">Под заказ и со склада в Санкт-Петербурге. Возим с 2018 года.</p>
       </div>
       <span class="cue" aria-hidden="true"><i></i></span>
       <div class="ifacts mono"><span>Вылеты<b>ср · вс</b></span><span>На складе СПб<b>через 5–6 дней</b></span><span>Заказ<b>от 1 банча</b></span><span>Доставка<b>по всему миру</b></span><span>Склад<b>Санкт-Петербург, 1-й Бадаевский пр., 9А</b></span></div>
     </div>
     <div class="place" id="place" aria-live="polite"><div class="coord" id="coord"></div><span class="tap" id="ptap" hidden>Нажмите на страну, чтобы открыть каталог</span><div class="name mono" id="pname"></div><p id="ptext"></p></div>
     <nav class="worlds mono" id="worlds" aria-label="Путь цветов"></nav>
-    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=14"></iframe>
+    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=19"></iframe>
     <div class="home" id="home">
       <div class="tabs2" role="group" aria-label="Раздел">
         <button type="button" aria-pressed="true" aria-controls="paneDep">Вылеты</button><button type="button" aria-pressed="false" aria-controls="paneFm">Форматы</button>
@@ -557,12 +556,6 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
   </div>
 </section>
 
-<!-- ============ GALLERY ============ -->
-<section class="s gallery" id="photos">
-  <div class="kicker rv"><h2>Фото с нашего склада</h2><p>Новые партии выкладываем в <a href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Telegram-группе</a>.</p></div>
-  <div class="reel" id="reel" data-photos="01,06,07,10,12,15,18,20,23,27,29,31,03,08,11,16,21,24,30,34,35,36,40,41"></div>
-</section>
-
 <!-- ============ FAQ ============ -->
 <section class="s" id="faq">
   <div class="kicker rv"><h2>Частые вопросы</h2></div>
@@ -580,7 +573,7 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 </section>
 </main>
 <footer><span>© <span id="year"></span> HOME ROSES · Импорт цветов с 2018 года · Санкт-Петербург</span><span>Широты стран указаны по столицам: Кито, Богота, Амстердам, Найроби, Рим, Сантьяго. Склад — Шушары, 59°48′ с. ш.</span>
-<p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ. Фотографии на сайте — реальные, с нашего склада.</p></footer>
+<p>* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p></footer>
 
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dlg">
   <button class="x" data-close aria-label="Закрыть">×</button>
@@ -620,6 +613,12 @@ document.querySelectorAll('[data-mail]').forEach(el => el.addEventListener('clic
 }));
 document.getElementById('mapLink').href = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Санкт-Петербург, посёлок Шушары, 1-й Бадаевский, 9А');
 document.getElementById('year').textContent = new Date().getFullYear();
+// the map swallows finger swipes, so on touch screens it stays covered until tapped, and is covered again once scrolled away
+{ const box = document.querySelector('.ymap'), lock = document.createElement('button');
+  lock.type = 'button'; lock.className = 'ymap-lock'; lock.innerHTML = '<span>Нажмите, чтобы двигать карту</span>';
+  lock.addEventListener('click', () => { lock.hidden = true; });
+  box.append(lock);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) lock.hidden = false; }).observe(box); }
 const dlg = document.getElementById('dlg');
 document.querySelectorAll('[data-price]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); dlg.showModal ? dlg.showModal() : location.hash = '#contacts'; }));
 dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
@@ -785,6 +784,10 @@ function measure() {
   // the scroll cue hangs right under the last letter of the word
   const introEl = document.getElementById('intro');
   introEl.style.setProperty('--cueup', Math.max(0, introEl.offsetTop - (CY + Gmax / 2) - 10 - routeH) + 'px');   // below the flight route
+  // phones: the cue only takes the free room between the flight route and the facts, so it never runs over the text
+  { const cue = introEl.querySelector('.cue'), room = parseFloat(introEl.style.getPropertyValue('--cueup')) - 12;
+    if (W < 900) { cue.style.setProperty('--ch', Math.min(190, Math.max(120, H * .19), room) + 'px'); cue.style.visibility = room < 28 ? 'hidden' : ''; }
+    else { cue.style.removeProperty('--ch'); cue.style.visibility = ''; } }
   // on wide screens the cue sits at the right edge, just under the side menu («О себе»)
   if (W >= 900 && worlds.offsetParent) {
     const wb = worlds.getBoundingClientRect(), ib = introEl.getBoundingClientRect();
@@ -834,7 +837,7 @@ window.hrCart = label => { fLabel = label; paintPrice(); };
 // the flowers screen asks the home page to open a country catalogue with the rose burst from the tapped point
 window.hrOpen = (href, x, y) => {
   if (RM || !window.gsap || sprites.length < 6 || snapBusy) return false;
-  const b = fw.getBoundingClientRect(); roseBurst(b.left + x, b.top + y, () => { location.href = href; }); return true;
+  const b = fw.getBoundingClientRect(); openCountry(href, b.left + x, b.top + y); return true;
 };
 window.hrGo = dir => {
   const st = snapStops(), y = scrollY, t = dir > 0 ? st.find(v => v > y + 2) : [...st].reverse().find(v => v < y - 2);
@@ -939,12 +942,12 @@ document.getElementById('pname').addEventListener('click', e => {
   e.preventDefault();
   if (RM) { location.href = a.href; return; }
   const r = a.getBoundingClientRect();
-  if (window.gsap && sprites.length >= 6 && !snapBusy) { roseBurst(r.left + r.width / 2, r.top + r.height / 2, () => { location.href = a.href; }); return; }
+  if (window.gsap && sprites.length >= 6 && !snapBusy) { openCountry(a.href, r.left + r.width / 2, r.top + r.height / 2); return; }
   veil.style.setProperty('--vx', (r.left + r.width / 2) + 'px'); veil.style.setProperty('--vy', (r.top + r.height / 2) + 'px');
   veil.classList.add('go');
   setTimeout(() => { location.href = a.href; }, 640);
 });
-addEventListener('pageshow', e => { if (e.persisted) { veil.classList.remove('go'); sweepCv.style.display = 'none'; snapBusy = false; } });
+addEventListener('pageshow', e => { if (e.persisted) { veil.classList.remove('go'); sweepCv.style.display = 'none'; snapBusy = false; burstShot = null; } });
 
 
 
@@ -956,7 +959,6 @@ tabs2.forEach(b => b.addEventListener('click', () => tabs2.forEach(t => {
 })));
 
 /* ---------- sections ---------- */
-document.getElementById('reel').innerHTML = (h => h + h)(document.getElementById('reel').dataset.photos.split(',').map(n => `<img src="img/w/p${n}.webp" alt="Цветы в коробке на складе HOME ROSES" loading="lazy" decoding="async">`).join(''));
 const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], FLY = [2, 6];
 document.getElementById('week').innerHTML = DAYS.map((d, i) => `<div class="${FLY.includes(i) ? 'fly' : ''}"><b>${d}</b><span class="mono">${FLY.includes(i) ? 'вылет' : '—'}</span></div>`).join('');
 const fmt = (d, o) => d.toLocaleDateString('ru-RU', o), add = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -1037,7 +1039,7 @@ function loadSprites() {
   Promise.all(HEADS.map(src => { const im = new Image(); im.src = src; return im.decode().then(() => {
     // each head is drawn once with its soft shadow, so the animation only copies ready pictures
     const S = 320, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d');
-    g.shadowColor = 'rgba(25,0,8,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.drawImage(im, 24, 20, S - 48, S - 48); return c;
+    g.shadowColor = 'rgba(25,0,8,.55)'; g.shadowBlur = 22; g.shadowOffsetY = 8; g.drawImage(im, 24, 20, S - 48, S - 48); c.hrSrc = src; return c;
   }).catch(() => null); })).then(list => { sprites = list.filter(Boolean); });
 }
 addEventListener('load', () => setTimeout(loadSprites, TOUCH ? 3500 : 2200));
@@ -1054,21 +1056,35 @@ function roseBurst(ox, oy, done) {
     for (let i = 0; i < m; i++) heads.push({r, a: i / m * 6.2832 + k * .55 + (Math.random() - .5) * .25, rot: Math.random() * 6.3, turn: (Math.random() - .5) * 2.4,
       s: size * (.92 + Math.random() * .36), img: n++ % 12, jr: 1 + (Math.random() - .5) * .1});
   }
-  const eo = t => 1 - Math.pow(1 - t, 3), back = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), state = {p: 0};
+  const shot = {w, h, ox, oy, d, src: sprites.map(c => c.hrSrc), heads: []}; burstShot = shot;
+  const eo = t => 1 - Math.pow(1 - t, 3), back = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2), state = {p: 0, d: 0};
   const draw = () => {
-    const q = state.p;
+    shot.heads.length = 0;
+    const q = state.p, dr = state.d;   // dr: медленное движение роз, пока каталог догружается
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
     g.fillStyle = '#3D0A17'; g.beginPath(); g.arc(ox, oy, R * clamp(q * 1.7 - .1), 0, 6.2832); g.fill();   // винная подложка идёт следом за кольцами роз
     for (const f of heads) {
       const l = clamp((q - f.r / R * .5) / .5); if (l <= 0) continue;
-      const rr = f.r * f.jr * (.35 + .65 * eo(l)), x = ox + Math.cos(f.a) * rr, y = oy + Math.sin(f.a) * rr, sc = f.s * back(l);
+      const rr = f.r * f.jr * (.35 + .65 * eo(l)) * (1 + dr * .22), x = ox + Math.cos(f.a) * rr, y = oy + Math.sin(f.a) * rr, sc = f.s * back(l) * (1 + dr * .26);
       if (x < -sc || x > w + sc || y < -sc || y > h + sc) continue;
-      const a = f.rot + f.turn * (1 - l), k = sc / 2, cos = Math.cos(a) * d, sin = Math.sin(a) * d;
+      const a = f.rot + f.turn * (1 - l) - f.turn * dr * .5, k = sc / 2, cos = Math.cos(a) * d, sin = Math.sin(a) * d;
       g.setTransform(cos, sin, -sin, cos, x * d, y * d); g.drawImage(sprites[f.img % sprites.length], -k, -k, sc, sc);
+      shot.heads.push([Math.round(x), Math.round(y), Math.round(sc), +a.toFixed(3), f.img % sprites.length]);
     }
   };
   draw();
-  gsap.to(state, {p: 1, duration: .95, ease: 'power1.inOut', onUpdate: draw, onComplete: done});
+  gsap.timeline({onUpdate: draw})
+    .to(state, {p: 1, duration: .95, ease: 'power1.inOut', onComplete: done})
+    .to(state, {d: 1, duration: 6, ease: 'sine.out'});
+}
+// перед уходом запоминаем последний кадр с розами: каталог нарисует его у себя и разведёт розы (parting.js)
+let burstShot = null;
+addEventListener('pagehide', () => { if (burstShot) try { sessionStorage.setItem('hrRoses', JSON.stringify({...burstShot, t: Date.now()})); } catch (e) {} });
+// каталог грузится сразу по касанию, пока летят розы
+const preload = href => fetch(href).then(r => r.text()).catch(() => {});
+function openCountry(href, x, y) {
+  const ready = Promise.race([preload(href), new Promise(ok => setTimeout(ok, 3000))]);
+  roseBurst(x, y, () => ready.then(() => { location.href = href; }));
 }
 function snapScroll({deltaX = 0, deltaY, event}) {
   if (document.body.classList.contains('menu')) return false;

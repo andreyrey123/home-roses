@@ -90,6 +90,18 @@ h1{font:300 clamp(24px,2.3vw,38px)/1.1 Unbounded,sans-serif;letter-spacing:-.04e
   .acts button{width:48px;height:48px;font-size:22px}.acts #undo{width:40px;height:40px;font-size:18px}
   #stack{margin-bottom:22px}
 }
+/* низкий телефон (iPhone SE): шар и кнопки меньше, чтобы цветок в колоде было видно */
+@media(max-width:600px) and (orientation:portrait) and (max-height:560px){
+  #tabs,.embed #tabs{top:calc(19svh + 4px)}
+  #tabs .pill{min-height:34px}
+  #side,html.embed #side{top:calc(19svh + 44px);padding-top:8px;gap:6px}
+  #dots button{flex-basis:28px}
+  #lens button{height:28px}
+  .card h2{font-size:18px}.card .cap{padding:3px 12px 4px}
+  .acts button{width:44px;height:44px;font-size:20px}.acts #undo{width:38px;height:38px;font-size:16px}
+  #stack{margin-bottom:18px}
+  .card:nth-last-child(2){transform:translateY(9px) scale(.95)}.card:nth-last-child(3){transform:translateY(17px) scale(.9)}
+}
 /* телефон горизонтально */
 @media(orientation:landscape) and (max-height:520px){
   :root{--side:min(46vw,420px)}

@@ -1,0 +1,26 @@
+/* разделы каталогов — плитки с цветком: все видны сразу, выбранная залита */
+.sec div.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;touch-action:auto;margin:0 0 26px;padding:0;border:0;background:none}
+.sec div.tabs .tab::before,.sec div.tabs .tab::after,.sec div.tabs .tab.on::after{content:none}
+.sec div.tabs .tab{display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;padding:7px 10px 7px 7px;border:1.5px solid rgba(61,10,23,.2);border-radius:16px;background:#fff;color:#3D0A17;font-family:"Golos Text",system-ui,sans-serif;font-weight:600;font-size:14px!important;line-height:1.2;text-align:left;white-space:normal;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.sec div.tabs .tab img{flex:none;width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px}
+.sec div.tabs .tab span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sec div.tabs .tab i{margin:0;font-size:10px!important;font-weight:400;opacity:.6}
+.sec div.tabs .tab:hover{border-color:#3D0A17}
+.sec div.tabs .tab.on{background:#3D0A17;border-color:#3D0A17;color:#F5E4E8!important}
+/* тёмный блок премиум-коллекции */
+.sec.prem div.tabs .tab{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#F3E7E4}
+.sec.prem div.tabs .tab:hover{border-color:#F3E7E4}
+.sec.prem div.tabs .tab.on{background:#F3E7E4;border-color:#F3E7E4;color:#3D0A17!important}
+@media (min-width:721px){
+  .sec div.tabs{grid-template-columns:repeat(var(--cols,5),1fr);gap:12px;margin-bottom:30px}
+  .sec div.tabs .tab{flex-direction:column;justify-content:flex-start;gap:10px;padding:10px 8px 15px;border-radius:18px;font-size:16px!important;text-align:center}
+  .sec div.tabs .tab img{width:100%;height:118px;border-radius:12px}
+  .sec div.tabs .tab span{align-items:center;gap:7px}
+  .sec div.tabs .tab i{font-size:11px!important}
+  .sec div.tabs .tab:hover{transform:translateY(-3px)}
+}
+/* узкие телефоны: длинное название (Альстромерия) должно входить в плитку */
+@media (max-width:392px){
+  .sec div.tabs .tab{gap:7px;padding:7px 5px;font-size:13px!important}
+  .sec div.tabs .tab img{width:40px;height:40px}
+}
