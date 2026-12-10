@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOME ROSES — цветы в розницу в Санкт-Петербурге</title>
+<meta name="description" content="Розница HOME ROSES в Санкт-Петербурге: узнайте наличие цветов по телефону или в мессенджере. Без выходных, с 10:00 до 19:00.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://homeroses.ru/retail.html">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--ink:#17120F;--dim:#6F665E;--line:rgba(23,18,15,.13);--wine:#3D0A17;--accent:#8E1530}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;color:var(--ink);font:400 16px/1.55 "Golos Text",system-ui,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,3.2vw,46px)}
+.logo{font:900 15px/1 Unbounded,sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.back{font-size:14px;color:var(--dim);text-decoration:none;padding:10px 0;white-space:nowrap}
+.back:hover{color:var(--ink)}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:clamp(40px,11vh,120px) 20px 48px;text-align:center}
+h1{margin:0;font:300 clamp(36px,8vw,56px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--wine)}
+.lead{margin:16px 0 0;color:var(--dim);font-size:17px}
+.hours{margin:28px 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hours span{display:block;font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.hours b{display:block;margin-top:6px;font:400 22px/1.25 Unbounded,sans-serif;letter-spacing:-.02em}
+.ask{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--wine);color:#fff;font:500 17px "Golos Text",sans-serif;cursor:pointer}
+.ask:hover{background:#551021}
+.ask i{width:8px;height:8px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:transform .25s,margin .25s}
+.ask[aria-expanded="true"] i{margin-top:4px;transform:rotate(225deg)}
+.box{margin-top:14px;text-align:left;animation:in .3s ease-out}
+.box[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.ch{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 14px;min-height:60px;margin-top:10px;padding:10px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:500 16px "Golos Text",sans-serif;text-decoration:none;width:100%;text-align:left;cursor:pointer}
+.ch:hover{border-color:var(--wine)}
+.ch small{font-size:13px;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
+.note{margin:18px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* телефон боком: кнопка должна быть видна без прокрутки */
+@media (max-height:520px){header{padding-top:8px;padding-bottom:8px}main{padding-top:4px}h1{font-size:28px}.lead{margin-top:4px;font-size:15px}.hours{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:12px 0;padding:8px 0}.hours b{margin:0;font-size:18px}.ask{min-height:50px}}
+@media (prefers-reduced-motion:reduce){.box{animation:none}.ask i{transition:none}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./?choose">HOME ROSES</a><a class="back" href="./?choose">← Розница / опт</a></header>
+
+<main>
+  <h1>Розница</h1>
+  <p class="lead">Цветы со склада в Санкт-Петербурге</p>
+  <p class="hours"><span>Без выходных</span><b>10:00 – 19:00</b></p>
+
+  <button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="box">Узнать наличие<i aria-hidden="true"></i></button>
+
+  <div class="box" id="box" hidden>
+    <a class="ch" href="tel:+79810524242">Позвонить<small>+7 981 052-42-42</small></a>
+    <a class="ch" data-wa href="https://wa.me/79810524242" target="_blank" rel="noopener">WhatsApp<small>+7 981 052-42-42</small></a>
+    <a class="ch" data-tg href="https://t.me/home_roses_ltda" target="_blank" rel="noopener">Telegram<small>@home_roses_ltda</small></a>
+    <a class="ch" href="https://max.ru/" target="_blank" rel="noopener">MAX<small>+7 981 052-42-42</small></a>
+    <a class="ch" href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Группа с фото<small>t.me/hr_LTDA</small></a>
+    <a class="ch" href="https://instagram.com/homeroses_" target="_blank" rel="noopener">Instagram*<small>@homeroses_</small></a>
+    <button class="ch" id="mail" type="button">Почта<small>показать адрес</small></button>
+    <a class="ch" id="map" href="https://yandex.ru/maps/org/home_roses/168479410734/" target="_blank" rel="noopener">Как проехать<small>пос. Шушары, 1-й Бадаевский пр., 9А</small></a>
+    <p class="note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+  </div>
+</main>
+
+<script>
+const MSG = encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, какие цветы есть в наличии в розницу?');
+document.querySelector('[data-wa]').href += '?text=' + MSG;
+document.querySelector('[data-tg]').href += '?text=' + MSG;
+
+const ask = document.getElementById('ask'), box = document.getElementById('box');
+ask.addEventListener('click', () => {
+  const open = box.hidden;
+  box.hidden = !open;
+  ask.setAttribute('aria-expanded', open);
+  if (open) ask.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+});
+
+// адрес почты собирается только по нажатию, чтобы его не находили роботы
+const mail = document.getElementById('mail');
+mail.addEventListener('click', () => {
+  const a = ['invoice', '2007'].join('.') + String.fromCharCode(64) + ['mail', 'ru'].join('.');
+  if (mail.dataset.shown) { location.href = 'mailto:' + a; return; }
+  mail.dataset.shown = '1';
+  mail.querySelector('small').textContent = a;
+});
+</script>
+</body>
+</html>

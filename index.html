@@ -433,9 +433,67 @@ html.shot-mode *,html.shot-mode *::before,html.shot-mode *::after{transition:non
 </style>
 <link rel="stylesheet" href="type.css?v=15">
 <link rel="stylesheet" href="parting.css">
+<style>
+/* ---------- развилка «Розница / Опт» перед главной ---------- */
+.gate{display:none}
+html.gate-on{overflow:hidden}
+html.gate-on .gate{display:flex}
+.gate{position:fixed;z-index:400;inset:0;overflow:auto;flex-direction:column;background:var(--cream);color:var(--ink);transition:opacity .4s,visibility .4s}
+.gate.out{opacity:0;visibility:hidden}
+.g-top{flex:none;padding:26px 20px 18px;text-align:center}
+.g-top b{display:block;font:900 15px/1 Unbounded,sans-serif;letter-spacing:.08em}
+.g-top span{display:block;margin-top:10px;font-size:14px;color:var(--dim)}
+.g-two{flex:1;display:grid;grid-template-rows:1fr 1fr}
+.g-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:180px;padding:20px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;text-align:center;text-decoration:none;cursor:pointer;transition:background .3s}
+@media (hover:hover){.g-go:hover{background:#fff}}
+.g-go:focus-visible{background:#fff}
+.g-go:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+.g-w{font:900 clamp(46px,12.4vw,50px)/1.05 Unbounded,sans-serif;letter-spacing:-.04em;background-color:var(--wine)}
+@media (min-width:800px),(orientation:landscape){
+  .g-two{grid-template-rows:none;grid-template-columns:1fr 1fr}
+  .g-go + .g-go{border-left:1px solid var(--line)}
+  .g-w{font-size:clamp(40px,6.8vw,120px)}
+}
+@media (max-height:520px){.g-top{padding:14px 20px 12px}.g-go{min-height:120px}}
+@media (prefers-reduced-motion:reduce){.gate{transition:none}}
+</style>
+<script>
+/* развилку не показываем: по ссылке на раздел, при переходе внутри сайта и после выбора «Опт» в этой вкладке */
+(() => {
+  const q = new URLSearchParams(location.search);
+  let seen = false, inside = false;
+  try { seen = !!sessionStorage.getItem('hr-opt'); } catch (e) {}
+  try { const r = new URL(document.referrer); inside = r.origin === location.origin && !/\/(retail(\.html)?|v2\.html|q(\/(index\.html)?)?)$/.test(r.pathname); } catch (e) {}
+  if (q.has('choose') || !(seen || inside || location.hash || q.has('p') || q.has('y'))) document.documentElement.classList.add('gate-on');
+})();
+</script>
 <script src="parting.js"></script>
 </head>
 <body>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Розница или опт" data-lenis-prevent>
+  <div class="g-top"><b>HOME ROSES</b><span>Выберите, что вам нужно</span></div>
+  <div class="g-two">
+    <a class="g-go" href="retail.html"><span class="g-w fill">Розница</span></a>
+    <button class="g-go" type="button" id="gOpt"><span class="g-w fill">Опт</span></button>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, gate = document.getElementById('gate');
+  if (!root.classList.contains('gate-on')) return;
+  const rest = () => [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT');
+  const lock = () => { if (root.classList.contains('gate-on')) rest().forEach(el => el.inert = true); };
+  addEventListener('DOMContentLoaded', lock);
+  document.getElementById('gOpt').addEventListener('click', () => {
+    try { sessionStorage.setItem('hr-opt', '1'); } catch (e) {}
+    rest().forEach(el => el.inert = false);
+    const u = new URL(location.href);
+    if (u.searchParams.has('choose')) { u.searchParams.delete('choose'); history.replaceState(null, '', u); }
+    gate.classList.add('out');
+    setTimeout(() => { root.classList.remove('gate-on'); gate.classList.remove('out'); }, 420);
+  });
+})();
+</script>
 <header class="nav" id="nav">
   <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="snav"><i></i></button>
   <a class="logo" href="#top">HOME ROSES</a>
