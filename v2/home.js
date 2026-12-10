@@ -56,13 +56,6 @@ all('[data-price]').forEach(b => b.addEventListener('click', () => {
 }));
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
-/* ---------- почта: собирается только по нажатию ---------- */
-const addr = () => ['invoice', '2007'].join('.') + String.fromCharCode(64) + ['mail', 'ru'].join('.');
-all('[data-mail]').forEach(el => el.addEventListener('click', () => {
-  if (!el.dataset.shown) { el.dataset.shown = '1'; el.textContent = addr(); el.title = 'Нажмите ещё раз, чтобы написать письмо'; return; }
-  location.href = 'mailto:' + addr() + '?subject=' + encodeURIComponent('Запрос прайса HOME ROSES') + '&body=' + encodeURIComponent(message() + '\n\nСорта:\nДлина стебля:\nКоличество коробок:\nГород доставки:');
-}));
-
 /* ---------- расписание: на среду — до вс 23:00 МСК, на воскресенье — до ср 23:00 МСК ---------- */
 const MSK = 3 * 3600e3, DAY = 86400e3;
 const today = () => { const m = new Date(Date.now() + MSK); return Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), m.getUTCDate()); };

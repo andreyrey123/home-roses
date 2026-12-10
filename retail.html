@@ -59,7 +59,6 @@ h1{margin:0;font:300 clamp(36px,8vw,56px)/1.1 Unbounded,sans-serif;letter-spacin
     <a class="ch" href="https://max.ru/" target="_blank" rel="noopener">MAX<small>+7 981 052-42-42</small></a>
     <a class="ch" href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Группа с фото<small>t.me/hr_LTDA</small></a>
     <a class="ch" href="https://instagram.com/homeroses_" target="_blank" rel="noopener">Instagram*<small>@homeroses_</small></a>
-    <button class="ch" id="mail" type="button">Почта<small>показать адрес</small></button>
     <a class="ch" id="map" href="https://yandex.ru/maps/org/home_roses/168479410734/" target="_blank" rel="noopener">Как проехать<small>пос. Шушары, 1-й Бадаевский пр., 9А</small></a>
     <p class="note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
   </div>
@@ -76,15 +75,6 @@ ask.addEventListener('click', () => {
   box.hidden = !open;
   ask.setAttribute('aria-expanded', open);
   if (open) ask.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
-});
-
-// адрес почты собирается только по нажатию, чтобы его не находили роботы
-const mail = document.getElementById('mail');
-mail.addEventListener('click', () => {
-  const a = ['invoice', '2007'].join('.') + String.fromCharCode(64) + ['mail', 'ru'].join('.');
-  if (mail.dataset.shown) { location.href = 'mailto:' + a; return; }
-  mail.dataset.shown = '1';
-  mail.querySelector('small').textContent = a;
 });
 </script>
 </body>

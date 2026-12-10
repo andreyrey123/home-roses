@@ -565,7 +565,6 @@ html.gate-on .gate{display:flex}
     <ul class="clist">
       <li><span class="k">Телефон, WhatsApp, MAX</span><span><a href="tel:+79810524242">+7 981 052-42-42</a></span></li>
       <li><span class="k">Telegram</span><span><a data-tg href="#" target="_blank" rel="noopener">@home_roses_ltda</a></span></li>
-      <li><span class="k">Почта</span><span><button class="reveal" type="button" data-mail>Показать почту</button></span></li>
       <li><span class="k">Склад</span><span><a id="mapLink" href="#" target="_blank" rel="noopener">Санкт-Петербург, пос. Шушары, 1-й Бадаевский, 9А</a><span class="lat mono">59°48′ с. ш. · 30°24′ в. д.</span></span></li>
     </ul>
     <div class="channels">
@@ -661,14 +660,6 @@ document.querySelectorAll('[data-wa]').forEach(a => a.href = L.wa);
 // MAX has no open-chat-by-phone link: put the profile link from the app here (Профиль → Пригласить друзей → max.ru/u/…)
 const MAX_LINK = 'https://max.ru/';
 document.querySelectorAll('[data-max]').forEach(a => a.href = MAX_LINK);
-// e-mail is assembled only on click so scrapers find neither the address nor a mailto: link in the page
-const mailAddr = () => ['invoice', '2007'].join('.') + String.fromCharCode(64) + ['mail', 'ru'].join('.');
-const mailTo = () => 'mailto:' + mailAddr() + '?subject=' + encodeURIComponent('Запрос прайса HOME ROSES') + '&body=' + encodeURIComponent(MSG + '\n\nСорта:\nДлина стебля:\nКоличество коробок:\nГород доставки:');
-document.querySelectorAll('[data-mail]').forEach(el => el.addEventListener('click', e => {
-  e.preventDefault();
-  if (el.classList.contains('reveal') && !el.dataset.shown) { el.dataset.shown = '1'; el.textContent = mailAddr(); el.title = 'Нажмите ещё раз, чтобы написать письмо'; return; }
-  location.href = mailTo();
-}));
 document.getElementById('mapLink').href = 'https://yandex.ru/maps/?text=' + encodeURIComponent('Санкт-Петербург, посёлок Шушары, 1-й Бадаевский, 9А');
 document.getElementById('year').textContent = new Date().getFullYear();
 // the map swallows finger swipes, so on touch screens it stays covered until tapped, and is covered again once scrolled away
