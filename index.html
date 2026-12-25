@@ -238,6 +238,13 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
 .faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .faq details p{margin:0 0 26px;color:var(--dim);max-width:64ch}
+.faq .claim{padding-bottom:26px;max-width:64ch;font:400 var(--t-body)/1.55 var(--f-text);color:var(--dim)}
+.faq .claim p{margin:0 0 12px}
+.faq .claim p:last-child{margin-bottom:0}
+.faq .claim b{display:block;margin:20px 0 8px;font-weight:500;color:var(--ink)}
+.faq .claim ul{margin:0 0 12px;padding-left:20px;list-style:disc}
+.faq .claim li{margin:0 0 6px;padding:0}
+.faq .claim button{padding:6px 0;border:0;background:none;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 /* contacts: back home, in the wine world */
 .contacts{background:var(--wine);color:#F5E4E8;border-top:0}
 .contacts .kicker p{color:rgba(245,228,232,.65)}
@@ -634,6 +641,18 @@ html.gate-on .gate{display:flex}
     <details><summary>Какие документы я получу?<i></i></summary><p>Полный комплект документов по партии. По каждой позиции указаны плантация, сорт, длина стебля и количество стеблей. Номера, вес и количество коробок указаны в инвойсах, сертификатах и пакинге.</p></details>
     <details><summary>Можно собрать заказ с разных плантаций?<i></i></summary><p>Да. Заказ не привязан к одной ферме, в одну партию можно собрать цветы с нескольких плантаций.</p></details>
     <details><summary>Как учитываются оплаты и рекламации?<i></i></summary><p>По каждому клиенту ведём выписку: инвойсы, оплаты, рекламации, остаток. Рекламации обрабатываются в течение 24 часов после заявки.</p></details>
+    <details id="claim"><summary>Как оформить рекламацию на брак?<i></i></summary><div class="claim">
+      <p>Рекламация уходит на плантацию, к производителю. Чтобы брак приняли, отправьте заявку по этим правилам.</p>
+      <b>Что считается браком</b>
+      <ul><li>прение;</li><li>взорванный бутон;</li><li>потёртости;</li><li>лом не более 10 см от бутона по стеблю.</li></ul>
+      <p>Списываем, если повреждено от 20% стеблей в пачке (банче).</p>
+      <b>Что прислать</b>
+      <ul><li>фото коробки целиком — обязательно, если товар пришёл в закрытой коробке;</li><li>фото этикетки (стикера) с названием и ростовкой — обязательно;</li><li>описание проблемы и количество стеблей — обязательно;</li><li>фото самого дефекта и общее фото цветов.</li></ul>
+      <p>Фото должны быть чёткими, штрихкод на упаковке (банче) — хорошо читаться. Видео — по запросу.</p>
+      <b>Куда отправить</b>
+      <p>На почту: <button type="button" data-claim-mail>показать адрес</button><br>По любым вопросам можно написать вашему менеджеру.</p>
+      <p>Не утилизируйте цветы, пока менеджер не подтвердил брак.</p>
+    </div></details>
     <details><summary>Как получить прайс?<i></i></summary><p>Напишите в Telegram, WhatsApp, MAX или на почту, и мы пришлём актуальный прайс.</p></details>
   </div>
 </section>
@@ -658,6 +677,12 @@ html.gate-on .gate{display:flex}
 <script src="vendor/SplitText.min.js"></script>
 <script>
 (() => {
+/* ---------- почта для рекламаций: адрес собирается только по нажатию, чтобы его не находили роботы ---------- */
+document.querySelector('[data-claim-mail]').addEventListener('click', e => {
+  const el = e.currentTarget, addr = ['invoice', 'flowers77'].join('_') + String.fromCharCode(64) + ['mail', 'ru'].join('.');
+  if (el.dataset.shown) { location.href = 'mailto:' + addr + '?subject=' + encodeURIComponent('Рекламация'); return; }
+  el.dataset.shown = '1'; el.textContent = addr; el.title = 'Нажмите ещё раз, чтобы написать письмо';
+});
 /* ---------- contacts & price dialog ---------- */
 const MSG = 'Здравствуйте! Хочу получить прайс HOME ROSES.';
 const L = {
