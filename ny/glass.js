@@ -12,8 +12,8 @@
   const load = () => {
     const wide = gate.classList.contains('wide'), k = parseFloat(gate.style.getPropertyValue('--k')) || 8;
     const s = wide ? (k * Math.min(3, devicePixelRatio || 1) > 30 ? 'h' : 'w') : 'm';
-    if (lay.dataset.s !== s) { lay.dataset.s = s; lit.forEach((e, i) => { e.src = `${D}${s}-${i}.webp?v=5`; }); }
-    dim.forEach((e, i) => { if (!e.src) e.src = `${D}dim-${i}.webp?v=5`; });
+    if (lay.dataset.s !== s) { lay.dataset.s = s; lit.forEach((e, i) => { e.src = `${D}${s}-${i}.webp?v=6`; }); }
+    dim.forEach((e, i) => { if (!e.src) e.src = `${D}dim-${i}.webp?v=6`; });
     return Promise.all([...lit, ...dim].map(e => e.decode().catch(() => {})));
   };
   addEventListener('resize', () => setTimeout(() => lay.dataset.s && load(), 120));

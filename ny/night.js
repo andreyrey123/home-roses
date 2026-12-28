@@ -41,7 +41,7 @@
   const box = (e, b, fy) => { const s = e.style; s.left = L.x0 + b[0] * k + 'px'; s.top = fy(b[1]) + 'px'; s.width = b[2] * k + 'px'; s.height = b[3] * k + 'px'; };
 
   async function build() {
-    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp?v=5`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
+    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp?v=6`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
     const img = (n, c) => { const i = document.createElement('img'); i.alt = ''; i.className = c || ''; i.src = u(n); box_.appendChild(i); return i; };
     e.base = img('base', 'base'); e.st = [1, 2, 3].map(n => M.st.map((b, i) => { const o = document.createElement('img'); o.alt = ''; o.className = 'pile'; o.dataset.src = u(`st${n}${i}`); box_.appendChild(o); return o; })); e.sm = document.createElement('canvas'); box_.appendChild(e.sm); e.fade = document.createElement('i'); box_.appendChild(e.fade); e.sb = document.createElement('canvas'); box_.appendChild(e.sb);
     e.off = img('off'); e.pat = M.bulbs.map(() => { const d = document.createElement('canvas'); d.className = 'pt'; box_.appendChild(d); return d; }); e.on = img('on', 'on');
