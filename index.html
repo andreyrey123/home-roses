@@ -238,6 +238,8 @@ section.s{padding:clamp(90px,13vw,170px) var(--pad);border-top:1px solid var(--l
 .faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
 .faq details[open] summary i{transform:rotate(45deg);background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .faq details p{margin:0 0 26px;color:var(--dim);max-width:64ch}
+.faq .reach{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 28px}
+.faq .reach .pill{min-height:44px;white-space:nowrap}
 .faq .claim{padding-bottom:26px;max-width:64ch;font:400 var(--t-body)/1.55 var(--f-text);color:var(--dim)}
 .faq .claim p{margin:0 0 12px}
 .faq .claim p:last-child{margin-bottom:0}
@@ -457,6 +459,35 @@ html.gate-on .gate{display:flex}
   .g-w{font-size:clamp(40px,6.8vw,120px)}
 }
 @media (max-height:520px){.g-top{padding:14px 20px 12px}.g-go{min-height:120px}}
+/* новогодняя сцена на развилке: класс gate-ny ставится только с 15 декабря по 14 января, без него всё как обычно */
+.g-ny,.g-n{display:none}
+.gate-ny .g-top,.gate-ny .g-w{display:none}
+.gate-ny .g-ny,.gate-ny .g-n{display:block}
+.gate-ny .gate{overflow:hidden;background:#400009;color:#F6F0E5;--ly:78vh;--gx:22vw;--fs:34px}
+#st{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .7s}#st.on{opacity:1}#st>*{position:absolute;pointer-events:none}#st img{display:block;max-width:none}#st canvas{display:block}
+#st img.on{opacity:0;transition:opacity 1.2s}#st.lit img.on{opacity:1}#st .pile{opacity:0}
+#st .ball{will-change:transform}#st .ball img{position:absolute;left:0;top:0;width:100%;height:100%}
+#st .pt{opacity:0;transition:opacity .5s}#st .pt.on{opacity:1}
+#st .gl{opacity:0;border-radius:50%;transition:opacity .5s;background:radial-gradient(closest-side,rgba(255,214,140,.85),rgba(255,170,80,.36) 16%,rgba(255,130,50,.12) 45%,transparent)}#st .gl.on{opacity:.9;animation:nytw var(--d) ease-in-out var(--o) infinite}
+@keyframes nytw{0%,100%{opacity:.95}50%{opacity:.45}}
+#st.now img.on,#st.now .gl{transition:none}
+.g-logo{position:absolute;z-index:3;left:0;right:0;top:0;padding:16px 16px 0;text-align:center;pointer-events:none}
+.gate.low .g-logo{padding-top:10px}.gate.tab .g-logo{text-align:left;padding:34px 0 0 44px}
+.gate.wide .g-logo{opacity:0}
+.g-logo .lg{position:relative;display:inline-block;height:var(--lh,110px)}
+.g-logo img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 6px 10px rgba(20,0,4,.5))}
+.g-logo .lgs{position:absolute;inset:0;opacity:0;filter:none}.g-logo canvas{position:absolute}
+.gate-ny .g-two{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr;grid-template-columns:var(--x0,50%) 1fr}
+.gate-ny .g-go{position:relative;display:block;width:100%;min-height:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
+.gate-ny .g-go:focus-visible{outline:none}
+.g-n{position:absolute;top:var(--ly);white-space:nowrap;font:italic 500 var(--fs)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em;padding:.06em .1em .1em;color:#F6F0E5;text-shadow:0 1px 10px rgba(30,0,6,.55);transition:transform .5s cubic-bezier(.16,1,.3,1),color .3s}
+.g-go .g-n{right:var(--gx);transform:translate(50%,-50%)}.g-go + .g-go .g-n{right:auto;left:var(--gx);transform:translate(-50%,-50%)}
+@media (hover:hover){.g-go:hover .g-n{color:#fff;transform:translate(50%,-50%) scale(1.05)}.g-go + .g-go:hover .g-n{transform:translate(-50%,-50%) scale(1.05)}}
+.g-go:active .g-n{color:#fff}
+.g-go:focus-visible .g-n{outline:1px solid #F6F0E5;outline-offset:8px;border-radius:8px}
+@media (min-aspect-ratio:4/5){.g-logo{opacity:0}.gate-ny .gate{--gx:7vw}}
+.gate.tab .g-logo{opacity:1}
+@media (prefers-reduced-motion:reduce){#st,#st *,.g-n{transition:none!important;animation:none!important}}
 </style>
 <script>
 /* развилку не показываем: по ссылке на раздел, при переходе внутри сайта и после выбора «Опт» в этой вкладке */
@@ -466,16 +497,21 @@ html.gate-on .gate{display:flex}
   try { seen = !!sessionStorage.getItem('hr-opt'); } catch (e) {}
   try { const r = new URL(document.referrer); inside = r.origin === location.origin && !/\/(retail(\.html)?|v2\.html|q(\/(index\.html)?)?)$/.test(r.pathname); } catch (e) {}
   if (q.has('choose') || !(seen || inside || location.hash || q.has('p') || q.has('y'))) document.documentElement.classList.add('gate-on');
+  // Новый год: 15 декабря – 14 января по часам посетителя; ?ny=1 и ?ny=0 включают и выключают для проверки
+  const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), ny = q.get('ny');
+  if (document.documentElement.classList.contains('gate-on') && (ny ? ny === '1' : md >= 1215 || md <= 114)) document.documentElement.classList.add('gate-ny');
 })();
 </script>
 <script src="parting.js?v=2"></script>
 </head>
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Розница или опт" data-lenis-prevent>
+  <div class="g-ny" id="st" aria-hidden="true"></div>
+  <div class="g-ny g-logo"><div class="lg"><img data-src="ny/logo0.webp" alt="HOME ROSES"><img class="lgs" data-src="ny/logo1.webp" alt=""><img class="lgs" data-src="ny/logo2.webp" alt=""><img class="lgs" data-src="ny/logo3.webp" alt=""><canvas id="hs" aria-hidden="true"></canvas></div></div>
   <div class="g-top"><b>HOME ROSES</b><span>Выберите, что вам нужно</span></div>
   <div class="g-two">
-    <a class="g-go" href="retail.html"><span class="g-w fill">Розница</span></a>
-    <button class="g-go" type="button" id="gOpt"><span class="g-w fill">Опт</span></button>
+    <a class="g-go" href="retail.html"><span class="g-w fill">Розница</span><span class="g-n">Розница</span></a>
+    <button class="g-go" type="button" id="gOpt"><span class="g-w fill">Опт</span><span class="g-n">Опт</span></button>
   </div>
 </div>
 <script>
@@ -485,6 +521,10 @@ html.gate-on .gate{display:flex}
   const rest = () => [...document.body.children].filter(el => el !== gate && el.tagName !== 'SCRIPT');
   const lock = () => { if (root.classList.contains('gate-on')) rest().forEach(el => el.inert = true); };
   addEventListener('DOMContentLoaded', lock);
+  if (root.classList.contains('gate-ny')) {
+    const logo = gate.querySelector('.lg img'); logo.src = logo.dataset.src;
+    for (const f of ['meta', 'smoke', 'night']) { const s = document.createElement('script'); s.src = `ny/${f}.js?v=1`; s.async = false; document.body.appendChild(s); }
+  }
   // нажатие на «Розницу» или «Опт»: розы из parting.js; без них (или при «меньше движения») переход сразу
   const roses = window.hrRoses;
   let busy = false;
@@ -534,7 +574,7 @@ html.gate-on .gate{display:flex}
     <div class="intro" id="intro">
       <div>
         <h1 class="vh">HOME ROSES — цветы из Эквадора, Колумбии, Голландии, Кении, Италии и Чили</h1>
-        <p class="isub">Под заказ и со склада в Санкт-Петербурге. Возим с 2018 года.</p>
+        <p class="isub">Под заказ и со склада в Санкт-Петербурге.</p>
       </div>
       <span class="cue" aria-hidden="true"><i></i></span>
       <div class="ifacts mono"><span>Вылеты<b>ср · вс</b></span><span>На складе СПб<b>через 5–6 дней</b></span><span>Заказ<b>от 10 банчей</b></span><span>Доставка<b>по всему миру</b></span><span>Склад<b>Санкт-Петербург, 1-й Бадаевский пр., 9А</b></span></div>
@@ -636,7 +676,7 @@ html.gate-on .gate{display:flex}
     <details><summary>Какой минимальный заказ?<i></i></summary><p>10 банчей, то есть десять упаковок.</p></details>
     <details><summary>Сколько ждать цветы под заказ?<i></i></summary><p>Вылеты каждую среду и воскресенье. До склада в Санкт-Петербурге обычно 5–6 дней.</p></details>
     <details><summary>До какого времени принимаете заявки на рейс?<i></i></summary><p>По московскому времени: на рейс в среду — до 23:00 воскресенья, на рейс в воскресенье — до 23:00 среды. Другие сроки подачи заявки обсуждаются индивидуально.</p></details>
-    <details><summary>Можно купить без ожидания рейса?<i></i></summary><p>Да. На складе в Санкт-Петербурге есть цветы в наличии. Напишите, и мы расскажем, что есть сейчас.</p></details>
+    <details><summary>Можно купить без ожидания рейса?<i></i></summary><p>Да. На складе в Санкт-Петербурге есть цветы в наличии. Свяжитесь любым удобным для Вас способом, и мы расскажем, что есть сейчас.</p><div class="reach"><a class="pill" data-tg href="#" target="_blank" rel="noopener">Telegram</a><a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a class="pill" data-max href="#" target="_blank" rel="noopener">MAX</a><a class="pill" href="tel:+79810524242">+7 981 052-42-42</a><a class="pill" href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Группа с фото</a><a class="pill" href="https://instagram.com/homeroses_" target="_blank" rel="noopener">Instagram*</a></div></details>
     <details><summary>Доставляете в регионы и за рубеж?<i></i></summary><p>Да. Доставляем по России и СНГ, возможна международная доставка. Цветы также можно забрать со склада.</p></details>
     <details><summary>Какие документы я получу?<i></i></summary><p>Полный комплект документов по партии. По каждой позиции указаны плантация, сорт, длина стебля и количество стеблей. Номера, вес и количество коробок указаны в инвойсах, сертификатах и пакинге.</p></details>
     <details><summary>Можно собрать заказ с разных плантаций?<i></i></summary><p>Да. Заказ не привязан к одной ферме, в одну партию можно собрать цветы с нескольких плантаций.</p></details>
@@ -653,7 +693,7 @@ html.gate-on .gate{display:flex}
       <p>На почту: <button type="button" data-claim-mail>показать адрес</button><br>По любым вопросам можно написать вашему менеджеру.</p>
       <p>Не утилизируйте цветы, пока менеджер не подтвердил брак.</p>
     </div></details>
-    <details><summary>Как получить прайс?<i></i></summary><p>Напишите в Telegram, WhatsApp, MAX или на почту, и мы пришлём актуальный прайс.</p></details>
+    <details><summary>Как получить прайс?<i></i></summary><p>Напишите в мессенджер или позвоните, и мы пришлём актуальный прайс.</p><div class="reach"><a class="pill" data-tg href="#" target="_blank" rel="noopener">Telegram</a><a class="pill" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a><a class="pill" data-max href="#" target="_blank" rel="noopener">MAX</a><a class="pill" href="tel:+79810524242">+7 981 052-42-42</a></div></details>
   </div>
 </section>
 </main>
