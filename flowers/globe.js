@@ -27,7 +27,9 @@ window.Globe = (() => {
     let land = null, hits = [], spin = 0, drawn = 0, cl, sl, cp, sp, v;
     // на телефонах шар рисуется 30 раз в секунду и в меньшем разрешении, пока его не крутят пальцем
     const phone = matchMedia('(pointer: coarse)').matches;
-    fetch('../vendor/land-110m.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { land = topojson.feature(j, 'land'); }).catch(() => {});
+    const earth = window.Earth ? Earth.create(canvas, phone) : null;   // настоящая Земля; контуры суши нужны только запасному рисунку
+    let asked = false;
+    const outline = () => { asked = true; fetch('../vendor/land-110m.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => { land = topojson.feature(j, 'land'); }).catch(() => {}); };
     const ortho = d3.geoOrthographic().clipAngle(90).precision(phone ? 2 : .8), pen = d3.geoPath(ortho, ctx), grid = d3.geoGraticule10();
     const resize = () => {
       const d = Math.min(phone ? 1.5 : 2, window.devicePixelRatio || 1);
@@ -114,8 +116,8 @@ window.Globe = (() => {
       cl = Math.cos(state.lon * RAD); sl = Math.sin(state.lon * RAD); cp = Math.cos(state.lat * RAD); sp = Math.sin(state.lat * RAD);
       ctx.clearRect(0, 0, state.w, state.h); hits = [];
       if (v.r < 20) return;
-      sphere();
-      const current = o.country(), wide = v.r > 150, paths = ROUTES.map(r => r.map(q => project(q.p, q.h)));
+      if (earth && earth.ok) earth.draw(v, cl, sl, cp, sp, time); else { if (!asked) outline(); sphere(); }
+      const current = o.country(), wide = v.r > 150, paths = ROUTES.map(r => r.map(q => project(q.p, q.h))), names = [];
       COUNTRIES.forEach((c, k) => {
         const on = c.n === current;
         ctx.beginPath(); let down = false;
@@ -124,15 +126,16 @@ window.Globe = (() => {
         const p = project(vec(c.at)); if (p.z <= 0) return;
         dot(p, on ? (wide ? 7 : 5) : (wide ? 4.5 : 3), on ? '#fff' : '#ffb3c4');
         hits.push({ x: p.x, y: p.y, r: 22, run: () => o.open(c) });
-        if (on) label(p.x + 10, p.y + 4, c.n, '#fff', wide ? 14 : 12);
-        else if (wide) label(p.x + 9, p.y + (c.up ? -8 : 4), c.n, 'rgba(255,255,255,.75)', 12);
+        if (on) names.push([p.x + 10, p.y + 4, c.n, '#fff', wide ? 14 : 12]);
+        else if (wide) names.push([p.x + 9, p.y + (c.up ? -8 : 4), c.n, 'rgba(255,255,255,.75)', 12]);
       });
       const home = project(vec(SPB));
-      if (home.z > 0) { dot(home, wide ? 7 : 5, '#ffc9a3'); label(home.x + 10, home.y + 1, 'Петербург', '#ffe2cc', wide ? 14 : 12); }
+      if (home.z > 0) { dot(home, wide ? 7 : 5, '#ffc9a3'); names.push([home.x + 10, home.y + 1, 'Петербург', '#ffe2cc', wide ? 14 : 12]); }
       COUNTRIES.forEach((c, k) => {
         if (c.n === current) [0, .5].forEach(s => plane(paths[k], calm ? .35 + s * .6 : (time / 6000 + s) % 1, v.r * .085, true));
         else plane(paths[k], calm ? .5 : (time / 11000 + k * .19) % 1, v.r * .045, false);
       });
+      names.forEach(q => label(...q));   // подписи поверх самолётов, иначе у Петербурга их не прочесть
     }
     // поворот пальцем или мышью; короткое касание — нажатие
     let id = null, px = 0, py = 0, moved = 0;

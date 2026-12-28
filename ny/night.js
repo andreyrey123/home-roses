@@ -6,44 +6,44 @@
   const at = new Image(); at.src = D + 'flakes.webp';
   const smk = new Image(); smk.src = D + 'smoke.webp';
   // роза из дыма над трубой (smoke.js); за первые секунды поднимается из трубы и складывается в цветок
-  const SB = NY.logo.smoke, LB = NY.logo.box, hs = document.getElementById('hs'), draw = new Map();
+  const draw = new Map();
   function smoke(c, px, t) {
     if (!smk.naturalWidth) return; if (!draw.has(c)) draw.set(c, window.Smoke && Smoke(c, smk) || (() => {}));
-    draw.get(c)(SB[2] * px, SB[3] * px, t + 20, R ? 1 : Math.min(1, Math.max(0, (t - .6) / 6.5)));
+    draw.get(c)(M.smoke[2] * px, M.smoke[3] * px, t + 20, R ? 1 : Math.min(1, Math.max(0, (t - .6) / 6.5)));
   }
-  function smokeAll(t) { if (L.wide) smoke(el.sm, k, t); else smoke(hs, L.lp, t); }
+  function smokeAll(t) { smoke(el.sm, k, t); }
   // снег копится: три стадии плавно проявляются одна поверх другой, примерно за минуту с небольшим, и дальше не растёт
-  const PILE = [[4, 22], [22, 46], [46, 78]], hl = [...root.querySelectorAll('.lg .lgs')];
+  const PILE = [[4, 22], [22, 46], [46, 78]];
   function pile(t) {
     // картинки стадий грузим, когда сцена уже показана
-    if (t > 1.5 || R) for (const e of [...el.st.flat(), ...hl]) if (e.dataset.src) { e.src = e.dataset.src; delete e.dataset.src; }
-    PILE.forEach(([a, b], i) => { const o = R ? 1 : Math.min(1, Math.max(0, (t - a) / (b - a))), v = o.toFixed(3); for (const e of [...(el.st[i] || []), hl[i]]) if (e && e.naturalWidth && e.dataset.o != v) { e.dataset.o = v; e.style.opacity = v; } }); }
+    if (t > 1.5 || R) for (const e of el.st.flat()) if (e.dataset.src) { e.src = e.dataset.src; delete e.dataset.src; }
+    PILE.forEach(([a, b], i) => { const o = R ? 1 : Math.min(1, Math.max(0, (t - a) / (b - a))), v = o.toFixed(3); for (const e of el.st[i] || []) if (e && e.naturalWidth && e.dataset.o != v) { e.dataset.o = v; e.style.opacity = v; } }); }
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   function layout() {
     const W = innerWidth, H = innerHeight, wide = W > H * .8, low = H < 480;
-    const B = wide ? H * .13 : H < 600 ? 112 : 128, head_ = low ? 8 : wide ? 52 : H < 700 ? 98 : 124, TOP = 39.7, BALL = 25.6, ROSE = 24.9;
+    const B = wide ? H * .13 : H < 600 ? 112 : 128, head_ = low ? 8 : wide ? 52 : H < 700 ? 20 : 40, TOP = 39.7, BALL = 25.6, ROSE = 24.9;
     let need = TOP - BALL + ROSE + .6;
     // телефон: в кадре 35,4 см, слева снеговик в полный рост, бокалы правее середины
-    const head = low || wide ? head_ : Math.max(84, Math.min(head_, H - B - 7 - need * W / 46));
+    const head = low || wide ? head_ : Math.max(16, Math.min(head_, H - B - 7 - need * W / 46));
     k = low ? (H - B - 12) / (ROSE + 7) : (H - head - B - 6) / need;
     k = wide ? Math.max(low ? k : Math.min(k, W / 64), W / 92) : Math.min(k, W / 35.4);
     const x0 = W / 2 + (wide ? 0 : 5.8 * k);
     const free = Math.max(0, H - head - B - 6 - need * k), foot = H - B - (wide ? 0 : free * .3);
     const y = z => foot - (z + .6) * k, roseY = y(ROSE), gap = 6 + Math.min(free * .7, k * 1.6);
     const ballY = roseY - gap - (wide ? (low ? 4 : 5.2) * k : 0), ty = z => ballY + (BALL - z) * k;
-    root.classList.toggle('low', low); root.classList.toggle('tab', !wide && W >= 600);
-    const tab = !wide && W >= 600, lh = tab ? Math.min(170, W * .2) : head - (H < 700 ? 16 : 12) + Math.min(46, free * .32), lp = lh / LB[3]; root.style.setProperty('--lh', lh + 'px'); root.classList.toggle('wide', wide); root.style.setProperty('--gx', 5.75 * k + 'px'); root.style.setProperty('--fs', Math.min(76, Math.max(26, (wide ? 2.95 : 3.2) * k)) + 'px');
+    root.classList.toggle('low', low);
+    root.classList.toggle('wide', wide); root.style.setProperty('--gx', 5.75 * k + 'px'); root.style.setProperty('--fs', Math.min(76, Math.max(26, (wide ? 2.95 : 3.2) * k)) + 'px');
     root.style.setProperty('--ly', foot + (H - foot) * (wide ? .5 : .46) + 'px');
     root.style.setProperty('--x0', x0 + 'px');
-    return { W, H, k, lp, x0, y, ty, foot, wide, set: wide ? 'w' : 'm' };
+    return { W, H, k, x0, y, ty, foot, wide, set: wide ? 'w' : 'm' };
   }
   const box = (e, b, fy) => { const s = e.style; s.left = L.x0 + b[0] * k + 'px'; s.top = fy(b[1]) + 'px'; s.width = b[2] * k + 'px'; s.height = b[3] * k + 'px'; };
 
   async function build() {
-    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
+    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp?v=2`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
     const img = (n, c) => { const i = document.createElement('img'); i.alt = ''; i.className = c || ''; i.src = u(n); box_.appendChild(i); return i; };
-    e.base = img('base', 'base'); e.st = [1, 2, 3].map(n => M.st.map((b, i) => { const o = document.createElement('img'); o.alt = ''; o.className = 'pile'; o.dataset.src = u(`st${n}${i}`); box_.appendChild(o); return o; })); e.sm = document.createElement('canvas'); if (set == 'w') box_.appendChild(e.sm); e.fade = document.createElement('i'); box_.appendChild(e.fade); e.sb = document.createElement('canvas'); box_.appendChild(e.sb);
+    e.base = img('base', 'base'); e.st = [1, 2, 3].map(n => M.st.map((b, i) => { const o = document.createElement('img'); o.alt = ''; o.className = 'pile'; o.dataset.src = u(`st${n}${i}`); box_.appendChild(o); return o; })); e.sm = document.createElement('canvas'); box_.appendChild(e.sm); e.fade = document.createElement('i'); box_.appendChild(e.fade); e.sb = document.createElement('canvas'); box_.appendChild(e.sb);
     e.off = img('off'); e.pat = M.bulbs.map(() => { const d = document.createElement('canvas'); d.className = 'pt'; box_.appendChild(d); return d; }); e.on = img('on', 'on');
     e.balls = M.balls.map((b, i) => { const d = document.createElement('div'); d.className = 'ball'; box_.appendChild(d); for (const n of ['off', 'on']) { const m = document.createElement('img'); m.alt = ''; m.src = u(`b${i}${n}`); m.className = n == 'on' ? 'on' : ''; d.appendChild(m); } return d; });
     e.foff = img('foff'); e.fon = img('fon', 'on');
@@ -62,9 +62,8 @@
     M.bulbs.forEach((b, i) => { const c = e.pat[i], n = c.width = c.height = Math.round(2 * r * q), g = c.getContext('2d'); g.drawImage(e.on, (M.br[0] - b[0] + r) * q, (b[1] + r - M.br[1]) * q); const a = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); a.addColorStop(.25, '#000'); a.addColorStop(1, 'transparent'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = a; g.fillRect(0, 0, n, n); });
   }
   function place() {
-    const b = M.bb, sb = SB; el.st.forEach(q => q.forEach((e, i) => box(e, M.st[i], L.y))); box(el.sm, sb, L.y);
-    const pc = (v, t) => v / t * 100 + '%', h = hs.style; h.left = pc(sb[0] - LB[0], LB[2]); h.top = pc(LB[1] - sb[1], LB[3]); h.width = pc(sb[2], LB[2]); h.height = pc(sb[3], LB[3]);
-     box(el.base, b, L.y); box(el.fade, [b[0], b[1] + .1, b[2], 4.2], L.y); el.fade.style.background = `linear-gradient(${M.bg},transparent)`; box(el.off, M.br, L.ty); box(el.on, M.br, L.ty); box(el.foff, M.fr, L.ty); box(el.fon, M.fr, L.ty);
+    const b = M.bb; el.st.forEach(q => q.forEach((e, i) => box(e, M.st[i], L.y))); box(el.sm, M.smoke, L.y);
+    box(el.base, b, L.y); box(el.fade, [b[0], b[1] + .1, b[2], 4.2], L.y); el.fade.style.background = `linear-gradient(${M.bg},transparent)`; box(el.off, M.br, L.ty); box(el.on, M.br, L.ty); box(el.foff, M.fr, L.ty); box(el.fon, M.fr, L.ty);
     M.balls.forEach((q, i) => { box(el.balls[i], q.b, L.ty); el.balls[i].style.transformOrigin = `${(q.p[0] - q.b[0]) * k}px 0`; });
     M.bulbs.forEach((q, i) => { const r = 2.6, bx = [q[0] - r, q[1] + r, 2 * r, 2 * r]; box(el.pat[i], bx, L.ty); const G = 1.9; box(el.glow[i], [q[0] - G, q[1] + G, 2 * G, 2 * G], L.ty); });
     const dpr = Math.min(1.75, devicePixelRatio || 1);

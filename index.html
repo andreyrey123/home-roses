@@ -471,12 +471,6 @@ html.gate-on .gate{display:flex}
 #st .gl{opacity:0;border-radius:50%;transition:opacity .5s;background:radial-gradient(closest-side,rgba(255,214,140,.85),rgba(255,170,80,.36) 16%,rgba(255,130,50,.12) 45%,transparent)}#st .gl.on{opacity:.9;animation:nytw var(--d) ease-in-out var(--o) infinite}
 @keyframes nytw{0%,100%{opacity:.95}50%{opacity:.45}}
 #st.now img.on,#st.now .gl{transition:none}
-.g-logo{position:absolute;z-index:3;left:0;right:0;top:0;padding:16px 16px 0;text-align:center;pointer-events:none}
-.gate.low .g-logo{padding-top:10px}.gate.tab .g-logo{text-align:left;padding:34px 0 0 44px}
-.gate.wide .g-logo{opacity:0}
-.g-logo .lg{position:relative;display:inline-block;height:var(--lh,110px)}
-.g-logo img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 6px 10px rgba(20,0,4,.5))}
-.g-logo .lgs{position:absolute;inset:0;opacity:0;filter:none}.g-logo canvas{position:absolute}
 .gate-ny .g-two{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:1fr;grid-template-columns:var(--x0,50%) 1fr}
 .gate-ny .g-go{position:relative;display:block;width:100%;min-height:0;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation}
 .gate-ny .g-go:focus-visible{outline:none}
@@ -485,8 +479,7 @@ html.gate-on .gate{display:flex}
 @media (hover:hover){.g-go:hover .g-n{color:#fff;transform:translate(50%,-50%) scale(1.05)}.g-go + .g-go:hover .g-n{transform:translate(-50%,-50%) scale(1.05)}}
 .g-go:active .g-n{color:#fff}
 .g-go:focus-visible .g-n{outline:1px solid #F6F0E5;outline-offset:8px;border-radius:8px}
-@media (min-aspect-ratio:4/5){.g-logo{opacity:0}.gate-ny .gate{--gx:7vw}}
-.gate.tab .g-logo{opacity:1}
+@media (min-aspect-ratio:4/5){.gate-ny .gate{--gx:7vw}}
 @media (prefers-reduced-motion:reduce){#st,#st *,.g-n{transition:none!important;animation:none!important}}
 </style>
 <script>
@@ -507,7 +500,6 @@ html.gate-on .gate{display:flex}
 <body>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Розница или опт" data-lenis-prevent>
   <div class="g-ny" id="st" aria-hidden="true"></div>
-  <div class="g-ny g-logo"><div class="lg"><img data-src="ny/logo0.webp" alt="HOME ROSES"><img class="lgs" data-src="ny/logo1.webp" alt=""><img class="lgs" data-src="ny/logo2.webp" alt=""><img class="lgs" data-src="ny/logo3.webp" alt=""><canvas id="hs" aria-hidden="true"></canvas></div></div>
   <div class="g-top"><b>HOME ROSES</b><span>Выберите, что вам нужно</span></div>
   <div class="g-two">
     <a class="g-go" href="retail.html"><span class="g-w fill">Розница</span><span class="g-n">Розница</span></a>
@@ -522,8 +514,7 @@ html.gate-on .gate{display:flex}
   const lock = () => { if (root.classList.contains('gate-on')) rest().forEach(el => el.inert = true); };
   addEventListener('DOMContentLoaded', lock);
   if (root.classList.contains('gate-ny')) {
-    const logo = gate.querySelector('.lg img'); logo.src = logo.dataset.src;
-    for (const f of ['meta', 'smoke', 'night']) { const s = document.createElement('script'); s.src = `ny/${f}.js?v=1`; s.async = false; document.body.appendChild(s); }
+    for (const f of ['meta', 'smoke', 'night']) { const s = document.createElement('script'); s.src = `ny/${f}.js?v=2`; s.async = false; document.body.appendChild(s); }
   }
   // нажатие на «Розницу» или «Опт»: розы из parting.js; без них (или при «меньше движения») переход сразу
   const roses = window.hrRoses;
@@ -581,7 +572,7 @@ html.gate-on .gate{display:flex}
     </div>
     <div class="place" id="place" aria-live="polite"><div class="coord" id="coord"></div><span class="tap" id="ptap" hidden>Нажмите на страну, чтобы открыть каталог</span><div class="name mono" id="pname"></div><p id="ptext"></p></div>
     <nav class="worlds mono" id="worlds" aria-label="Путь цветов"></nav>
-    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=21"></iframe>
+    <iframe class="fworld" id="fworld" title="Все цветы и страны-поставщики" data-src="flowers/?embed&v=22"></iframe>
     <div class="home" id="home">
       <div class="tabs2" role="group" aria-label="Раздел">
         <button type="button" aria-pressed="true" aria-controls="paneDep">Вылеты</button><button type="button" aria-pressed="false" aria-controls="paneFm">Форматы</button>
