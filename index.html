@@ -514,7 +514,7 @@ html.gate-on .gate{display:flex}
   const lock = () => { if (root.classList.contains('gate-on')) rest().forEach(el => el.inert = true); };
   addEventListener('DOMContentLoaded', lock);
   if (root.classList.contains('gate-ny')) {
-    for (const f of ['meta', 'smoke', 'night']) { const s = document.createElement('script'); s.src = `ny/${f}.js?v=2`; s.async = false; document.body.appendChild(s); }
+    for (const f of ['meta', 'smoke', 'night']) { const s = document.createElement('script'); s.src = `ny/${f}.js?v=3`; s.async = false; document.body.appendChild(s); }
   }
   // нажатие на «Розницу» или «Опт»: розы из parting.js; без них (или при «меньше движения») переход сразу
   const roses = window.hrRoses;

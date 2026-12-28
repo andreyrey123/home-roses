@@ -24,24 +24,23 @@
     const W = innerWidth, H = innerHeight, wide = W > H * .8, low = H < 480;
     const B = wide ? H * .13 : H < 600 ? 112 : 128, head_ = low ? 8 : wide ? 52 : H < 700 ? 20 : 40, TOP = 39.7, BALL = 25.6, ROSE = 24.9;
     let need = TOP - BALL + ROSE + .6;
-    // телефон: в кадре 35,4 см, слева снеговик в полный рост, бокалы правее середины
-    const head = low || wide ? head_ : Math.max(16, Math.min(head_, H - B - 7 - need * W / 46));
-    k = low ? (H - B - 12) / (ROSE + 7) : (H - head - B - 6) / need;
-    k = wide ? Math.max(low ? k : Math.min(k, W / 64), W / 92) : Math.min(k, W / 35.4);
-    const x0 = W / 2 + (wide ? 0 : 5.8 * k);
-    const free = Math.max(0, H - head - B - 6 - need * k), foot = H - B - (wide ? 0 : free * .3);
+    // телефон: та же сцена, что на компьютере, в ширину входит 48,6 см; ветка висит от верхнего края экрана
+    const head = head_; k = low ? (H - B - 12) / (ROSE + 7) : (H - head - B - 6) / need;
+    k = wide ? Math.max(low ? k : Math.min(k, W / 64), W / 92) : W / 48.6;
+    const x0 = W / 2 + (wide ? 0 : -2.8 * k);
+    const free = Math.max(0, H - head - B - 6 - need * k), foot = wide ? H - B : Math.min(H - 104, Math.max(H * .74, 47 * k));
     const y = z => foot - (z + .6) * k, roseY = y(ROSE), gap = 6 + Math.min(free * .7, k * 1.6);
-    const ballY = roseY - gap - (wide ? (low ? 4 : 5.2) * k : 0), ty = z => ballY + (BALL - z) * k;
+    const ballY = wide ? roseY - gap - (low ? 4 : 5.2) * k : Math.min(17 * k, roseY - gap - 2 * k), ty = z => ballY + (BALL - z) * k;
     root.classList.toggle('low', low);
-    root.classList.toggle('wide', wide); root.style.setProperty('--gx', 5.75 * k + 'px'); root.style.setProperty('--fs', Math.min(76, Math.max(26, (wide ? 2.95 : 3.2) * k)) + 'px');
-    root.style.setProperty('--ly', foot + (H - foot) * (wide ? .5 : .46) + 'px');
+    root.classList.toggle('wide', wide); root.style.setProperty('--gx', 5.75 * k + 'px'); root.style.setProperty('--fs', Math.min(76, Math.max(26, (wide ? 2.95 : 3.4) * k)) + 'px');
+    root.style.setProperty('--ly', (wide ? foot + (H - foot) * .5 : foot + Math.max(38, 5.6 * k)) + 'px');
     root.style.setProperty('--x0', x0 + 'px');
     return { W, H, k, x0, y, ty, foot, wide, set: wide ? 'w' : 'm' };
   }
   const box = (e, b, fy) => { const s = e.style; s.left = L.x0 + b[0] * k + 'px'; s.top = fy(b[1]) + 'px'; s.width = b[2] * k + 'px'; s.height = b[3] * k + 'px'; };
 
   async function build() {
-    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp?v=2`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
+    const g = ++gen; set = L.set; M = NY[set]; const u = n => `${D}${set}-${n}.webp?v=3`, box_ = document.createDocumentFragment(), old = [...st.children], e = {};
     const img = (n, c) => { const i = document.createElement('img'); i.alt = ''; i.className = c || ''; i.src = u(n); box_.appendChild(i); return i; };
     e.base = img('base', 'base'); e.st = [1, 2, 3].map(n => M.st.map((b, i) => { const o = document.createElement('img'); o.alt = ''; o.className = 'pile'; o.dataset.src = u(`st${n}${i}`); box_.appendChild(o); return o; })); e.sm = document.createElement('canvas'); box_.appendChild(e.sm); e.fade = document.createElement('i'); box_.appendChild(e.fade); e.sb = document.createElement('canvas'); box_.appendChild(e.sb);
     e.off = img('off'); e.pat = M.bulbs.map(() => { const d = document.createElement('canvas'); d.className = 'pt'; box_.appendChild(d); return d; }); e.on = img('on', 'on');
