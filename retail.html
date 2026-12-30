@@ -5,65 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOME ROSES — цветы в розницу в Санкт-Петербурге</title>
 <meta name="description" content="Розница HOME ROSES в Санкт-Петербурге: узнайте наличие цветов по телефону или в мессенджере. Без выходных, с 10:00 до 19:00.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#EEE8E0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://homeroses.ru/retail.html">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="parting.css?v=2">
 <script src="parting.js?v=2"></script>
 <style>
-:root{--ink:#17120F;--dim:#6F665E;--line:rgba(23,18,15,.13);--wine:#3D0A17;--accent:#8E1530}
+:root{--cream:#EEE8E0;--ink:#17120F;--dim:#6F665E;--line:rgba(23,18,15,.13);--wine:#3D0A17;--accent:#8E1530;--blush:#F3E4E2;--pad:clamp(16px,3.2vw,46px);--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
-html{background:#fff}
-body{margin:0;color:var(--ink);font:400 16px/1.55 "Golos Text",system-ui,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+html{background:var(--cream)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 "Golos Text",system-ui,sans-serif;min-height:100vh;min-height:100svh}
 a{color:inherit}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(18px,3.2vw,46px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px var(--pad);border-bottom:1px solid var(--line)}
 .logo{font:900 15px/1 Unbounded,sans-serif;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
 .back{font-size:14px;color:var(--dim);text-decoration:none;padding:10px 0;white-space:nowrap}
 .back:hover{color:var(--ink)}
-main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:clamp(40px,11vh,120px) 20px 48px;text-align:center}
-h1{margin:0;font:300 clamp(36px,8vw,56px)/1.1 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--wine)}
-.lead{margin:16px 0 0;color:var(--dim);font-size:17px}
-.hours{margin:28px 0 28px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hours span{display:block;font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
-.hours b{display:block;margin-top:6px;font:400 22px/1.25 Unbounded,sans-serif;letter-spacing:-.02em}
+main{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--pad) 56px}
+
+/* верх: название, часы, контакты */
+.top{display:grid;grid-template-columns:1fr minmax(300px,360px);gap:20px 48px;align-items:end}
+h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spacing:-.045em;color:var(--wine)}
+.lead{margin:18px 0 0;font-size:clamp(17px,1.8vw,20px)}
+.hours{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 14px}
+.hours span{color:var(--dim)}
+.hours b{font:400 20px/1.25 Unbounded,sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .ask{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--wine);color:#fff;font:500 17px "Golos Text",sans-serif;cursor:pointer}
 .ask:hover{background:#551021}
 .ask i{width:8px;height:8px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:transform .25s,margin .25s}
 .ask[aria-expanded="true"] i{margin-top:4px;transform:rotate(225deg)}
-.box{margin-top:14px;text-align:left;animation:in .3s ease-out}
+.box{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;animation:in .3s ease-out}
 .box[hidden]{display:none}
 @keyframes in{from{opacity:0;transform:translateY(-8px)}}
-.ch{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 14px;min-height:60px;margin-top:10px;padding:10px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:500 16px "Golos Text",sans-serif;text-decoration:none;width:100%;text-align:left;cursor:pointer}
+.ch{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 14px;min-height:60px;padding:10px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;font-weight:500;text-decoration:none}
 .ch:hover{border-color:var(--wine)}
 .ch small{font-size:13px;font-weight:400;color:var(--dim);overflow-wrap:anywhere}
-.note{margin:18px 0 0;font-size:12px;line-height:1.5;color:var(--dim)}
+.note{margin:0;font-size:13px;line-height:1.5;color:var(--dim)}
+.box .note{grid-column:1/-1}
+
+/* прайс: высота стебля = длина розы, --u пикселей на сантиметр */
+.price{--u:3.1px;--head:clamp(84px,11vw,124px);margin-top:clamp(28px,4.5vw,56px);padding:clamp(18px,3vw,36px) clamp(10px,3vw,36px) clamp(12px,2vw,24px);border-radius:28px;background:linear-gradient(#4A0E1D,#2A0610);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:0 6px}
+.bar h2{margin:0;font:300 clamp(24px,3.4vw,38px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em}
+.bar p{margin:4px 0 0;font-size:15px;color:#DDBFC3}
+.kind{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.kind button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:none;color:#fff;font:500 15px "Golos Text",sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.kind button[aria-pressed="true"]{background:var(--blush);color:var(--wine)}
+.price table{width:100%;margin-top:12px;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
+.price th,.price td{padding:0}
+.price thead th{vertical-align:bottom;font-weight:400}
+.grow{display:block;overflow:hidden;padding-top:calc(var(--head)*.55);border-bottom:1px solid rgba(255,255,255,.25)}
+.rose{display:block;position:relative;height:calc(var(--cm)*var(--u));animation:grow 1.3s var(--ease) both;animation-delay:calc(var(--n)*90ms)}
+@keyframes grow{from{transform:translateY(105%)}}
+.rose svg{position:absolute;left:50%;bottom:0;width:calc(var(--head)*.62);height:100%;transform:translateX(-50%);overflow:visible}
+.rose img{position:absolute;left:50%;top:calc(var(--head)*-.5);width:var(--head);height:var(--head);margin-left:calc(var(--head)*-.5);transition:opacity .45s,transform .6s var(--ease)}
+.price[data-kind="std"] .peo,.price[data-kind="peo"] .std{opacity:0;transform:scale(.6) rotate(-25deg)}
+.cm{display:block;padding:12px 0 10px;font:400 clamp(16px,2.2vw,24px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.cm small{display:block;margin-top:5px;font:400 13px/1 "Golos Text",sans-serif;letter-spacing:0;color:#DDBFC3}
+.price tbody th{padding:12px 12px 2px;text-align:left;font-size:14px;font-weight:400;color:#DDBFC3}
+.price tbody td{padding:2px 0 13px;font-size:clamp(14px,2vw,21px);font-weight:500;white-space:nowrap}
+.price tbody th,.price tbody td{transition:background .3s,color .3s}
+.price tbody tr:first-child th{border-radius:16px 16px 0 0}
+.price tbody td:first-child{border-radius:0 0 0 16px}
+.price tbody td:last-child{border-radius:0 0 16px 0}
+.price[data-kind="std"] tbody.r-std>tr>*,.price[data-kind="peo"] tbody.r-peo>tr>*{background:var(--blush);color:var(--wine);box-shadow:0 0 0 .7px var(--blush)}
+
+/* под прайсом: заказ и упаковка */
+.more{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-top:12px}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:20px 22px;border-radius:22px;background:#fff}
+.card p{margin:0}
+.card b{font:400 clamp(20px,2.4vw,26px)/1.2 Unbounded,sans-serif;letter-spacing:-.03em;color:var(--wine)}
+.card span{color:var(--dim);font-size:15px}
+.date{margin-top:18px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-/* телефон боком: кнопка должна быть видна без прокрутки */
-@media (max-height:520px){header{padding-top:8px;padding-bottom:8px}main{padding-top:4px}h1{font-size:28px}.lead{margin-top:4px;font-size:15px}.hours{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:12px 0;padding:8px 0}.hours b{margin:0;font-size:18px}.ask{min-height:50px}}
-@media (prefers-reduced-motion:reduce){.box{animation:none}.ask i{transition:none}}
+.price :focus-visible{outline-color:#fff}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr;gap:24px}
+  .lead{margin-top:12px}
+  .price{--u:2.1px;--head:clamp(50px,16.5vw,92px);border-radius:24px}
+  .kind{width:100%}.kind button{flex:1;padding:0 8px}
+  .more{grid-template-columns:1fr 1fr}
+  .more .wide{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.box,.rose{animation:none}.ask i,.rose img,.kind button,.price tbody th,.price tbody td{transition:none}}
 </style>
 </head>
 <body>
 <header><a class="logo" href="./?choose">HOME ROSES</a><a class="back" href="./?choose">← Розница / опт</a></header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 40 24" overflow="visible"><path d="M0 22C4 6 20-2 40 2 36 18 18 26 0 22Z" fill="#6F8F55"/><path d="M0 22C12 16 24 9 36 4" fill="none" stroke="#48643A" stroke-width="1.2"/></symbol>
+</svg>
+
 <main>
-  <h1>Розница</h1>
-  <p class="lead">Цветы со склада в Санкт-Петербурге</p>
-  <p class="hours"><span>Без выходных</span><b>10:00 – 19:00</b></p>
+  <div class="top">
+    <div>
+      <h1>Розница</h1>
+      <p class="lead">Цветы со склада в Санкт-Петербурге</p>
+    </div>
+    <div>
+      <p class="hours"><span>Без выходных</span><b>10:00 – 19:00</b></p>
+      <button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="box">Узнать наличие<i aria-hidden="true"></i></button>
+    </div>
 
-  <button class="ask" id="ask" type="button" aria-expanded="false" aria-controls="box">Узнать наличие<i aria-hidden="true"></i></button>
-
-  <div class="box" id="box" hidden>
-    <a class="ch" href="tel:+79810524242">Позвонить<small>+7 981 052-42-42</small></a>
-    <a class="ch" data-wa href="https://wa.me/79810524242" target="_blank" rel="noopener">WhatsApp<small>+7 981 052-42-42</small></a>
-    <a class="ch" data-tg href="https://t.me/home_roses_ltda" target="_blank" rel="noopener">Telegram<small>@home_roses_ltda</small></a>
-    <a class="ch" href="https://max.ru/" target="_blank" rel="noopener">MAX<small>+7 981 052-42-42</small></a>
-    <a class="ch" href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Группа с фото<small>t.me/hr_LTDA</small></a>
-    <a class="ch" href="https://instagram.com/homeroses_" target="_blank" rel="noopener">Instagram*<small>@homeroses_</small></a>
-    <a class="ch" id="map" href="https://yandex.ru/maps/org/home_roses/168479410734/" target="_blank" rel="noopener">Как проехать<small>пос. Шушары, 1-й Бадаевский пр., 9А</small></a>
-    <p class="note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+    <div class="box" id="box" hidden>
+      <a class="ch" href="tel:+79810524242">Позвонить<small>+7 981 052-42-42</small></a>
+      <a class="ch" data-wa href="https://wa.me/79810524242" target="_blank" rel="noopener">WhatsApp<small>+7 981 052-42-42</small></a>
+      <a class="ch" data-tg href="https://t.me/home_roses_ltda" target="_blank" rel="noopener">Telegram<small>@home_roses_ltda</small></a>
+      <a class="ch" href="https://max.ru/" target="_blank" rel="noopener">MAX<small>+7 981 052-42-42</small></a>
+      <a class="ch" href="https://t.me/hr_LTDA" target="_blank" rel="noopener">Группа с фото<small>t.me/hr_LTDA</small></a>
+      <a class="ch" href="https://instagram.com/homeroses_" target="_blank" rel="noopener">Instagram*<small>@homeroses_</small></a>
+      <a class="ch" id="map" href="https://yandex.ru/maps/org/home_roses/168479410734/" target="_blank" rel="noopener">Как проехать<small>пос. Шушары, 1-й Бадаевский пр., 9А</small></a>
+      <p class="note">* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.</p>
+    </div>
   </div>
+
+  <section class="price" id="price" data-kind="std" aria-labelledby="price-h">
+    <div class="bar">
+      <div><h2 id="price-h">Роза</h2><p>Цена за стебель</p></div>
+      <div class="kind" role="group" aria-label="Показать розы">
+        <button type="button" data-kind="std" aria-pressed="true">Обычные</button>
+        <button type="button" data-kind="peo" aria-pressed="false">Пионовидные</button>
+      </div>
+    </div>
+    <table aria-labelledby="price-h">
+      <thead><tr>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:50;--n:0"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="52%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-luciano.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-mayra-s-bridal-pink.webp" alt=""></span></span><span class="cm">50<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:60;--n:1"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="60%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-mondial.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-white-o-hara.webp" alt=""></span></span><span class="cm">60<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:70;--n:2"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="45%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-nina.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-candy-x-pression.webp" alt=""></span></span><span class="cm">70<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:80;--n:3"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="62%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-silanto.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-catalina.webp" alt=""></span></span><span class="cm">80*<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:90;--n:4"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="40%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-sweet-menta.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-arya.webp" alt=""></span></span><span class="cm">90*<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:100;--n:5"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="55%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-hot-spot.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-country-blues.webp" alt=""></span></span><span class="cm">100*<small>см</small></span></th>
+      </tr></thead>
+      <tbody class="r-std">
+        <tr><th scope="rowgroup" colspan="6">Обычные</th></tr>
+        <tr><td>180 ₽</td><td>190 ₽</td><td>200 ₽</td><td>220 ₽</td><td>250 ₽</td><td>270 ₽</td></tr>
+      </tbody>
+      <tbody class="r-peo">
+        <tr><th scope="rowgroup" colspan="6">Пионовидные</th></tr>
+        <tr><td>200 ₽</td><td>220 ₽</td><td>250 ₽</td><td>280 ₽</td><td>300 ₽</td><td>320 ₽</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="more">
+    <div class="card wide"><b>Под заказ до 140 см</b><p>* От 80 см — в основном под заказ, не всегда в наличии.</p></div>
+    <div class="card"><span>Лента</span><b>100 ₽</b></div>
+    <div class="card"><span>Плёнка</span><b>100 ₽</b></div>
+  </div>
+  <p class="note date">Цены на 30 декабря 2026 года, наличие уточняйте.</p>
 </main>
 
 <script>
@@ -78,6 +169,13 @@ ask.addEventListener('click', () => {
   ask.setAttribute('aria-expanded', open);
   if (open) ask.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 });
+
+// обычные / пионовидные: меняются бутоны и подсвеченная строка цен
+const price = document.getElementById('price'), kinds = price.querySelectorAll('.kind button');
+kinds.forEach(b => b.addEventListener('click', () => {
+  price.dataset.kind = b.dataset.kind;
+  kinds.forEach(k => k.setAttribute('aria-pressed', k === b));
+}));
 </script>
 </body>
 </html>
