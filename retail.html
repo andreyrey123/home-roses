@@ -43,8 +43,8 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
 .note{margin:0;font-size:13px;line-height:1.5;color:var(--dim)}
 .box .note{grid-column:1/-1}
 
-/* прайс: высота стебля = длина розы, --u пикселей на сантиметр */
-.price{--u:3.1px;--head:clamp(84px,11vw,124px);margin-top:clamp(28px,4.5vw,56px);padding:clamp(18px,3vw,36px) clamp(10px,3vw,36px) clamp(12px,2vw,24px);border-radius:28px;background:linear-gradient(#4A0E1D,#2A0610);color:#fff}
+/* прайс: высота картинки = длина розы, --u пикселей на сантиметр; фото роз в img/retail, 8 пикселей на сантиметр */
+.price{--u:4.4px;overflow:hidden;margin-top:clamp(28px,4.5vw,56px);padding:clamp(18px,3vw,36px) clamp(10px,3vw,36px) clamp(12px,2vw,24px);border-radius:28px;background:linear-gradient(#4A0E1D,#2A0610);color:#fff}
 .bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px 24px;padding:0 6px}
 .bar h2{margin:0;font:300 clamp(24px,3.4vw,38px)/1.15 Unbounded,sans-serif;letter-spacing:-.03em}
 .bar p{margin:4px 0 0;font-size:15px;color:#DDBFC3}
@@ -54,12 +54,11 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
 .price table{width:100%;margin-top:12px;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}
 .price th,.price td{padding:0}
 .price thead th{vertical-align:bottom;font-weight:400}
-.grow{display:block;overflow:hidden;padding-top:calc(var(--head)*.55);border-bottom:1px solid rgba(255,255,255,.25)}
+.grow{display:block;clip-path:inset(0 -100%);padding-top:10px;border-bottom:1px solid rgba(255,255,255,.25)}
 .rose{display:block;position:relative;height:calc(var(--cm)*var(--u));animation:grow 1.3s var(--ease) both;animation-delay:calc(var(--n)*90ms)}
 @keyframes grow{from{transform:translateY(105%)}}
-.rose svg{position:absolute;left:50%;bottom:0;width:calc(var(--head)*.62);height:100%;transform:translateX(-50%);overflow:visible}
-.rose img{position:absolute;left:50%;top:calc(var(--head)*-.5);width:var(--head);height:var(--head);margin-left:calc(var(--head)*-.5);transition:opacity .45s,transform .6s var(--ease)}
-.price[data-kind="std"] .peo,.price[data-kind="peo"] .std{opacity:0;transform:scale(.6) rotate(-25deg)}
+.rose img{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%;transition:opacity .45s,transform .6s var(--ease)}
+.price[data-kind="std"] .peo,.price[data-kind="peo"] .std{opacity:0;transform:scale(.94)}
 .cm{display:block;padding:12px 0 10px;font:400 clamp(16px,2.2vw,24px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
 .cm small{display:block;margin-top:5px;font:400 13px/1 "Golos Text",sans-serif;letter-spacing:0;color:#DDBFC3}
 .price tbody th{padding:12px 12px 2px;text-align:left;font-size:14px;font-weight:400;color:#DDBFC3}
@@ -83,7 +82,7 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
 @media (max-width:760px){
   .top{grid-template-columns:1fr;gap:24px}
   .lead{margin-top:12px}
-  .price{--u:2.1px;--head:clamp(50px,16.5vw,92px);border-radius:24px}
+  .price{--u:clamp(2.2px,.7vw,4.4px);border-radius:24px}
   .kind{width:100%}.kind button{flex:1;padding:0 8px}
   .more{grid-template-columns:1fr 1fr}
   .more .wide{grid-column:1/-1}
@@ -93,10 +92,6 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
 </head>
 <body>
 <header><a class="logo" href="./?choose">HOME ROSES</a><a class="back" href="./?choose">← Розница / опт</a></header>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="leaf" viewBox="0 0 40 24" overflow="visible"><path d="M0 22C4 6 20-2 40 2 36 18 18 26 0 22Z" fill="#6F8F55"/><path d="M0 22C12 16 24 9 36 4" fill="none" stroke="#48643A" stroke-width="1.2"/></symbol>
-</svg>
 
 <main>
   <div class="top">
@@ -131,12 +126,12 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
     </div>
     <table aria-labelledby="price-h">
       <thead><tr>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:50;--n:0"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="52%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-luciano.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-mayra-s-bridal-pink.webp" alt=""></span></span><span class="cm">50<small>см</small></span></th>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:60;--n:1"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="60%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-mondial.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-white-o-hara.webp" alt=""></span></span><span class="cm">60<small>см</small></span></th>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:70;--n:2"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="45%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-nina.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-candy-x-pression.webp" alt=""></span></span><span class="cm">70<small>см</small></span></th>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:80;--n:3"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="62%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-silanto.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-catalina.webp" alt=""></span></span><span class="cm">80*<small>см</small></span></th>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:90;--n:4"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="40%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-sweet-menta.webp" alt=""><img class="peo" src="flowers/ring/ecuador-rdc-lg-arya.webp" alt=""></span></span><span class="cm">90*<small>см</small></span></th>
-        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:100;--n:5"><svg><line x1="50%" y1="0" x2="50%" y2="100%" stroke="#6F8F55" stroke-width="4"/><use href="#leaf" x="50%" y="55%" width="50%" height="22"/></svg><img class="std" src="flowers/ring/ecuador-rdc-pr-hot-spot.webp" alt=""><img class="peo" src="flowers/ring/ecuador-garden-country-blues.webp" alt=""></span></span><span class="cm">100*<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:50;--n:0"><img class="std" src="img/retail/std-50.webp" width="360" height="400" alt=""><img class="peo" data-src="img/retail/peo-50.webp" width="360" height="400" alt=""></span></span><span class="cm">50<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:60;--n:1"><img class="std" src="img/retail/std-60.webp" width="360" height="480" alt=""><img class="peo" data-src="img/retail/peo-60.webp" width="360" height="480" alt=""></span></span><span class="cm">60<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:70;--n:2"><img class="std" src="img/retail/std-70.webp" width="360" height="560" alt=""><img class="peo" data-src="img/retail/peo-70.webp" width="360" height="560" alt=""></span></span><span class="cm">70<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:80;--n:3"><img class="std" src="img/retail/std-80.webp" width="360" height="640" alt=""><img class="peo" data-src="img/retail/peo-80.webp" width="360" height="640" alt=""></span></span><span class="cm">80*<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:90;--n:4"><img class="std" src="img/retail/std-90.webp" width="360" height="720" alt=""><img class="peo" data-src="img/retail/peo-90.webp" width="360" height="720" alt=""></span></span><span class="cm">90*<small>см</small></span></th>
+        <th scope="col"><span class="grow" aria-hidden="true"><span class="rose" style="--cm:100;--n:5"><img class="std" src="img/retail/std-100.webp" width="360" height="800" alt=""><img class="peo" data-src="img/retail/peo-100.webp" width="360" height="800" alt=""></span></span><span class="cm">100*<small>см</small></span></th>
       </tr></thead>
       <tbody class="r-std">
         <tr><th scope="rowgroup" colspan="6">Обычные</th></tr>
@@ -150,7 +145,7 @@ h1{margin:0;font:300 clamp(44px,9.5vw,104px)/1 Unbounded,sans-serif;letter-spaci
   </section>
 
   <div class="more">
-    <div class="card wide"><b>Под заказ до 140 см</b><p>* От 80 см — в основном под заказ, не всегда в наличии.</p></div>
+    <div class="card wide"><b>Под заказ до 200 см</b><p>* От 80 см — в основном под заказ, не всегда в наличии.</p></div>
     <div class="card"><span>Лента</span><b>100 ₽</b></div>
     <div class="card"><span>Плёнка</span><b>100 ₽</b></div>
   </div>
@@ -172,7 +167,11 @@ ask.addEventListener('click', () => {
 
 // обычные / пионовидные: меняются бутоны и подсвеченная строка цен
 const price = document.getElementById('price'), kinds = price.querySelectorAll('.kind button');
+// второй набор фото грузится после страницы, чтобы не задерживать первый экран
+const loadPeo = () => price.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+document.readyState === 'complete' ? loadPeo() : addEventListener('load', loadPeo);
 kinds.forEach(b => b.addEventListener('click', () => {
+  loadPeo();
   price.dataset.kind = b.dataset.kind;
   kinds.forEach(k => k.setAttribute('aria-pressed', k === b));
 }));
