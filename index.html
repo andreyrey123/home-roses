@@ -987,7 +987,7 @@ window.hrGo = dir => {
   if (t === undefined) return;
   if (lenis) { if (!snapBusy) glideTo(t, y); } else scrollTo({top: t, behavior: 'smooth'});
 };
-window.hrScroll = ev => { if (!lenis || RM) return scrollBy(0, ev.deltaY); snapScroll({deltaY: ev.deltaY, event: ev}); };
+window.hrScroll = ev => { if (!lenis) return scrollBy(0, ev.deltaY); snapScroll({deltaY: ev.deltaY, event: ev}); };
 document.addEventListener('click', e => {
   if (!fOn || !fLabel.startsWith('Корзина') || !e.target.closest('#nav [data-price]') || !fw.contentWindow.hrOrder) return;
   e.preventDefault(); e.stopImmediatePropagation(); fw.contentWindow.hrOrder();
@@ -1142,13 +1142,16 @@ const lenis = window.Lenis ? new Lenis({lerp: .085, virtualScroll: e => snapScro
 // stops: ЦВЕТЫ, EC CO NL, ДОМ (end of the chain), then the first section below it
 const snapStops = () => { const top = chainEl.offsetTop, span = chainEl.offsetHeight - vh100(); return [top, top + span / (N - 1 + TAIL), top + span, top + chainEl.offsetHeight]; };
 let snapBusy = false, needQuiet = false, lastWheel = 0, touchAcc = 0, touchFresh = true;
-const unlock = () => { snapBusy = false; needQuiet = true; };
+let quietMin = Infinity, pushes = 0;
+const unlock = () => { snapBusy = false; needQuiet = true; quietMin = Infinity; pushes = 0; };
 let glideTok = 0;
 // every glide goes through here: it locks input, and a watchdog frees the lock even if Lenis drops the animation (another scrollTo, a resize, a lost frame)
-function glideTo(target, from) {
+function glideTo(target, from, ms) {
   const c = snapStops(), end = c[c.length - 1], g = glide(from, target);
-  const quick = target === end || from >= end - 2 || Math.min(from, target) >= c[2] - 2, dur = quick ? 1.1 : g.duration, tok = ++glideTok;
+  const quick = target === end || from >= end - 2 || Math.min(from, target) >= c[2] - 2, dur = ms || (quick ? 1.1 : g.duration), tok = ++glideTok;
   snapBusy = true;
+  // animations are off in the system settings: no zoom, but the page still goes from stop to stop instead of resting halfway
+  if (RM) { lenis.scrollTo(target, {immediate: true, force: true}); setTimeout(() => { if (tok === glideTok) unlock(); }, 450); return; }
   lenis.scrollTo(target, {...g, duration: dur, lock: true, force: true, onComplete: () => { if (tok === glideTok) unlock(); }});
   setTimeout(() => { if (tok === glideTok && snapBusy) { unlock(); lenis.scrollTo(target, {immediate: true, force: true}); } }, dur * 1000 + 900);   // stuck: land exactly on the stop
 }
@@ -1160,12 +1163,12 @@ const glide = (from, to) => {
 };
 function snapScroll({deltaX = 0, deltaY, event}) {
   if (document.body.classList.contains('menu')) return false;
-  if (RM) return true;
   // pinch zoom, the price dialog, the side menu and sideways swipes (reviews row) scroll as usual
   if (event.ctrlKey || (event.touches && event.touches.length > 1) || (event.target && event.target.closest && event.target.closest('dialog, [data-lenis-prevent]'))) return true;
-  if (Math.abs(deltaX) > Math.abs(deltaY)) return true;
-  const y = scrollY, chain = snapStops(), end = chain[chain.length - 1];
+  const y = scrollY, wheel = event.type === 'wheel', chain = snapStops(), end = chain[chain.length - 1];
   const inChain = y < end - 2 || (deltaY < 0 && y <= end + 2);
+  // a slanted trackpad swipe still counts inside the chain: let through, it would push the page to a random place between two stops
+  if (Math.abs(deltaX) > Math.abs(deltaY) && !(wheel && deltaY && inChain)) return true;
   if (event.type === 'touchstart') { touchAcc = 0; touchFresh = true; }   // a new touch always starts fresh, also below the chain: otherwise the first swipe back up is ignored
   if (!inChain) return true;   // below the chain the page scrolls as usual
   const st = chain;
@@ -1179,8 +1182,12 @@ function snapScroll({deltaX = 0, deltaY, event}) {
     touchAcc += deltaY; if (Math.abs(touchAcc) < 28) return false;
   } else if (!key) {
     const gap = now - lastWheel; lastWheel = now;
-    if (needQuiet) { if (gap < 240) return false; needQuiet = false; }        // swallow trackpad inertia after a glide
-    if (Math.abs(deltaY) < 2) return false;
+    const a = Math.abs(deltaY);
+    if (needQuiet) {   // swallow trackpad inertia after a glide; it only fades, so two strong events in a row mean a new swipe
+      if (gap < 240) { pushes = a > Math.max(30, quietMin * 3) ? pushes + 1 : 0; quietMin = Math.min(quietMin, a); if (pushes < 2) return false; }
+      needQuiet = false;
+    }
+    if (a < 2 || Math.abs(deltaX) > a * 2) return false;
   }
   if (snapBusy) return false;
   const dir = Math.sign(touch ? touchAcc : deltaY);
@@ -1189,6 +1196,19 @@ function snapScroll({deltaX = 0, deltaY, event}) {
   touchFresh = false; touchAcc = 0;
   glideTo(target, y);
   return false;
+}
+// safety net: whatever left the page between two stops (scrollbar, resize, a lost frame), it goes on to the nearest one
+let restY = -1, restAt = 0, held = false;
+addEventListener('touchstart', () => { held = true; }, {passive: true});
+['touchend', 'touchcancel'].forEach(n => addEventListener(n, e => { held = e.touches.length > 0; }, {passive: true}));
+addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.clientX >= document.documentElement.clientWidth) held = true; });   // the scrollbar is being dragged
+['pointermove', 'pointerup'].forEach(n => addEventListener(n, e => { if (e.pointerType === 'mouse' && !e.buttons) held = false; }, {passive: true}));
+function settle(y, now) {
+  if (y !== restY) { restY = y; restAt = now; return; }
+  if (!lenis || snapBusy || held || Q.has('p') || now - restAt < 350 || now - lastWheel < 240 || document.body.classList.contains('menu')) return;
+  const st = snapStops();
+  if (y <= st[0] + 3 || y >= st[st.length - 1] - 3 || st.some(v => Math.abs(v - y) <= 3)) return;
+  glideTo(st.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a), y, .8);
 }
 addEventListener('keydown', e => {
   if (!lenis || e.target.closest('input, textarea, select, dialog, [contenteditable]') || (e.key === ' ' && e.target.closest('button, a, summary'))) return;
@@ -1206,7 +1226,7 @@ const tick = t => {
   if (lenis) lenis.raf(t);
   const y = scrollY, now = performance.now();
   if (y === seenY && now - seenAt < 250) return;   // nothing moved: do not recalculate the page every frame
-  seenY = y; seenAt = now; if (G.length) chainFrame(); sectionsFrame();
+  seenY = y; seenAt = now; if (G.length) { chainFrame(); settle(y, now); } sectionsFrame();
 };
 function frame(t) { tick(t); requestAnimationFrame(frame); }
 if (GS && lenis) lenis.on('scroll', ScrollTrigger.update);
